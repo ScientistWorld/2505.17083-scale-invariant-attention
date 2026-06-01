@@ -30,4 +30,3 @@
 
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
-- Final verification accepted the supplemental scaled language-model run as an additional setting beyond the official Gaussian diagnostic, while keeping full paper-scale language modeling and retrieval as future extensions.
