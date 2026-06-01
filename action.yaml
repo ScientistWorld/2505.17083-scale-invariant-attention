@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: true
-milestone: core_claim
-notes: "Continuation audit restored core_claim from the completed Gaussian diagnostic. This test GPU job verifies the torch setup and runs the new scaled GPT-style p-RoPE train-short/test-long experiment to try to extend the reproduction."
+test: false
+milestone: core_claim_plus
+notes: "GPU test succeeded and reached core_claim_plus on the scaled train-short/test-long LM. Run a stronger 1000-step version with numpy installed to refine the scaled LM scores."
