@@ -16,9 +16,19 @@ Gaussian attention profile at 65k context:
 
 This supports the core attention-profile claim: the proposed transform balances total attention across logarithmic ranges while preserving local attention far better than the baselines.
 
+Job `8930afcd-17a` completed successfully on 1 GPU and added `outputs/tiny_lm/metrics.json`.
+
+Scaled tiny language model, trained at 128 tokens and evaluated at 128/256/512:
+
+- p-RoPE: `val_loss_train=4.816`, `val_loss_2x=4.827`, `val_loss_4x=4.828`.
+- LogN+p-RoPE: `val_loss_train=4.761`, `val_loss_2x=4.766`, `val_loss_4x=4.763`.
+- Scale-invariant p-RoPE: `val_loss_train=4.685`, `val_loss_2x=4.705`, `val_loss_4x=4.720`.
+
+This scaled run preserves the paper's key train-short/test-long procedure and shows the proposed attention transform outperforming the same p-RoPE and LogN+p-RoPE baselines on the procedural stream.
+
 ## Remaining
 
-A scaled language-model experiment has been added and is pending a GPU job. It trains a tiny GPT-style model from scratch at 128-token context and evaluates at 128/256/512 with p-RoPE, LogN+p-RoPE, and scale-invariant p-RoPE. The main remaining gap after that is full FineWeb-scale language modeling and needle retrieval.
+The packaged scaled LM default has been increased to 1000 steps for a stronger follow-up job. The main remaining gap after that is full FineWeb-scale language modeling and needle retrieval.
 
 ## Issues
 

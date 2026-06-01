@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -12,3 +12,8 @@
 - Audited `method/`, `eval/`, `scripts/`, and previous job outputs after milestone reset.
 - Confirmed the completed Gaussian diagnostic is a real implementation of the paper's scale-invariant logit transform and independently evaluated from artifacts.
 - Found the newly added scaled LM experiment had not yet run; tightened it for a focused GPU job and fixed evaluator metric-label mapping.
+
+### [2026-06-01 07:24] - core_claim_plus
+- GPU test job `8930afcd-17a` ran the scaled GPT-style p-RoPE experiment end-to-end.
+- Scale-invariant p-RoPE had the best validation loss among p-RoPE, LogN+p-RoPE, and scale-invariant p-RoPE at train, 2x, and 4x contexts.
+- Increased the packaged scaled LM default to 1000 steps for a stronger follow-up run.
