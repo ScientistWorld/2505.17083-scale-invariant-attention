@@ -1,0 +1,17 @@
+#!/bin/bash
+# Train-slice scoring entry point. Mirrors scripts/evaluate.sh argument shape
+# while writing only scoring/scores_train.json.
+
+set -e
+
+cd /home/user
+
+mkdir -p scoring
+
+ARTIFACT="${1:-outputs/attention_analysis/metrics.json}"
+LM_ARGS=()
+if [ -n "${2:-}" ]; then
+    LM_ARGS=(--lm-artifact "$2")
+fi
+
+python eval/train/evaluate.py --artifact "$ARTIFACT" "${LM_ARGS[@]}" --out scoring/scores_train.json
