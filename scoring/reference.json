@@ -3,8 +3,33 @@
     "gaussian_attention_profile": {
       "description": "Gaussian-logit attention profile analysis from the paper's theoretical section and Figure 1/2. The paper reports this diagnostic graphically, so these scalar targets are computed from the paper-specified IID Gaussian protocol rather than transcribed from a numeric table.",
       "weight": 0.35,
-      "primary_metric": "range_mass_cv",
+      "primary_metric": "slice_range_mass_cv",
       "metrics": {
+        "slice_range_mass_cv": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Coefficient of variation of attention mass across the slice's held-in logarithmic distance ranges; lower means the method balances the train or held-out bands instead of overfitting one range."
+        },
+        "slice_entropy_log_slope": {
+          "higher_is_better": false,
+          "coefficient": -0.7,
+          "description": "Slope of within-range entropy versus log distance on the evaluated train or held-out slice; lower catches range-specific diffusion."
+        },
+        "slice_max_range_mass_share": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Largest slice range mass as a share of total selected-range mass; lower catches train-visible or held-out collapse onto one distance band."
+        },
+        "slice_min_range_mass": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Smallest mean attention mass across the slice's logarithmic distance ranges; higher catches methods that starve a visible or held-out distance band."
+        },
+        "slice_mean_range_entropy": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Average entropy within the train or held-out logarithmic distance ranges; lower rewards concentrated attention inside each evaluated range."
+        },
         "range_mass_cv": {
           "higher_is_better": false,
           "coefficient": -1.0,

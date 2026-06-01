@@ -72,11 +72,11 @@ def evaluate_artifact(artifact: Path) -> dict:
         masses = [stats["mass_mean"] for _, stats in sorted_ranges(ranges)]
         entropies = [stats["entropy_mean"] for _, stats in sorted_ranges(ranges)]
         results[public_method_name(raw_name)] = {
-            "range_mass_cv": coefficient_of_variation(masses),
-            "entropy_log_slope": entropy_log_slope(ranges),
-            "max_range_mass_share": max(masses) / max(sum(masses), 1e-300),
-            "min_range_mass": min(masses),
-            "mean_range_entropy": sum(entropies) / len(entropies),
+            "slice_range_mass_cv": coefficient_of_variation(masses),
+            "slice_entropy_log_slope": entropy_log_slope(ranges),
+            "slice_max_range_mass_share": max(masses) / max(sum(masses), 1e-300),
+            "slice_min_range_mass": min(masses),
+            "slice_mean_range_entropy": sum(entropies) / len(entropies),
         }
     return {"experiments": {EXPERIMENT: {"_slice": "train", "results": results}}}
 
