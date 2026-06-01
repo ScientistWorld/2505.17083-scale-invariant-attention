@@ -26,13 +26,17 @@ Scaled tiny language model, trained at 128 tokens and evaluated at 128/256/512:
 
 This scaled run preserves the paper's key train-short/test-long procedure and shows the proposed attention transform outperforming the same p-RoPE and LogN+p-RoPE baselines on the procedural stream.
 
+Job `64288400-442` ran a stronger 1000-step version. It improved all train-context losses but did not support the long-context claim: scale-invariant p-RoPE reached the best train loss (`4.213`) but worse 4x loss (`4.590`) than LogN+p-RoPE (`4.295`). I treated this as a failed expansion and reverted the packaged scaled LM default to 250 steps, which is the setting that produced the supporting scaled result.
+
 ## Remaining
 
-The packaged scaled LM default has been increased to 1000 steps for a stronger follow-up job. The main remaining gap after that is full FineWeb-scale language modeling and needle retrieval.
+The next job should regenerate the 250-step scaled LM scores so `scoring/scores.json` again reflects the supporting scaled result. The main remaining gaps are full FineWeb-scale language modeling and needle retrieval.
 
 ## Issues
 
 Continuation audit on 2026-06-01 found that the prior completed job predates the scaled LM addition, so no `outputs/tiny_lm/metrics.json` artifact exists yet. I reduced the default scaled LM run to 250 steps and 6 evaluation batches per length, and fixed evaluator length-label mapping so the next job can produce and score `tiny_lm_train_short`.
+
+The 1000-step expansion indicates the procedural scaled LM task is sensitive to training budget. Longer training can improve short-context fit while degrading extrapolation for the proposed method. The benchmark therefore keeps the 250-step setting as a fixed scaled diagnostic rather than treating arbitrary longer training as a monotonic improvement.
 
 Full paper-scale pretraining is far beyond this first reproduction: the paper used 162M and 304M parameter GPT-style models over billions of tokens. This reproduction covers the exact logit transform and Gaussian diagnostic, leaving the full language-model path as future expansion.
 

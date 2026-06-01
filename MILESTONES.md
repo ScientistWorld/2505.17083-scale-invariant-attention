@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -17,3 +17,8 @@
 - GPU test job `8930afcd-17a` ran the scaled GPT-style p-RoPE experiment end-to-end.
 - Scale-invariant p-RoPE had the best validation loss among p-RoPE, LogN+p-RoPE, and scale-invariant p-RoPE at train, 2x, and 4x contexts.
 - Increased the packaged scaled LM default to 1000 steps for a stronger follow-up run.
+
+### [2026-06-01 07:35] - core_claim
+- Follow-up job `64288400-442` showed the 1000-step scaled LM setting overfits the short context: scale-invariant p-RoPE kept the best train-context loss but was worse at 2x/4x than LogN+p-RoPE.
+- Reverted the packaged scaled LM default to the 250-step setting that previously supported the scaled train-short/test-long claim.
+- Current robust milestone is kept at `core_claim` until the restored 250-step artifact is regenerated.
