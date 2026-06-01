@@ -32,21 +32,21 @@
       "results": {
         "logn_p_rope": {
           "param_count_M": 0.823296,
-          "val_loss_2x": 4.254841645558675,
-          "val_loss_4x": 4.294982632001241,
-          "val_loss_train": 4.234164635340373
+          "val_loss_2x": 4.765998284022014,
+          "val_loss_4x": 4.76304570833842,
+          "val_loss_train": 4.760788202285767
         },
         "p_rope": {
           "param_count_M": 0.823296,
-          "val_loss_2x": 4.331225275993347,
-          "val_loss_4x": 4.418606758117676,
-          "val_loss_train": 4.296032468477885
+          "val_loss_2x": 4.826587200164795,
+          "val_loss_4x": 4.827601273854573,
+          "val_loss_train": 4.815556446711223
         },
         "scale_invariant_p_rope": {
           "param_count_M": 0.823296,
-          "val_loss_2x": 4.388054847717285,
-          "val_loss_4x": 4.590005159378052,
-          "val_loss_train": 4.212942083676656
+          "val_loss_2x": 4.705190261205037,
+          "val_loss_4x": 4.7197355429331465,
+          "val_loss_train": 4.6848554611206055
         }
       }
     }
