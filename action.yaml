@@ -1,6 +1,6 @@
-# Final verification completed.
-action: done
-gpus: 0
-test: false
+# Regenerate method artifacts and score files in the packaged environment.
+action: submit
+gpus: 1
+test: true
 milestone: core_claim_plus
-notes: "Verified gym packaging; official scoring covers Gaussian attention profiles, with supplemental Wikitext tiny LM supporting core_claim_plus and full paper-scale LM/retrieval left as future extensions."
+notes: "GPU smoke job to regenerate Gaussian attention artifacts, supplemental Wikitext tiny LM results, and train/test score splits after final metadata alignment."
