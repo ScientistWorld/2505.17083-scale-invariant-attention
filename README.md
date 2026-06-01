@@ -1,0 +1,154 @@
+# Overview
+
+- **Paper ID:** 2505.17083
+- **Title:** Scale-invariant Attention
+- **Domain:** Long-context language modeling / attention mechanisms
+- **TL;DR:** The paper modifies attention logits by distance so models trained on short contexts can retain useful local and global attention at much longer inference lengths.
+
+## Short Summary
+
+The paper studies why dense attention mechanisms often fail when evaluated on contexts much longer than those used in training. It proposes formal scale-invariance criteria for total attention and attention sparsity across logarithmic distance ranges. Under a Gaussian-logit assumption, it derives a simple distance-dependent multiplicative and additive logit transform. Experiments pair the transform with p-RoPE in GPT-style models and report improved long-context validation loss and strong retrieval accuracy.
+
+## Key Results
+
+- In the 162M train-at-4k setting, scale-invariant p-RoPE reports validation loss 3.244 at 4k, 3.235 at 16k, and 3.247 at 64k.
+- On needle-in-a-haystack retrieval, scale-invariant p-RoPE reports 0.965, 0.969, and 0.969 accuracy at 4k, 16k, and 64k.
+- The Gaussian-logit diagnostic shows the transform balances attention mass across logarithmic ranges while avoiding the local-attention collapse of global LogN scaling.
+
+---
+
+# Problem Definition
+
+## Research Question
+
+Can a dense autoregressive attention mechanism trained on shorter contexts remain effective when evaluated on much longer contexts?
+
+The core challenge is length generalization: a model should preserve language-modeling quality and retrieval ability when the context grows from the training length to substantially longer validation lengths.
+
+## Why It Matters
+
+Long-context inference is useful only if models can use both recent local context and distant global context. Methods that collapse to local-only behavior miss far-away information, while methods that spread attention too diffusely lose precision and degrade language modeling.
+
+## Success Criteria
+
+A successful solution should:
+
+- Maintain low validation loss at the training context length.
+- Generalize to longer validation contexts without a large loss increase.
+- Preserve long-context retrieval accuracy on hidden facts placed in large bodies of text.
+- Maintain a healthy attention profile that does not ignore local context or place nearly all mass in one broad distance range.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+The paper introduces scale-invariant attention, a position-dependent transformation of attention logits designed so attention over logarithmic token ranges remains balanced while attention becomes relatively sparse at larger distances.
+
+## Approach
+
+For a query attending to a key `t` positions in the past, the method transforms a base attention logit `L_bar_t` as:
+
+```text
+L_t = a_t * L_bar_t + m_t
+a_t = sqrt(1 + 2 * log(1 + t / tau))
+m_t = -2 * log(1 + t / tau)
+```
+
+The simplified form uses the paper's boundary condition `a_0^2 = 1` and `m_0 = 0`, giving `alpha = beta = exp(0.5)`. The paper selects `tau = 10` in experiments.
+
+In full language-model experiments, the transform is paired with p-RoPE in a GPT-2-style model using RMSNorm, squared ReLU, QK normalization, and dense attention. The paper also evaluates related baselines such as RoPE, p-RoPE, LogN scaling, and ALiBi.
+
+## Main Claims
+
+Primary claims:
+
+- The logit transform gives scale-invariant total attention under a Gaussian-logit assumption.
+- The transform empirically gives weak scale-invariant attention sparsity.
+- When paired with p-RoPE, it improves long-context validation loss when training at short context and evaluating at longer contexts.
+
+Secondary claim:
+
+- The method preserves long-context retrieval performance on a needle-in-a-haystack task.
+
+---
+
+# Evaluation
+
+## Metrics
+
+For language modeling, use mean validation cross-entropy loss at 4k, 16k, and 64k tokens. Lower is better. The main length-generalization metric is the 64k validation loss after training at 4k.
+
+For retrieval, use exact-match accuracy on city-number pairs in long contexts. Higher is better. The main retrieval metric is 64k-context accuracy after training or fine-tuning only at 4k.
+
+For attention-profile diagnostics, use:
+
+- `range_mass_cv`: coefficient of variation of total attention mass across logarithmic distance ranges. Lower is better.
+- `entropy_log_slope`: slope of within-range entropy against log distance. Lower is better and indicates increasing sparsity with distance.
+- `local_100_mass`: total attention mass assigned to the most recent 100 tokens. Higher is better as a local-context constraint.
+- `max_range_mass_share`: largest range mass divided by total measured range mass. Lower is better.
+
+## Baselines and Targets
+
+Reference baselines include unmodified positional attention, position-encoding variants, global logit scaling, and linear-bias attention. The paper reports language-model validation loss and retrieval accuracy for these baselines and for the proposed system in `scoring/reference.json`.
+
+## Evaluation Protocol
+
+The main paper protocol trains GPT-style models from scratch on fixed FineWeb token streams and evaluates fixed validation streams at 4k, 16k, and 64k context lengths. The retrieval protocol fine-tunes at 4k on contexts containing city-number facts and evaluates exact retrieval at 4k, 16k, and 64k.
+
+This reproduction first implements the paper's attention-profile diagnostic using IID Gaussian logits. The method writes an artifact under `outputs/attention_analysis/metrics.json`; `scripts/evaluate.sh` scores only that artifact through code in `eval/`.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 15m | **GPU**: 0.0h
+
+<details>
+<summary>Progress Log</summary>
+
+<!-- Write your progress here -->
+
+</details>
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 8m | **GPU**: 0.0h
+- **Jobs**: 1 total (1 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-01 07:15] - none
+- Read the paper and identified the scale-invariant attention transform.
+- Implemented the transform and a Gaussian-logit attention-profile benchmark.
+- Prepared scripts and scoring for a first CPU job.
+
+### [2026-06-01 07:30] - core_claim
+- Ran the paper's scale-invariant logit transform end-to-end on IID Gaussian logits at 65k context.
+- Reproduced the central attention-profile effect: range-mass CV dropped from 1.396 for no scaling and 1.408 for LogN to 0.096 for scale-invariant attention.
+- Verified the local-context constraint: local-100 attention mass was 0.305 for scale-invariant attention versus 0.0015 for no scaling and 0.0021 for LogN.
+- `python validate.py --compare` passed after writing real `scoring/scores.json`.
+
+</details>
+
+
+---
+
+# Reproduction Milestones
+
+**Current: core_claim**
+
+## Stop Justification
+- Completed at milestone `core_claim`.

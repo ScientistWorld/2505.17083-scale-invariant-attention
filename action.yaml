@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: true
-milestone: none
-notes: "Run the dependency-free scale-invariant attention Gaussian-logit diagnostic at 65k context; expected to write scores.json and validate."
+milestone: core_claim
+notes: "Reproduced the paper's core scale-invariant attention-profile claim with the exact logit transform on Gaussian logits; full FineWeb LM and needle results remain unreproduced."

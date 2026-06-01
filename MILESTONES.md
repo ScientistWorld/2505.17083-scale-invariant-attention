@@ -16,3 +16,4 @@
 - `python validate.py --compare` passed after writing real `scoring/scores.json`.
 
 ## Stop Justification
+- Completed at milestone `core_claim`.
