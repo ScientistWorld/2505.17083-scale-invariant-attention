@@ -63,12 +63,21 @@ def evaluate_attention_artifact(artifact: Path) -> dict:
 
 def evaluate_tiny_lm_artifact(artifact: Path) -> dict:
     raw = json.loads(artifact.read_text())
+    train_len = raw["metadata"]["train_seq_len"]
+    eval_lens = raw["metadata"]["eval_seq_lens"]
+    length_names = {train_len: "train"}
+    for length in eval_lens:
+        if length != train_len:
+            multiple = length / train_len
+            label = f"{int(multiple)}x" if multiple.is_integer() else f"{multiple:.2f}x"
+            length_names[length] = label
     results = {}
     for method, metrics in raw["results"].items():
         result = {}
         for key, value in metrics.items():
             if key.startswith("val_loss_"):
-                result[key.replace("128", "train").replace("256", "2x").replace("512", "4x")] = value
+                length = int(key.removeprefix("val_loss_"))
+                result[f"val_loss_{length_names[length]}"] = value
             else:
                 result[key] = value
         results[method] = result

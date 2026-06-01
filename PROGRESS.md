@@ -22,6 +22,8 @@ A scaled language-model experiment has been added and is pending a GPU job. It t
 
 ## Issues
 
+Continuation audit on 2026-06-01 found that the prior completed job predates the scaled LM addition, so no `outputs/tiny_lm/metrics.json` artifact exists yet. I reduced the default scaled LM run to 250 steps and 6 evaluation batches per length, and fixed evaluator length-label mapping so the next job can produce and score `tiny_lm_train_short`.
+
 Full paper-scale pretraining is far beyond this first reproduction: the paper used 162M and 304M parameter GPT-style models over billions of tokens. This reproduction covers the exact logit transform and Gaussian diagnostic, leaving the full language-model path as future expansion.
 
 The Gaussian profile scalars in `reference.json` are computed from the paper-specified IID Gaussian diagnostic because the paper presents this result graphically in Figure 1/2 rather than as a numeric table. The earlier approximate values were replaced after validation flagged the proposed method's `range_mass_cv` as inconsistent with the actual reproduced diagnostic.
