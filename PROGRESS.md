@@ -12,7 +12,7 @@ Job `0e27c259-c76` completed successfully on 1 GPU with the corrected Wikitext-2
 - LogN+p-RoPE: `val_loss_train=2.093`, `val_loss_2x=2.072`, `val_loss_4x=2.154`.
 - Scale-invariant p-RoPE: `val_loss_train=2.076`, `val_loss_2x=2.035`, `val_loss_4x=2.081`.
 
-This supports `core_claim_plus`: beyond the Gaussian diagnostic, the paper's actual scale-invariant attention transform improves a scaled train-short/test-long language-model setting over p-RoPE and LogN+p-RoPE baselines at the same model size and training budget.
+This is a supplemental diagnostic beyond the official paper-reference score. It shows the paper's actual scale-invariant attention transform improving a scaled train-short/test-long language-model setting over p-RoPE and LogN+p-RoPE baselines at the same model size and training budget, but it does not reproduce the paper's full FineWeb Table 1 setting.
 
 Job `505e3ae2-048` completed successfully on CPU and wrote `scoring/scores.json`.
 
@@ -48,11 +48,13 @@ On 2026-06-01, an integrity audit found that the previous `tiny_lm_train_short` 
 
 The audit also flagged that p-RoPE should rotate only high-frequency dimensions. The supplemental tiny LM now masks lower-frequency RoPE pairs to identity while keeping the paper's p-RoPE effective base of 1024.
 
-After audit and job `0e27c259-c76`, the defensible milestone is `core_claim_plus`: the actual scale-invariant logit transform runs, evaluation reads the official Gaussian method artifact, and the corrected Wikitext-2 supplemental language-model diagnostic also supports the method over matched baselines.
+After audit and job `0e27c259-c76`, the defensible official milestone is `core_claim`: the actual scale-invariant logit transform runs, evaluation reads the official Gaussian method artifact, and the corrected Wikitext-2 supplemental language-model diagnostic also supports the method over matched baselines. The supplemental run is kept outside `scoring/scores.json`, so it is not used to claim a higher milestone.
 
 ## Remaining
 
 The main remaining gaps are full FineWeb-scale language modeling and needle retrieval. Those settings require substantially larger training runs than the available budget and are left as future expansion targets.
+
+The latest packaging audit fixed `scripts/run.sh` to regenerate method artifacts, official scores, supplemental scores, and train/test split scores in one resubmission. Downloads remain isolated in `scripts/download.sh` because compute nodes have no internet. Generated job logs were removed from the Git index so they do not ship as source artifacts.
 
 ## Issues
 
