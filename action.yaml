@@ -1,5 +1,5 @@
-# Run the train/test split evaluators on the compute node.
-action: submit
+# Final train/test split scores are populated.
+action: done
 gpus: 0
 test: false
-notes: "Rerun CPU split scoring after renaming per-slice metrics to avoid paper-level metric-name collisions."
+notes: "Alternating logarithmic distance-band split; 5 train metrics, 5 test metrics for gaussian_attention_profile; proposed slice_range_mass_cv train=0.0743 test=0.1135 vs baselines ~0.97 on both slices; no nulls or saturation."

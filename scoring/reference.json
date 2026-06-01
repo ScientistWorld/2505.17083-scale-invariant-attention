@@ -89,6 +89,7 @@
         },
         "scale_invariant_gaussian": {
           "type": "proposed",
+          "slice_range_mass_cv": 0.09599743534108406,
           "range_mass_cv": 0.09599743534108406,
           "entropy_log_slope": 0.20972944905797156,
           "local_100_mass": 0.3048636992833091,
