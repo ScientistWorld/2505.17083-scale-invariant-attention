@@ -203,6 +203,30 @@ The reproduction also includes a supplemental scaled language-model experiment. 
 
 </details>
 
+### Iteration 4: gpt-5.5 (designer_stage_1)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 3m | **GPU**: 0.0h
+- **Jobs**: 5 total (5 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-01 08:00] - method_runs
+- Implemented the paper's scale-invariant logit transform and Gaussian attention-profile diagnostic.
+- Downgraded from `core_claim` pending a rerun of the corrected scaled language-model experiment with high-frequency-only p-RoPE and downloaded text data.
+
+### [2026-06-01 08:20] - core_claim
+- Audited the corrected scoring contract and confirmed the official `gaussian_attention_profile` score is generated from method artifacts, not copied from the paper.
+- The exact scale-invariant logit transform substantially improves range-mass balance and local attention retention over the Gaussian baselines, supporting the paper's core attention-profile claim.
+- `core_claim_plus` remains pending until the corrected Wikitext/p-RoPE supplemental language-model run completes.
+
+### [2026-06-01 08:55] - core_claim_plus
+- Job `0e27c259-c76` completed successfully and regenerated the corrected Wikitext-2 tiny language-model artifact with p-RoPE rotating only the high-frequency subspace.
+- On the supplemental train-128/evaluate-128-256-512 setting, scale-invariant p-RoPE achieved the best loss at every length, including `val_loss_512=2.081` versus LogN+p-RoPE `2.154` and p-RoPE `2.231`.
+- Official `scoring/scores.json` remains reserved for paper-reference experiments; the supplemental scaled LM result is recorded in `scoring/supplemental_tiny_lm.json`.
+
+</details>
+
 
 ---
 
