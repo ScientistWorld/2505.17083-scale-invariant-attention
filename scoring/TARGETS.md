@@ -10,4 +10,4 @@ Tests whether a candidate attention scheme keeps attention mass balanced across 
 
 ## Unscored Paper Extensions
 
-The paper's full language-model and retrieval experiments are preserved in `scoring/reference.json` as future extension references, but they are not current scored targets because this workspace has not reproduced those full-scale settings. The supplemental tiny language-model run in `method/tiny_lm_experiment.py` is documented in `PROGRESS.md` and should not be scored under a paper experiment key unless the full FineWeb-style protocol is implemented.
+The paper's full language-model and retrieval experiments are preserved in `scoring/reference.json` as future extension references, but they are not current scored targets because this workspace has not reproduced those full-scale settings. The supplemental tiny language-model run in `method/tiny_lm_experiment.py` is documented in `PROGRESS.md` and `scoring/supplemental_tiny_lm.json`; it should not be scored under a paper experiment key unless the full FineWeb-style protocol is implemented.

@@ -6,6 +6,14 @@ Implemented and ran the paper's scale-invariant attention logit transform in the
 
 ## Results
 
+Job `0e27c259-c76` completed successfully on 1 GPU with the corrected Wikitext-2 byte-stream tiny language-model diagnostic and high-frequency-only p-RoPE. Official validation still passes with `scoring/scores.json` containing only the paper-reference Gaussian diagnostic. The supplemental scaled LM result is recorded separately in `scoring/supplemental_tiny_lm.json`:
+
+- p-RoPE: `val_loss_train=2.157`, `val_loss_2x=2.134`, `val_loss_4x=2.231`.
+- LogN+p-RoPE: `val_loss_train=2.093`, `val_loss_2x=2.072`, `val_loss_4x=2.154`.
+- Scale-invariant p-RoPE: `val_loss_train=2.076`, `val_loss_2x=2.035`, `val_loss_4x=2.081`.
+
+This supports `core_claim_plus`: beyond the Gaussian diagnostic, the paper's actual scale-invariant attention transform improves a scaled train-short/test-long language-model setting over p-RoPE and LogN+p-RoPE baselines at the same model size and training budget.
+
 Job `505e3ae2-048` completed successfully on CPU and wrote `scoring/scores.json`.
 
 Gaussian attention profile at 65k context:
@@ -40,11 +48,11 @@ On 2026-06-01, an integrity audit found that the previous `tiny_lm_train_short` 
 
 The audit also flagged that p-RoPE should rotate only high-frequency dimensions. The supplemental tiny LM now masks lower-frequency RoPE pairs to identity while keeping the paper's p-RoPE effective base of 1024.
 
-After audit, the defensible official milestone is `core_claim`: the actual scale-invariant logit transform runs, evaluation reads the method artifact, and the Gaussian diagnostic supports the paper's central attention-profile claim. The corrected Wikitext/p-RoPE language-model run is still pending and is required before restoring `core_claim_plus`.
+After audit and job `0e27c259-c76`, the defensible milestone is `core_claim_plus`: the actual scale-invariant logit transform runs, evaluation reads the official Gaussian method artifact, and the corrected Wikitext-2 supplemental language-model diagnostic also supports the method over matched baselines.
 
 ## Remaining
 
-The main remaining gaps are the corrected Wikitext/p-RoPE supplemental language-model run, full FineWeb-scale language modeling, and needle retrieval. The full FineWeb and retrieval settings require substantially larger training runs than the available budget and are left as future expansion targets.
+The main remaining gaps are full FineWeb-scale language modeling and needle retrieval. Those settings require substantially larger training runs than the available budget and are left as future expansion targets.
 
 ## Issues
 
