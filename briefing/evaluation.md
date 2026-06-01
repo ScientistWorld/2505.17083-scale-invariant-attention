@@ -1,15 +1,24 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+For language modeling, use mean validation cross-entropy loss at 4k, 16k, and 64k tokens. Lower is better. The main length-generalization metric is the 64k validation loss after training at 4k.
+
+For retrieval, use exact-match accuracy on city-number pairs in long contexts. Higher is better. The main retrieval metric is 64k-context accuracy after training or fine-tuning only at 4k.
+
+For attention-profile diagnostics, use:
+
+- `range_mass_cv`: coefficient of variation of total attention mass across logarithmic distance ranges. Lower is better.
+- `entropy_log_slope`: slope of within-range entropy against log distance. Lower is better and indicates increasing sparsity with distance.
+- `local_100_mass`: total attention mass assigned to the most recent 100 tokens. Higher is better as a local-context constraint.
+- `max_range_mass_share`: largest range mass divided by total measured range mass. Lower is better.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+Reference baselines include unmodified positional attention, position-encoding variants, global logit scaling, and linear-bias attention. The paper reports language-model validation loss and retrieval accuracy for these baselines and for the proposed system in `scoring/reference.json`.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+The main paper protocol trains GPT-style models from scratch on fixed FineWeb token streams and evaluates fixed validation streams at 4k, 16k, and 64k context lengths. The retrieval protocol fine-tunes at 4k on contexts containing city-number facts and evaluates exact retrieval at 4k, 16k, and 64k.
+
+This reproduction first implements the paper's attention-profile diagnostic using IID Gaussian logits. The method writes an artifact under `outputs/attention_analysis/metrics.json`; `scripts/evaluate.sh` scores only that artifact through code in `eval/`.

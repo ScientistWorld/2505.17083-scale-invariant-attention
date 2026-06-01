@@ -17,4 +17,5 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+python baseline/run_attention_baseline.py "$@"
+bash scripts/evaluate.sh outputs/attention_analysis/metrics.json

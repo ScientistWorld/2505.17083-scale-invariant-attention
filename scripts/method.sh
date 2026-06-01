@@ -10,5 +10,5 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python method/run_attention_analysis.py "$@"
+bash scripts/evaluate.sh outputs/attention_analysis/metrics.json

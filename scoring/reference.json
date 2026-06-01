@@ -1,0 +1,80 @@
+{
+  "experiments": {
+    "gaussian_attention_profile": {
+      "description": "Gaussian-logit attention profile analysis from the paper's theoretical section and Figure 1/2.",
+      "weight": 0.4,
+      "primary_metric": "range_mass_cv",
+      "metrics": {
+        "range_mass_cv": {"higher_is_better": false, "coefficient": -1.0},
+        "entropy_log_slope": {"higher_is_better": false, "coefficient": -0.7},
+        "local_100_mass": {"higher_is_better": true, "coefficient": 0.6},
+        "global_entropy": {"higher_is_better": false, "coefficient": -0.2},
+        "max_range_mass_share": {"higher_is_better": false, "coefficient": -0.5},
+        "mean_range_entropy": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "no_scale_gaussian": {
+          "type": "baseline",
+          "range_mass_cv": 1.45,
+          "entropy_log_slope": 0.99,
+          "local_100_mass": 0.0015,
+          "global_entropy": 10.32,
+          "max_range_mass_share": 0.85,
+          "mean_range_entropy": 6.12
+        },
+        "logn_gaussian": {
+          "type": "baseline",
+          "range_mass_cv": 1.73,
+          "entropy_log_slope": 0.24,
+          "local_100_mass": 0.0002,
+          "global_entropy": 5.45,
+          "max_range_mass_share": 0.93,
+          "mean_range_entropy": 3.01
+        },
+        "scale_invariant_gaussian": {
+          "type": "proposed",
+          "range_mass_cv": 0.21,
+          "entropy_log_slope": 0.50,
+          "local_100_mass": 0.18,
+          "global_entropy": 6.85,
+          "max_range_mass_share": 0.38,
+          "mean_range_entropy": 3.95
+        }
+      }
+    },
+    "language_model_train4k": {
+      "description": "Paper Table 1: 162M GPT-style language model trained at 4k context and validated at 4k/16k/64k.",
+      "weight": 0.4,
+      "primary_metric": "val_loss_64k",
+      "metrics": {
+        "val_loss_4k": {"higher_is_better": false, "coefficient": -0.4},
+        "val_loss_16k": {"higher_is_better": false, "coefficient": -0.8},
+        "val_loss_64k": {"higher_is_better": false, "coefficient": -1.0}
+      },
+      "results": {
+        "rope": {"type": "baseline", "val_loss_4k": 3.261, "val_loss_16k": 3.936, "val_loss_64k": 5.26},
+        "p_rope": {"type": "baseline", "val_loss_4k": 3.26, "val_loss_16k": 3.984, "val_loss_64k": 5.735},
+        "logn_p_rope": {"type": "baseline", "val_loss_4k": 3.256, "val_loss_16k": 3.262, "val_loss_64k": 3.317},
+        "alibi": {"type": "baseline", "val_loss_4k": 3.281, "val_loss_16k": 3.272, "val_loss_64k": 3.27},
+        "scale_invariant_p_rope": {"type": "proposed", "val_loss_4k": 3.244, "val_loss_16k": 3.235, "val_loss_64k": 3.247}
+      }
+    },
+    "needle_retrieval": {
+      "description": "Paper Table 2: long-context needle-in-a-haystack retrieval accuracy after 300 fine-tuning steps.",
+      "weight": 0.2,
+      "primary_metric": "accuracy_64k",
+      "metrics": {
+        "accuracy_4k": {"higher_is_better": true, "coefficient": 0.3},
+        "accuracy_16k": {"higher_is_better": true, "coefficient": 0.7},
+        "accuracy_64k": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "rope": {"type": "baseline", "accuracy_4k": 0.962, "accuracy_16k": 0.0, "accuracy_64k": 0.0},
+        "p_rope": {"type": "baseline", "accuracy_4k": 0.966, "accuracy_16k": 0.25, "accuracy_64k": 0.0},
+        "logn_p_rope": {"type": "baseline", "accuracy_4k": 0.969, "accuracy_16k": 0.962, "accuracy_64k": 0.939},
+        "alibi": {"type": "baseline", "accuracy_4k": 0.957, "accuracy_16k": 0.02, "accuracy_64k": 0.003},
+        "scale_invariant_p_rope": {"type": "proposed", "accuracy_4k": 0.965, "accuracy_16k": 0.969, "accuracy_64k": 0.969}
+      }
+    }
+  }
+}

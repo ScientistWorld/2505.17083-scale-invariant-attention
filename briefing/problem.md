@@ -1,17 +1,20 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can a dense autoregressive attention mechanism trained on shorter contexts remain effective when evaluated on much longer contexts?
+
+The core challenge is length generalization: a model should preserve language-modeling quality and retrieval ability when the context grows from the training length to substantially longer validation lengths.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Long-context inference is useful only if models can use both recent local context and distant global context. Methods that collapse to local-only behavior miss far-away information, while methods that spread attention too diffusely lose precision and degrade language modeling.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution should:
+
+- Maintain low validation loss at the training context length.
+- Generalize to longer validation contexts without a large loss increase.
+- Preserve long-context retrieval accuracy on hidden facts placed in large bodies of text.
+- Maintain a healthy attention profile that does not ignore local context or place nearly all mass in one broad distance range.

@@ -2,36 +2,20 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+Implemented the paper's scale-invariant attention logit transform and a Gaussian-logit attention-profile experiment. The method writes raw profile artifacts to `outputs/attention_analysis/metrics.json`, and the evaluator scores that artifact without importing from `method/`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+Pending compute job. The current target is the paper's Gaussian attention-property claim, not yet the full FineWeb language-model training run.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+Run the submitted job and inspect `scoring/scores.json`. If the Gaussian diagnostic supports the claim, expand toward a scaled language-model experiment with the same logit transform and p-RoPE.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+Full paper-scale pretraining is far beyond a first smoke test: the paper used 162M and 304M parameter GPT-style models over billions of tokens. This reproduction starts with the paper's theoretical Gaussian-logit experiment and leaves the full language-model path as the next expansion.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+The current experiment reproduces the paper's Gaussian-logit attention analysis rather than full GPT-style FineWeb pretraining. This is a scale/procedure subset, not an algorithm replacement: the implemented computation is the paper's exact position-dependent logit transformation.
