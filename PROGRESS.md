@@ -2,19 +2,27 @@
 
 ## What Works
 
-Implemented the paper's scale-invariant attention logit transform and a Gaussian-logit attention-profile experiment. The method writes raw profile artifacts to `outputs/attention_analysis/metrics.json`, and the evaluator scores that artifact without importing from `method/`.
+Implemented and ran the paper's scale-invariant attention logit transform in the Gaussian-logit setting used for the paper's theoretical and Figure 1/2 analysis. The method writes raw profile artifacts to `outputs/attention_analysis/metrics.json`, and the evaluator scores that artifact without importing from `method/`.
 
 ## Results
 
-Pending compute job. The current target is the paper's Gaussian attention-property claim, not yet the full FineWeb language-model training run.
+Job `505e3ae2-048` completed successfully on CPU and wrote `scoring/scores.json`.
+
+Gaussian attention profile at 65k context:
+
+- No scaling: `range_mass_cv=1.396`, `entropy_log_slope=0.962`, `local_100_mass=0.0015`.
+- LogN: `range_mass_cv=1.408`, `entropy_log_slope=0.371`, `local_100_mass=0.0021`.
+- Scale-invariant attention: `range_mass_cv=0.096`, `entropy_log_slope=0.210`, `local_100_mass=0.305`.
+
+This supports the core attention-profile claim: the proposed transform balances total attention across logarithmic ranges while preserving local attention far better than the baselines.
 
 ## Remaining
 
-Run the submitted job and inspect `scoring/scores.json`. If the Gaussian diagnostic supports the claim, expand toward a scaled language-model experiment with the same logit transform and p-RoPE.
+The main remaining gap is full language-model reproduction with p-RoPE on FineWeb-style token streams. That would require a scaled GPT-style training implementation and GPU time. The current environment is usable for the paper's core attention-transform claim but does not reproduce the paper's Table 1 or Table 2 training results.
 
 ## Issues
 
-Full paper-scale pretraining is far beyond a first smoke test: the paper used 162M and 304M parameter GPT-style models over billions of tokens. This reproduction starts with the paper's theoretical Gaussian-logit experiment and leaves the full language-model path as the next expansion.
+Full paper-scale pretraining is far beyond this first reproduction: the paper used 162M and 304M parameter GPT-style models over billions of tokens. This reproduction covers the exact logit transform and Gaussian diagnostic, leaving the full language-model path as future expansion.
 
 ## Deviations from Paper
 
