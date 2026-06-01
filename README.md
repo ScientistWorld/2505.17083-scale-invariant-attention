@@ -58,7 +58,7 @@ m_t = -2 * log(1 + t / tau)
 
 The simplified form uses the paper's boundary condition `a_0^2 = 1` and `m_0 = 0`, giving `alpha = beta = exp(0.5)`. The paper selects `tau = 10` in experiments.
 
-In full language-model experiments, the transform is paired with p-RoPE in a GPT-2-style model using RMSNorm, squared ReLU, QK normalization, and dense attention. The paper also evaluates related baselines such as RoPE, p-RoPE, LogN scaling, and ALiBi.
+In full language-model experiments, the transform is paired with p-RoPE in a GPT-2-style model using RMSNorm, squared ReLU, QK normalization, and dense attention. p-RoPE applies rotary position embeddings only to the high-frequency subspace and leaves low-frequency/high-wavelength pairs unrotated. The paper also evaluates related baselines such as RoPE, p-RoPE, LogN scaling, and ALiBi.
 
 ## Main Claims
 
@@ -99,7 +99,7 @@ The main paper protocol trains GPT-style models from scratch on fixed FineWeb to
 
 This reproduction first implements the paper's attention-profile diagnostic using IID Gaussian logits. The method writes an artifact under `outputs/attention_analysis/metrics.json`; `scripts/evaluate.sh` scores only that artifact through code in `eval/`.
 
-The reproduction also includes a scaled language-model experiment. It trains a small GPT-style model from scratch at 128-token context and evaluates the same checkpoint at 128, 256, and 512 tokens. This is recorded under `tiny_lm_train_short` so it is not confused with the paper's full 4k/16k/64k FineWeb experiment.
+The reproduction also includes a supplemental scaled language-model experiment. It trains a small GPT-style model from scratch at 128-token context on downloaded Wikitext-2 raw text and evaluates the same checkpoint at 128, 256, and 512 tokens. This is documented in progress notes rather than encoded as paper reference numbers because the paper's reported language-model table used FineWeb at much larger scale.
 
 ---
 
@@ -179,12 +179,36 @@ The reproduction also includes a scaled language-model experiment. It trains a s
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 12m | **GPU**: 0.0h
+- **Jobs**: 5 total (5 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-01 08:00] - method_runs
+- Implemented the paper's scale-invariant logit transform and Gaussian attention-profile diagnostic.
+- Downgraded from `core_claim` pending a rerun of the corrected scaled language-model experiment with high-frequency-only p-RoPE and downloaded text data.
+
+### [2026-06-01 08:20] - core_claim
+- Audited the corrected scoring contract and confirmed the official `gaussian_attention_profile` score is generated from method artifacts, not copied from the paper.
+- The exact scale-invariant logit transform substantially improves range-mass balance and local attention retention over the Gaussian baselines, supporting the paper's core attention-profile claim.
+- `core_claim_plus` remains pending until the corrected Wikitext/p-RoPE supplemental language-model run completes.
+
+### [2026-06-01 08:55] - core_claim_plus
+- Job `0e27c259-c76` completed successfully and regenerated the corrected Wikitext-2 tiny language-model artifact with p-RoPE rotating only the high-frequency subspace.
+- On the supplemental train-128/evaluate-128-256-512 setting, scale-invariant p-RoPE achieved the best loss at every length, including `val_loss_512=2.081` versus LogN+p-RoPE `2.154` and p-RoPE `2.231`.
+- Official `scoring/scores.json` remains reserved for paper-reference experiments; the supplemental scaled LM result is recorded in `scoring/supplemental_tiny_lm.json`.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.

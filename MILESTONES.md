@@ -19,4 +19,4 @@
 - Official `scoring/scores.json` remains reserved for paper-reference experiments; the supplemental scaled LM result is recorded in `scoring/supplemental_tiny_lm.json`.
 
 ## Stop Justification
-- Stopped at `core_claim_plus`: the core Gaussian diagnostic and an additional scaled language-model setting support the method. Full FineWeb-scale language modeling and needle retrieval remain beyond the current budgeted reproduction.
+- Completed at milestone `core_claim_plus`.
