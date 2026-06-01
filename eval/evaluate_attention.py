@@ -44,8 +44,10 @@ def evaluate_attention_artifact(artifact: Path) -> dict:
         ranges = method["ranges"]
         masses = [v["mass_mean"] for v in ranges.values()]
         entropies = [v["entropy_mean"] for v in ranges.values()]
+        range_mass_cv = coefficient_of_variation(masses)
         results[REFERENCE_METHOD_NAMES[raw_name]] = {
-            "range_mass_cv": coefficient_of_variation(masses),
+            "slice_range_mass_cv": range_mass_cv,
+            "range_mass_cv": range_mass_cv,
             "entropy_log_slope": entropy_log_slope(ranges),
             "local_100_mass": method["local_100_mass_mean"],
             "global_entropy": method["global_entropy_mean"],

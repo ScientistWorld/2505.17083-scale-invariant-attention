@@ -8,8 +8,8 @@ The workspace contained a working implementation of the paper's attention-logit 
 
 - **Minor:** `briefing/evaluation.md` described reproduction-specific scripts and named method families, which leaked solution context into a method-agnostic file.
 - **Minor:** `scoring/EXPERIMENTS.md` documented a supplemental experiment that is not present in `scoring/scores.json`.
-- **Minor:** `scoring/reference.json` used the train/test slice metric as the experiment primary metric while official `scores.json` reports the full-profile metric.
-- **Minor:** Train/test split scores did not expose the official primary metric name, so the hidden split could not validate the same primary metric used by the main scorer.
+- **Minor:** `scoring/reference.json` was temporarily changed to use the full-profile metric as the primary metric, which made train/test slice scores compare against paper-level full-profile baseline values.
+- **Minor:** Official `scores.json` did not emit the split-aware primary metric name, even though the train/test split is designed around held-in and held-out distance ranges.
 - **Cosmetic:** Generated root core dumps and Python cache files were present locally.
 
 ## Fixes Applied
@@ -17,9 +17,9 @@ The workspace contained a working implementation of the paper's attention-logit 
 - Rewrote `briefing/evaluation.md` to describe the problem and artifact contract without revealing implementation details.
 - Trimmed `scoring/EXPERIMENTS.md` so it corresponds exactly to the official `gaussian_attention_profile` experiment in `scores.json`.
 - Adjusted `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, and `scoring/DIRECTION.md` to keep guidance high-level and method-safe.
-- Changed the official primary metric for `gaussian_attention_profile` to `range_mass_cv`.
-- Updated `eval/train/evaluate.py` and `eval/test/evaluate.py` to emit `range_mass_cv` as the primary split metric while retaining the slice-specific metric names.
-- Regenerated `scoring/scores_train.json` and `scoring/scores_test.json`.
+- Restored the official primary metric for `gaussian_attention_profile` to `slice_range_mass_cv`, which is the metric used by the train/test split and avoids treating slice values as paper-level full-profile values.
+- Updated `eval/evaluate_attention.py` so official `scores.json` emits `slice_range_mass_cv` from the method artifact alongside the full-profile metrics.
+- Regenerated `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json`.
 - Removed local generated core/cache files and verified all download URLs return HTTP 200.
 
 ## Final Judgment
