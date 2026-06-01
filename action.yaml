@@ -1,8 +1,9 @@
-# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 1
-test: true
+# This iteration writes files only — do NOT submit compute jobs.
+# Once you set action to 'done', STOP immediately.
+# Do NOT sleep, poll, or wait. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Job 0e27c259-c76 validated official Gaussian scoring and produced a corrected Wikitext-2 supplemental tiny-LM result where scale-invariant p-RoPE beats p-RoPE and LogN+p-RoPE at all evaluated lengths."
+notes: ""
