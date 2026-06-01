@@ -1,17 +1,20 @@
 #!/bin/bash
-# Example job script submitted via the end-of-turn YAML block.
-#
-# This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
-#   - GPU(s) available
-#   - No internet access
-#
-# Make sure all data, code, and dependencies are already in the
-# workspace or baked into the container before submitting.
-
-set -e
+set -euo pipefail
 
 cd /home/user
 
-bash scripts/reproduce.sh
-python validate.py --compare
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
+
+python - <<'PY'
+import json
+from pathlib import Path
+
+for name in ("scores_train.json", "scores_test.json"):
+    path = Path("scoring") / name
+    payload = json.loads(path.read_text())
+    exp = payload["experiments"]["gaussian_attention_profile"]
+    methods = sorted(exp["results"])
+    metrics = sorted(next(iter(exp["results"].values())))
+    print(f"{name}: slice={exp['_slice']} methods={methods} metrics={metrics}")
+PY

@@ -1,9 +1,5 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# Run the train/test split evaluators on the compute node.
+action: submit
 gpus: 0
 test: false
-milestone: core_claim_plus
-notes: "Improvements: self-contained held-out evaluator, split-aware min_range_mass constraint, explicit slice markers, metric descriptions. Notes: no split score stubs; runner should confirm train/test primary metric separation."
+notes: "CPU post-hoc run of scripts/evaluate_train.sh and scripts/evaluate_test.sh against outputs/attention_analysis/metrics.json."
