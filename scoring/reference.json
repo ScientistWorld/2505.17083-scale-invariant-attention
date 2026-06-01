@@ -1,7 +1,7 @@
 {
   "experiments": {
     "gaussian_attention_profile": {
-      "description": "Gaussian-logit attention profile analysis from the paper's theoretical section and Figure 1/2.",
+      "description": "Gaussian-logit attention profile analysis from the paper's theoretical section and Figure 1/2. The paper reports this diagnostic graphically, so these scalar targets are computed from the paper-specified IID Gaussian protocol rather than transcribed from a numeric table.",
       "weight": 0.4,
       "primary_metric": "range_mass_cv",
       "metrics": {
@@ -15,30 +15,30 @@
       "results": {
         "no_scale_gaussian": {
           "type": "baseline",
-          "range_mass_cv": 1.45,
-          "entropy_log_slope": 0.99,
-          "local_100_mass": 0.0015,
-          "global_entropy": 10.32,
-          "max_range_mass_share": 0.85,
-          "mean_range_entropy": 6.12
+          "range_mass_cv": 1.3961509029452008,
+          "entropy_log_slope": 0.9623580762864946,
+          "local_100_mass": 0.0015244496473225471,
+          "global_entropy": 10.590922322332743,
+          "max_range_mass_share": 0.8474954826100938,
+          "mean_range_entropy": 7.337717014589358
         },
         "logn_gaussian": {
           "type": "baseline",
-          "range_mass_cv": 1.73,
-          "entropy_log_slope": 0.24,
-          "local_100_mass": 0.0002,
-          "global_entropy": 5.45,
-          "max_range_mass_share": 0.93,
-          "mean_range_entropy": 3.01
+          "range_mass_cv": 1.4076502496002388,
+          "entropy_log_slope": 0.3712022549637798,
+          "local_100_mass": 0.002112517871173287,
+          "global_entropy": 3.8030116152174487,
+          "max_range_mass_share": 0.8534504881153419,
+          "mean_range_entropy": 2.4721104597178627
         },
         "scale_invariant_gaussian": {
           "type": "proposed",
-          "range_mass_cv": 0.21,
-          "entropy_log_slope": 0.50,
-          "local_100_mass": 0.18,
-          "global_entropy": 6.85,
-          "max_range_mass_share": 0.38,
-          "mean_range_entropy": 3.95
+          "range_mass_cv": 0.09599743534108406,
+          "entropy_log_slope": 0.20972944905797156,
+          "local_100_mass": 0.3048636992833091,
+          "global_entropy": 4.583194857997761,
+          "max_range_mass_share": 0.27594627050997156,
+          "mean_range_entropy": 3.5840280799462216
         }
       }
     },
