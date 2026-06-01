@@ -16,4 +16,4 @@
 
 set -e
 
-uv pip install --system numpy
+echo "No Python package installs are required for the current benchmark."

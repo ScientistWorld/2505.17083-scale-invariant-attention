@@ -5,9 +5,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
-
-import numpy as np
 
 
 REFERENCE_METHOD_NAMES = {
@@ -18,8 +17,9 @@ REFERENCE_METHOD_NAMES = {
 
 
 def coefficient_of_variation(values: list[float]) -> float:
-    arr = np.asarray(values, dtype=np.float64)
-    return float(arr.std(ddof=0) / np.clip(arr.mean(), 1e-300, None))
+    mean = sum(values) / len(values)
+    variance = sum((x - mean) ** 2 for x in values) / len(values)
+    return math.sqrt(variance) / max(mean, 1e-300)
 
 
 def entropy_log_slope(ranges: dict[str, dict[str, float]]) -> float:
@@ -27,11 +27,14 @@ def entropy_log_slope(ranges: dict[str, dict[str, float]]) -> float:
     ys = []
     for key, stats in ranges.items():
         start, end = [int(x) for x in key.split("_")]
-        midpoint = np.sqrt(start * end)
-        xs.append(np.log(midpoint))
+        midpoint = math.sqrt(start * end)
+        xs.append(math.log(midpoint))
         ys.append(stats["entropy_mean"])
-    slope, _ = np.polyfit(np.asarray(xs), np.asarray(ys), deg=1)
-    return float(slope)
+    x_mean = sum(xs) / len(xs)
+    y_mean = sum(ys) / len(ys)
+    numerator = sum((x - x_mean) * (y - y_mean) for x, y in zip(xs, ys))
+    denominator = sum((x - x_mean) ** 2 for x in xs)
+    return numerator / denominator
 
 
 def evaluate(artifact: Path) -> dict:
@@ -46,8 +49,8 @@ def evaluate(artifact: Path) -> dict:
             "entropy_log_slope": entropy_log_slope(ranges),
             "local_100_mass": method["local_100_mass_mean"],
             "global_entropy": method["global_entropy_mean"],
-            "max_range_mass_share": float(max(masses) / np.clip(sum(masses), 1e-300, None)),
-            "mean_range_entropy": float(np.mean(entropies)),
+            "max_range_mass_share": max(masses) / max(sum(masses), 1e-300),
+            "mean_range_entropy": sum(entropies) / len(entropies),
         }
     return {
         "experiments": {

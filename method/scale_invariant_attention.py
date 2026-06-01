@@ -11,47 +11,40 @@ attention matrix with query index i and key index j, t = i - j.
 
 from __future__ import annotations
 
-import numpy as np
+import math
 
 
-def scale_invariant_factors(distances: np.ndarray, tau: float = 10.0) -> tuple[np.ndarray, np.ndarray]:
-    """Return multiplicative a_t and additive m_t factors for distances t."""
+def scale_invariant_factor(distance: int, tau: float = 10.0) -> tuple[float, float]:
+    """Return multiplicative a_t and additive m_t factors for one distance."""
 
-    t = np.asarray(distances, dtype=np.float64)
-    if np.any(t < 0):
-        raise ValueError("distances must be non-negative")
+    if distance < 0:
+        raise ValueError("distance must be non-negative")
     if tau <= 0:
         raise ValueError("tau must be positive")
 
-    # With alpha = beta = exp(1/2), beta / alpha = 1 and log(alpha) = 1/2.
-    a_squared = 2.0 * (np.log1p(t / tau) - 0.5 + 1.0)
-    a = np.sqrt(a_squared)
-    m = -a_squared + 1.0
+    # With alpha = beta = exp(1/2), beta / alpha = 1 and log(alpha) = 1/2:
+    # a_t^2 = 1 + 2 log(1 + t/tau), m_t = -2 log(1 + t/tau).
+    log_term = math.log1p(distance / tau)
+    a = math.sqrt(1.0 + 2.0 * log_term)
+    m = -2.0 * log_term
     return a, m
 
 
-def transform_logits(base_logits: np.ndarray, tau: float = 10.0) -> np.ndarray:
-    """Apply the paper's position-dependent scale-invariant logit transform."""
+def scale_invariant_tables(length: int, tau: float = 10.0) -> tuple[list[float], list[float]]:
+    """Precompute a_t and m_t for distances 0..length-1."""
 
-    distances = np.arange(base_logits.shape[-1], dtype=np.float64)
-    a, m = scale_invariant_factors(distances, tau=tau)
-    return base_logits * a + m
-
-
-def logn_transform(base_logits: np.ndarray, scale: float = 0.4) -> np.ndarray:
-    """Apply the LogN / scalable-softmax transform used as a paper baseline."""
-
-    n = base_logits.shape[-1]
-    return base_logits * (scale * np.log(max(n, 2)))
+    factors = [scale_invariant_factor(t, tau=tau) for t in range(length)]
+    return [x[0] for x in factors], [x[1] for x in factors]
 
 
-def stable_softmax(logits: np.ndarray) -> np.ndarray:
-    shifted = logits - np.max(logits, axis=-1, keepdims=True)
-    weights = np.exp(shifted)
-    return weights / np.sum(weights, axis=-1, keepdims=True)
+def transform_logit(base_logit: float, distance: int, tau: float = 10.0) -> float:
+    """Apply the paper's position-dependent scale-invariant transform."""
+
+    a, m = scale_invariant_factor(distance, tau=tau)
+    return base_logit * a + m
 
 
-def attention_entropy(weights: np.ndarray) -> np.ndarray:
-    safe = np.clip(weights, 1e-300, 1.0)
-    return -np.sum(weights * np.log(safe), axis=-1)
+def logn_multiplier(length: int, scale: float = 0.4) -> float:
+    """Return the LogN / scalable-softmax multiplier used as a baseline."""
 
+    return scale * math.log(max(length, 2))
