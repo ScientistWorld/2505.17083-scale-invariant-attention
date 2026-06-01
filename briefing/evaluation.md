@@ -23,4 +23,4 @@ The main paper protocol trains GPT-style models from scratch on fixed FineWeb to
 
 This reproduction first implements the paper's attention-profile diagnostic using IID Gaussian logits. The method writes an artifact under `outputs/attention_analysis/metrics.json`; `scripts/evaluate.sh` scores only that artifact through code in `eval/`.
 
-The reproduction also includes a scaled language-model experiment. It trains a small GPT-style model from scratch at 128-token context and evaluates the same checkpoint at 128, 256, and 512 tokens. This is recorded under `tiny_lm_train_short` so it is not confused with the paper's full 4k/16k/64k FineWeb experiment.
+The reproduction also includes a supplemental scaled language-model experiment. It trains a small GPT-style model from scratch at 128-token context on downloaded Wikitext-2 raw text and evaluates the same checkpoint at 128, 256, and 512 tokens. This is documented in progress notes rather than encoded as paper reference numbers because the paper's reported language-model table used FineWeb at much larger scale.

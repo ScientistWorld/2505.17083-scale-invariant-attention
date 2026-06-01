@@ -23,7 +23,7 @@ import torch.nn.functional as F
 
 @dataclass
 class Config:
-    vocab_size: int = 128
+    vocab_size: int = 256
     d_model: int = 128
     n_layers: int = 4
     n_heads: int = 4
@@ -46,6 +46,21 @@ def make_stream(length: int, vocab_size: int, seed: int) -> torch.Tensor:
         else:
             x[i] = (x[i - 1] + x[i - 4] + i) % vocab_size
     return x
+
+
+def make_text_stream(path: str, length: int, vocab_size: int) -> torch.Tensor:
+    """Load a fixed byte-level stream from a downloaded text corpus."""
+
+    raw = Path(path).read_bytes()
+    if not raw:
+        raise ValueError(f"text corpus is empty: {path}")
+    tokens = torch.tensor(list(raw), dtype=torch.long)
+    if vocab_size < 256:
+        tokens = tokens.remainder(vocab_size)
+    if tokens.numel() < length:
+        repeats = math.ceil(length / tokens.numel())
+        tokens = tokens.repeat(repeats)
+    return tokens[:length].clone()
 
 
 def batch_from_stream(stream: torch.Tensor, batch_size: int, seq_len: int, device: torch.device) -> tuple[torch.Tensor, torch.Tensor]:
@@ -75,7 +90,7 @@ def apply_rope(x: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor) -> torch.T
 
 
 class CausalSelfAttention(nn.Module):
-    def __init__(self, cfg: Config, mode: str, tau: float, logn_scale: float) -> None:
+    def __init__(self, cfg: Config, mode: str, tau: float, logn_scale: float, rope_fraction: float) -> None:
         super().__init__()
         self.mode = mode
         self.tau = tau
@@ -87,11 +102,24 @@ class CausalSelfAttention(nn.Module):
         self.q_norm = RMSNorm(self.head_dim)
         self.k_norm = RMSNorm(self.head_dim)
 
+        if not (0.0 <= rope_fraction <= 1.0):
+            raise ValueError("rope_fraction must be between 0 and 1")
+
+        pair_count = self.head_dim // 2
         inv_freq = 1.0 / (1024.0 ** (torch.arange(0, self.head_dim, 2).float() / self.head_dim))
         freqs = torch.einsum("i,j->ij", torch.arange(cfg.max_len).float(), inv_freq)
         emb = torch.repeat_interleave(freqs, 2, dim=-1)
-        self.register_buffer("rope_cos", emb.cos(), persistent=False)
-        self.register_buffer("rope_sin", emb.sin(), persistent=False)
+        cos = emb.cos()
+        sin = emb.sin()
+        # p-RoPE keeps only the highest-frequency RoPE pairs and leaves the
+        # lower-frequency/high-wavelength pairs as identity (NoPE).
+        rotate_pairs = round(pair_count * rope_fraction)
+        pair_mask = torch.arange(pair_count) < rotate_pairs
+        dim_mask = torch.repeat_interleave(pair_mask, 2)
+        cos[:, ~dim_mask] = 1.0
+        sin[:, ~dim_mask] = 0.0
+        self.register_buffer("rope_cos", cos, persistent=False)
+        self.register_buffer("rope_sin", sin, persistent=False)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         bsz, seqlen, _ = x.shape
@@ -125,10 +153,10 @@ class CausalSelfAttention(nn.Module):
 
 
 class Block(nn.Module):
-    def __init__(self, cfg: Config, mode: str, tau: float, logn_scale: float) -> None:
+    def __init__(self, cfg: Config, mode: str, tau: float, logn_scale: float, rope_fraction: float) -> None:
         super().__init__()
         self.attn_norm = RMSNorm(cfg.d_model)
-        self.attn = CausalSelfAttention(cfg, mode, tau, logn_scale)
+        self.attn = CausalSelfAttention(cfg, mode, tau, logn_scale, rope_fraction)
         self.mlp_norm = RMSNorm(cfg.d_model)
         self.mlp_fc = nn.Linear(cfg.d_model, 4 * cfg.d_model)
         self.mlp_proj = nn.Linear(4 * cfg.d_model, cfg.d_model)
@@ -141,11 +169,11 @@ class Block(nn.Module):
 
 
 class TinyGPT(nn.Module):
-    def __init__(self, cfg: Config, mode: str, tau: float, logn_scale: float) -> None:
+    def __init__(self, cfg: Config, mode: str, tau: float, logn_scale: float, rope_fraction: float) -> None:
         super().__init__()
         self.tok = nn.Embedding(cfg.vocab_size, cfg.d_model)
         self.emb_norm = RMSNorm(cfg.d_model)
-        self.blocks = nn.ModuleList([Block(cfg, mode, tau, logn_scale) for _ in range(cfg.n_layers)])
+        self.blocks = nn.ModuleList([Block(cfg, mode, tau, logn_scale, rope_fraction) for _ in range(cfg.n_layers)])
         self.out_norm = RMSNorm(cfg.d_model)
         self.head = nn.Linear(cfg.d_model, cfg.vocab_size, bias=False)
 
@@ -171,10 +199,14 @@ def evaluate(model: nn.Module, stream: torch.Tensor, seq_lens: list[int], batche
 
 def run_one(mode: str, args: argparse.Namespace, device: torch.device) -> dict[str, float]:
     torch.manual_seed(args.seed)
-    cfg = Config(max_len=args.max_eval_len)
-    train_stream = make_stream(args.train_tokens, cfg.vocab_size, args.seed)
-    val_stream = make_stream(args.val_tokens, cfg.vocab_size, args.seed + 1000)
-    model = TinyGPT(cfg, mode, args.tau, args.logn_scale).to(device)
+    cfg = Config(vocab_size=args.vocab_size, max_len=args.max_eval_len)
+    if args.dataset == "wikitext":
+        train_stream = make_text_stream(args.train_text, args.train_tokens, cfg.vocab_size)
+        val_stream = make_text_stream(args.val_text, args.val_tokens, cfg.vocab_size)
+    else:
+        train_stream = make_stream(args.train_tokens, cfg.vocab_size, args.seed)
+        val_stream = make_stream(args.val_tokens, cfg.vocab_size, args.seed + 1000)
+    model = TinyGPT(cfg, mode, args.tau, args.logn_scale, args.rope_fraction).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, betas=(0.9, 0.95), weight_decay=0.0)
     model.train()
     for step in range(args.steps):
@@ -195,6 +227,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="outputs/tiny_lm/metrics.json")
     parser.add_argument("--modes", nargs="+", default=["p_rope", "logn_p_rope", "scale_invariant_p_rope"])
+    parser.add_argument("--dataset", choices=["wikitext", "procedural"], default="wikitext")
+    parser.add_argument("--train-text", default="data/downloads/wikitext-2/train.txt")
+    parser.add_argument("--val-text", default="data/downloads/wikitext-2/valid.txt")
+    parser.add_argument("--vocab-size", type=int, default=256)
     parser.add_argument("--steps", type=int, default=250)
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--train-seq-len", type=int, default=128)
@@ -207,6 +243,7 @@ def main() -> None:
     parser.add_argument("--lr", type=float, default=3e-4)
     parser.add_argument("--tau", type=float, default=10.0)
     parser.add_argument("--logn-scale", type=float, default=0.4)
+    parser.add_argument("--rope-fraction", type=float, default=0.5)
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--log-every", type=int, default=100)
     args = parser.parse_args()
@@ -220,6 +257,8 @@ def main() -> None:
             "steps": args.steps,
             "seed": args.seed,
             "device": str(device),
+            "dataset": args.dataset,
+            "rope_fraction": args.rope_fraction,
         },
         "results": results,
     }

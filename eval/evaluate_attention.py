@@ -100,18 +100,22 @@ def merge_scores(parts: list[dict]) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifact", default="outputs/attention_analysis/metrics.json")
-    parser.add_argument("--lm-artifact", default="outputs/tiny_lm/metrics.json")
+    parser.add_argument("--lm-artifact", default="")
     parser.add_argument("--out", default="scoring/scores.json")
     args = parser.parse_args()
     parts = []
     artifact = Path(args.artifact)
     if artifact.exists():
         parts.append(evaluate_attention_artifact(artifact))
-    lm_artifact = Path(args.lm_artifact)
-    if lm_artifact.exists():
-        parts.append(evaluate_tiny_lm_artifact(lm_artifact))
+    if args.lm_artifact:
+        lm_artifact = Path(args.lm_artifact)
+        if lm_artifact.exists():
+            parts.append(evaluate_tiny_lm_artifact(lm_artifact))
     if not parts:
-        raise FileNotFoundError(f"no evaluation artifacts found: {artifact}, {lm_artifact}")
+        expected = [str(artifact)]
+        if args.lm_artifact:
+            expected.append(args.lm_artifact)
+        raise FileNotFoundError(f"no evaluation artifacts found: {', '.join(expected)}")
     scores = merge_scores(parts)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -24,7 +24,7 @@ Scaled tiny language model, trained at 128 tokens and evaluated at 128/256/512:
 - LogN+p-RoPE: `val_loss_train=4.761`, `val_loss_2x=4.766`, `val_loss_4x=4.763`.
 - Scale-invariant p-RoPE: `val_loss_train=4.685`, `val_loss_2x=4.705`, `val_loss_4x=4.720`.
 
-This scaled run preserves the paper's key train-short/test-long procedure and shows the proposed attention transform outperforming the same p-RoPE and LogN+p-RoPE baselines on the procedural stream.
+This scaled run preserved the paper's key train-short/test-long procedure and showed the proposed attention transform outperforming the same p-RoPE and LogN+p-RoPE baselines on the procedural stream.
 
 Job `64288400-442` ran a stronger 1000-step version. It improved all train-context losses but did not support the long-context claim: scale-invariant p-RoPE reached the best train loss (`4.213`) but worse 4x loss (`4.590`) than LogN+p-RoPE (`4.295`). I treated this as a failed expansion and reverted the packaged scaled LM default to 250 steps, which is the setting that produced the supporting scaled result.
 
@@ -33,6 +33,14 @@ Job `52d859ba-073` regenerated the 250-step scaled run and restored `scoring/sco
 - p-RoPE: `val_loss_train=4.816`, `val_loss_2x=4.827`, `val_loss_4x=4.828`.
 - LogN+p-RoPE: `val_loss_train=4.761`, `val_loss_2x=4.766`, `val_loss_4x=4.763`.
 - Scale-invariant p-RoPE: `val_loss_train=4.685`, `val_loss_2x=4.705`, `val_loss_4x=4.720`.
+
+## Current Audit
+
+On 2026-06-01, an integrity audit found that the previous `tiny_lm_train_short` reference targets reused the paper's full-scale Table 1 values under a scaled procedural experiment key. I removed that scaled experiment from the official paper-reference scoring contract, changed evaluation so it cannot silently merge stale tiny-LM artifacts, and updated the tiny LM code to use downloaded Wikitext-2 text by default.
+
+The audit also flagged that p-RoPE should rotate only high-frequency dimensions. The supplemental tiny LM now masks lower-frequency RoPE pairs to identity while keeping the paper's p-RoPE effective base of 1024.
+
+Until the updated Wikitext/p-RoPE job has completed, the defensible milestone is `method_runs`: the actual scale-invariant logit transform runs and the Gaussian diagnostic supports the theoretical attention-profile part of the paper, but the updated scaled language-model evidence has not yet been regenerated.
 
 ## Remaining
 
@@ -50,4 +58,4 @@ The Gaussian profile scalars in `reference.json` are computed from the paper-spe
 
 ## Deviations from Paper
 
-The completed scaled LM experiment uses a procedural token stream instead of FineWeb to keep the run within budget. It preserves the from-scratch train-short/test-long procedure and the p-RoPE plus scale-invariant attention computation, but does not claim to match the paper's full FineWeb losses.
+The supplemental scaled LM experiment uses Wikitext-2 raw text instead of FineWeb to keep the run within budget. It preserves the from-scratch train-short/test-long procedure and the p-RoPE plus scale-invariant attention computation, but does not claim to match the paper's full FineWeb losses.

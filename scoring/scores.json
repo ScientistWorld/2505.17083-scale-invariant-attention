@@ -15,38 +15,16 @@
           "global_entropy": 10.590922322332743,
           "local_100_mass": 0.0015244496473225471,
           "max_range_mass_share": 0.8474954826100938,
-          "mean_range_entropy": 7.337717014589358,
+          "mean_range_entropy": 7.337717014589359,
           "range_mass_cv": 1.3961509029452008
         },
         "scale_invariant_gaussian": {
-          "entropy_log_slope": 0.20972944905797156,
+          "entropy_log_slope": 0.2097294490579715,
           "global_entropy": 4.583194857997761,
           "local_100_mass": 0.3048636992833091,
           "max_range_mass_share": 0.27594627050997156,
           "mean_range_entropy": 3.5840280799462216,
-          "range_mass_cv": 0.09599743534108406
-        }
-      }
-    },
-    "tiny_lm_train_short": {
-      "results": {
-        "logn_p_rope": {
-          "param_count_M": 0.823296,
-          "val_loss_2x": 4.765998284022014,
-          "val_loss_4x": 4.76304570833842,
-          "val_loss_train": 4.760788202285767
-        },
-        "p_rope": {
-          "param_count_M": 0.823296,
-          "val_loss_2x": 4.826587200164795,
-          "val_loss_4x": 4.827601273854573,
-          "val_loss_train": 4.815556446711223
-        },
-        "scale_invariant_p_rope": {
-          "param_count_M": 0.823296,
-          "val_loss_2x": 4.705190261205037,
-          "val_loss_4x": 4.7197355429331465,
-          "val_loss_train": 4.6848554611206055
+          "range_mass_cv": 0.09599743534108407
         }
       }
     }

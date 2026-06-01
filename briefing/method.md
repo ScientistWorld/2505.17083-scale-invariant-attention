@@ -16,7 +16,7 @@ m_t = -2 * log(1 + t / tau)
 
 The simplified form uses the paper's boundary condition `a_0^2 = 1` and `m_0 = 0`, giving `alpha = beta = exp(0.5)`. The paper selects `tau = 10` in experiments.
 
-In full language-model experiments, the transform is paired with p-RoPE in a GPT-2-style model using RMSNorm, squared ReLU, QK normalization, and dense attention. The paper also evaluates related baselines such as RoPE, p-RoPE, LogN scaling, and ALiBi.
+In full language-model experiments, the transform is paired with p-RoPE in a GPT-2-style model using RMSNorm, squared ReLU, QK normalization, and dense attention. p-RoPE applies rotary position embeddings only to the high-frequency subspace and leaves low-frequency/high-wavelength pairs unrotated. The paper also evaluates related baselines such as RoPE, p-RoPE, LogN scaling, and ALiBi.
 
 ## Main Claims
 

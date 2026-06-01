@@ -27,4 +27,9 @@ cd /home/user
 mkdir -p scoring
 
 ARTIFACT="${1:-outputs/attention_analysis/metrics.json}"
-python eval/evaluate_attention.py --artifact "$ARTIFACT" --out scoring/scores.json
+LM_ARGS=()
+if [ -n "${2:-}" ]; then
+    LM_ARGS=(--lm-artifact "$2")
+fi
+
+python eval/evaluate_attention.py --artifact "$ARTIFACT" "${LM_ARGS[@]}" --out scoring/scores.json

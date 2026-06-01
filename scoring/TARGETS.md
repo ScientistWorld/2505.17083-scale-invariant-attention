@@ -8,10 +8,6 @@ Tests whether a candidate attention scheme keeps attention mass balanced across 
 - **Constraint metrics**: `local_100_mass` (higher is better), `max_range_mass_share` (lower is better), `global_entropy` (lower is better)
 - **How to run**: `bash scripts/method.sh` followed by `bash scripts/evaluate.sh outputs/attention_analysis/metrics.json`
 
-## Primary: tiny_lm_train_short
+## Paper Extension: language_model_train4k
 
-Tests the paper's train-short/test-long language-modeling claim at reduced scale. A candidate trains a GPT-style model from scratch at 128-token context and is evaluated at 128, 256, and 512 tokens.
-
-- **Primary metric**: `val_loss_4x` (lower is better)
-- **Constraint metrics**: `val_loss_train` (lower is better), `param_count_M` (lower is better)
-- **How to run**: `python method/tiny_lm_experiment.py` followed by `bash scripts/evaluate.sh`
+The paper's full language-model target is the 162M GPT-style train-at-4k/evaluate-at-4k-16k-64k setting in `scoring/reference.json`. This workspace includes a supplemental tiny scaled run in `method/tiny_lm_experiment.py`, but official paper-reference scoring should use a separate experiment key unless the full FineWeb-style protocol is implemented.
