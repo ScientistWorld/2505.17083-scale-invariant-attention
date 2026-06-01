@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "core_claim_plus: actual scale-invariant logit transform runs and supports the central attention-profile claim; supplemental Wikitext tiny-LM train-short/test-long run also favors scale_invariant_p_rope at 128/256/512. Split scores populated with 5 train and 5 test metrics; no nulls or saturation."
+notes: "Audited fresh-clone distribution paths; Wikitext downloads are executable public curl fetches and no active shared-path fixes were needed."
