@@ -75,9 +75,10 @@ def evaluate_artifact(artifact: Path) -> dict:
             "range_mass_cv": coefficient_of_variation(masses),
             "entropy_log_slope": entropy_log_slope(ranges),
             "max_range_mass_share": max(masses) / max(sum(masses), 1e-300),
+            "min_range_mass": min(masses),
             "mean_range_entropy": sum(entropies) / len(entropies),
         }
-    return {"experiments": {EXPERIMENT: {"results": results}}}
+    return {"experiments": {EXPERIMENT: {"_slice": "train", "results": results}}}
 
 
 def main() -> None:

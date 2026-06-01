@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Improvements: self-contained held-out evaluator, split-aware min_range_mass constraint, explicit slice markers, metric descriptions. Notes: no split score stubs; runner should confirm train/test primary metric separation."

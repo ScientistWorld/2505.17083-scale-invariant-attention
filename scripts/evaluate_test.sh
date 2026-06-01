@@ -14,4 +14,4 @@ if [ -n "${2:-}" ]; then
     LM_ARGS=(--lm-artifact "$2")
 fi
 
-python eval/test/evaluate.py --artifact "$ARTIFACT" "${LM_ARGS[@]}" --train-scores scoring/scores_train.json --out scoring/scores_test.json
+python eval/test/evaluate.py --artifact "$ARTIFACT" "${LM_ARGS[@]}" --out scoring/scores_test.json

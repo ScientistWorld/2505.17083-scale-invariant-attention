@@ -7,27 +7,38 @@
       "metrics": {
         "range_mass_cv": {
           "higher_is_better": false,
-          "coefficient": -1.0
+          "coefficient": -1.0,
+          "description": "Coefficient of variation of attention mass across logarithmic distance ranges; lower means long-context attention is not dominated by one range."
         },
         "entropy_log_slope": {
           "higher_is_better": false,
-          "coefficient": -0.7
+          "coefficient": -0.7,
+          "description": "Slope of within-range entropy versus log distance; lower catches attention that becomes increasingly diffuse at longer ranges."
         },
         "local_100_mass": {
           "higher_is_better": true,
-          "coefficient": 0.6
+          "coefficient": 0.6,
+          "description": "Mean attention mass assigned to the nearest 100 tokens; higher preserves local-context use."
         },
         "global_entropy": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Entropy of the full attention distribution; lower penalizes globally diffuse attention."
         },
         "max_range_mass_share": {
           "higher_is_better": false,
-          "coefficient": -0.5
+          "coefficient": -0.5,
+          "description": "Largest selected-range mass as a share of total selected-range mass; lower catches collapse onto one distance band."
+        },
+        "min_range_mass": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Smallest mean attention mass across logarithmic distance ranges; higher catches methods that starve a held-out distance band."
         },
         "mean_range_entropy": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Average entropy within logarithmic distance ranges; lower rewards concentrated attention inside each range."
         }
       },
       "results": {
@@ -38,6 +49,7 @@
           "local_100_mass": 0.0015244496473225471,
           "global_entropy": 10.590922322332743,
           "max_range_mass_share": 0.8474954826100938,
+          "min_range_mass": 0.0013697184865477839,
           "mean_range_entropy": 7.337717014589358
         },
         "logn_gaussian": {
@@ -47,6 +59,7 @@
           "local_100_mass": 0.002112517871173287,
           "global_entropy": 3.8030116152174487,
           "max_range_mass_share": 0.8534504881153419,
+          "min_range_mass": 0.001970428903744614,
           "mean_range_entropy": 2.4721104597178627
         },
         "scale_invariant_gaussian": {
@@ -56,6 +69,7 @@
           "local_100_mass": 0.3048636992833091,
           "global_entropy": 4.583194857997761,
           "max_range_mass_share": 0.27594627050997156,
+          "min_range_mass": 0.1992172837417947,
           "mean_range_entropy": 3.5840280799462216
         }
       }
@@ -67,15 +81,18 @@
       "metrics": {
         "val_loss_4k": {
           "higher_is_better": false,
-          "coefficient": -0.4
+          "coefficient": -0.4,
+          "description": "Validation loss at the training context length; lower guards against sacrificing in-distribution language modeling."
         },
         "val_loss_16k": {
           "higher_is_better": false,
-          "coefficient": -0.8
+          "coefficient": -0.8,
+          "description": "Validation loss at four times the training context length; lower measures medium-range extrapolation."
         },
         "val_loss_64k": {
           "higher_is_better": false,
-          "coefficient": -1.0
+          "coefficient": -1.0,
+          "description": "Validation loss at sixteen times the training context length; lower is the paper's headline long-context extrapolation metric."
         }
       },
       "results": {
@@ -118,15 +135,18 @@
       "metrics": {
         "accuracy_4k": {
           "higher_is_better": true,
-          "coefficient": 0.3
+          "coefficient": 0.3,
+          "description": "Needle-retrieval accuracy at 4k context; higher checks the method does not lose short-context retrieval."
         },
         "accuracy_16k": {
           "higher_is_better": true,
-          "coefficient": 0.7
+          "coefficient": 0.7,
+          "description": "Needle-retrieval accuracy at 16k context; higher measures medium-range retrieval extrapolation."
         },
         "accuracy_64k": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Needle-retrieval accuracy at 64k context; higher is the paper's long-context retrieval metric."
         }
       },
       "results": {

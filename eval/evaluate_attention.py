@@ -50,6 +50,7 @@ def evaluate_attention_artifact(artifact: Path) -> dict:
             "local_100_mass": method["local_100_mass_mean"],
             "global_entropy": method["global_entropy_mean"],
             "max_range_mass_share": max(masses) / max(sum(masses), 1e-300),
+            "min_range_mass": min(masses),
             "mean_range_entropy": sum(entropies) / len(entropies),
         }
     return {

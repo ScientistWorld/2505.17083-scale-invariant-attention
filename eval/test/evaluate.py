@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Held-out test-slice evaluator for attention-profile artifacts.
 
-This evaluator reads method-produced summary artifacts and filters to the
-methods already scored by the train slice. It does not import or run method
-code.
+This evaluator reads method-produced summary artifacts. It does not import or
+run method code.
 """
 
 from __future__ import annotations
@@ -65,48 +64,28 @@ def entropy_log_slope(ranges: dict[str, dict[str, float]]) -> float:
     return numerator / denominator
 
 
-def train_methods(train_scores: Path) -> set[str] | None:
-    if not train_scores.exists():
-        return None
-    raw = json.loads(train_scores.read_text())
-    experiments = raw.get("experiments", raw)
-    experiment = experiments.get(EXPERIMENT, {})
-    results = experiment.get("results", experiment)
-    if not isinstance(results, dict):
-        raise ValueError(f"malformed train scores for {EXPERIMENT}: {train_scores}")
-    return {name for name in results if not name.startswith("_")}
-
-
-def evaluate_artifact(artifact: Path, required_methods: set[str] | None) -> dict:
+def evaluate_artifact(artifact: Path) -> dict:
     raw = json.loads(artifact.read_text())
-    all_results = {}
+    results = {}
     for raw_name, method in raw["methods"].items():
         ranges = select_test_ranges(method["ranges"])
         masses = [stats["mass_mean"] for _, stats in sorted_ranges(ranges)]
         entropies = [stats["entropy_mean"] for _, stats in sorted_ranges(ranges)]
-        all_results[public_method_name(raw_name)] = {
+        results[public_method_name(raw_name)] = {
             "range_mass_cv": coefficient_of_variation(masses),
             "entropy_log_slope": entropy_log_slope(ranges),
             "max_range_mass_share": max(masses) / max(sum(masses), 1e-300),
+            "min_range_mass": min(masses),
             "mean_range_entropy": sum(entropies) / len(entropies),
         }
 
-    if required_methods is None:
-        results = all_results
-    else:
-        missing = sorted(required_methods - set(all_results))
-        if missing:
-            raise KeyError(f"artifact is missing methods scored by train slice: {missing}")
-        results = {name: all_results[name] for name in sorted(required_methods)}
-
-    return {"experiments": {EXPERIMENT: {"results": results}}}
+    return {"experiments": {EXPERIMENT: {"_slice": "test", "results": results}}}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifact", default="outputs/attention_analysis/metrics.json")
     parser.add_argument("--lm-artifact", default="", help="Accepted for evaluate.sh argument compatibility.")
-    parser.add_argument("--train-scores", default="scoring/scores_train.json")
     parser.add_argument("--out", default="scoring/scores_test.json")
     args = parser.parse_args()
 
@@ -114,7 +93,7 @@ def main() -> None:
     if not artifact.exists():
         raise FileNotFoundError(f"attention artifact not found: {artifact}")
 
-    scores = evaluate_artifact(artifact, train_methods(Path(args.train_scores)))
+    scores = evaluate_artifact(artifact)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(scores, indent=2, sort_keys=True) + "\n")
