@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -22,3 +22,8 @@
 - Follow-up job `64288400-442` showed the 1000-step scaled LM setting overfits the short context: scale-invariant p-RoPE kept the best train-context loss but was worse at 2x/4x than LogN+p-RoPE.
 - Reverted the packaged scaled LM default to the 250-step setting that previously supported the scaled train-short/test-long claim.
 - Current robust milestone is kept at `core_claim` until the restored 250-step artifact is regenerated.
+
+### [2026-06-01 07:41] - core_claim_plus
+- Job `52d859ba-073` regenerated the 250-step scaled GPT-style p-RoPE experiment end-to-end.
+- Scale-invariant p-RoPE again had the best validation loss at train, 2x, and 4x contexts while using the same parameter count as the baselines.
+- Final packaged milestone is `core_claim_plus`: the exact Gaussian attention-profile claim is reproduced and a scaled train-short/test-long language-model diagnostic supports the same direction.

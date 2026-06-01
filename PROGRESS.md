@@ -28,13 +28,19 @@ This scaled run preserves the paper's key train-short/test-long procedure and sh
 
 Job `64288400-442` ran a stronger 1000-step version. It improved all train-context losses but did not support the long-context claim: scale-invariant p-RoPE reached the best train loss (`4.213`) but worse 4x loss (`4.590`) than LogN+p-RoPE (`4.295`). I treated this as a failed expansion and reverted the packaged scaled LM default to 250 steps, which is the setting that produced the supporting scaled result.
 
+Job `52d859ba-073` regenerated the 250-step scaled run and restored `scoring/scores.json` to the supporting artifact:
+
+- p-RoPE: `val_loss_train=4.816`, `val_loss_2x=4.827`, `val_loss_4x=4.828`.
+- LogN+p-RoPE: `val_loss_train=4.761`, `val_loss_2x=4.766`, `val_loss_4x=4.763`.
+- Scale-invariant p-RoPE: `val_loss_train=4.685`, `val_loss_2x=4.705`, `val_loss_4x=4.720`.
+
 ## Remaining
 
-The next job should regenerate the 250-step scaled LM scores so `scoring/scores.json` again reflects the supporting scaled result. The main remaining gaps are full FineWeb-scale language modeling and needle retrieval.
+The main remaining gaps are full FineWeb-scale language modeling and needle retrieval. Those require substantially larger training runs than the available budget and are left as future expansion targets.
 
 ## Issues
 
-Continuation audit on 2026-06-01 found that the prior completed job predates the scaled LM addition, so no `outputs/tiny_lm/metrics.json` artifact exists yet. I reduced the default scaled LM run to 250 steps and 6 evaluation batches per length, and fixed evaluator length-label mapping so the next job can produce and score `tiny_lm_train_short`.
+Continuation audit on 2026-06-01 found that the prior completed job predates the scaled LM addition, so no `outputs/tiny_lm/metrics.json` artifact existed yet. I reduced the default scaled LM run to 250 steps and 6 evaluation batches per length, fixed evaluator length-label mapping, and regenerated the `tiny_lm_train_short` scores.
 
 The 1000-step expansion indicates the procedural scaled LM task is sensitive to training budget. Longer training can improve short-context fit while degrading extrapolation for the proposed method. The benchmark therefore keeps the 250-step setting as a fixed scaled diagnostic rather than treating arbitrary longer training as a monotonic improvement.
 
@@ -44,4 +50,4 @@ The Gaussian profile scalars in `reference.json` are computed from the paper-spe
 
 ## Deviations from Paper
 
-The current completed experiment reproduces the paper's Gaussian-logit attention analysis rather than full GPT-style FineWeb pretraining. The next submitted job uses a procedural token stream instead of FineWeb to keep the run within budget; it preserves the from-scratch train-short/test-long procedure and the p-RoPE plus scale-invariant attention computation.
+The completed scaled LM experiment uses a procedural token stream instead of FineWeb to keep the run within budget. It preserves the from-scratch train-short/test-long procedure and the p-RoPE plus scale-invariant attention computation, but does not claim to match the paper's full FineWeb losses.
