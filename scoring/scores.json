@@ -27,6 +27,28 @@
           "range_mass_cv": 0.09599743534108406
         }
       }
+    },
+    "tiny_lm_train_short": {
+      "results": {
+        "logn_p_rope": {
+          "param_count_M": 0.823296,
+          "val_loss_2x": 4.765998284022014,
+          "val_loss_4x": 4.76304570833842,
+          "val_loss_train": 4.760788202285767
+        },
+        "p_rope": {
+          "param_count_M": 0.823296,
+          "val_loss_2x": 4.826587200164795,
+          "val_loss_4x": 4.827601273854573,
+          "val_loss_train": 4.815556446711223
+        },
+        "scale_invariant_p_rope": {
+          "param_count_M": 0.823296,
+          "val_loss_2x": 4.705190261205037,
+          "val_loss_4x": 4.7197355429331465,
+          "val_loss_train": 4.6848554611206055
+        }
+      }
     }
   }
 }
