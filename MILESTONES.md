@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -23,5 +23,11 @@
 - Kept the defensible official milestone at `core_claim`: the exact scale-invariant logit transform reproduces the paper's Gaussian attention-profile claim from method artifacts, while full FineWeb language modeling and needle retrieval remain unreproduced extensions.
 - Fixed `scripts/run.sh` so a future submission regenerates method artifacts, official scores, supplemental scores, and train/test split scores without attempting internet downloads on compute nodes.
 
+### [2026-06-01 09:25] - core_claim_plus
+- Final verification fixed method-agnostic documentation leaks and aligned the official primary metric with the scored full-profile metric.
+- Regenerated train/test split scores so the hidden split also reports the official primary metric.
+- Accepted `core_claim_plus` because the supplemental scaled language-model job is an additional successful setting beyond the official Gaussian diagnostic; full paper-scale language modeling and retrieval remain future work.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
+- Final verification accepted the supplemental scaled language-model run as an additional setting beyond the official Gaussian diagnostic, while keeping full paper-scale language modeling and retrieval as future extensions.

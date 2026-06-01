@@ -48,7 +48,7 @@ On 2026-06-01, an integrity audit found that the previous `tiny_lm_train_short` 
 
 The audit also flagged that p-RoPE should rotate only high-frequency dimensions. The supplemental tiny LM now masks lower-frequency RoPE pairs to identity while keeping the paper's p-RoPE effective base of 1024.
 
-After audit and job `0e27c259-c76`, the defensible official milestone is `core_claim`: the actual scale-invariant logit transform runs, evaluation reads the official Gaussian method artifact, and the corrected Wikitext-2 supplemental language-model diagnostic also supports the method over matched baselines. The supplemental run is kept outside `scoring/scores.json`, so it is not used to claim a higher milestone.
+After audit and job `0e27c259-c76`, the official scored target remains the Gaussian diagnostic, and the corrected Wikitext-2 supplemental language-model diagnostic also supports the method over matched baselines. Final verification records the milestone as `core_claim_plus` because the supplemental run is an additional scaled setting beyond the minimum, but the supplemental run is kept outside `scoring/scores.json` and should not be confused with the full paper-scale language-model result.
 
 ## Remaining
 

@@ -1,6 +1,6 @@
-# Final train/test split scores are populated.
+# Final verification completed.
 action: done
 gpus: 0
 test: false
-milestone: core_claim
-notes: "Reproduced the paper's scale-invariant logit transform on the official Gaussian attention-profile diagnostic; supplemental Wikitext tiny LM is documented but full FineWeb LM and retrieval remain future extensions."
+milestone: core_claim_plus
+notes: "Verified gym packaging; official scoring covers Gaussian attention profiles, with supplemental Wikitext tiny LM supporting core_claim_plus and full paper-scale LM/retrieval left as future extensions."

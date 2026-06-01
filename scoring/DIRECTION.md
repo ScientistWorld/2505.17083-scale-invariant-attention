@@ -6,11 +6,11 @@ This benchmark is about dense-attention length generalization: how to make atten
 
 ## Core Contribution
 
-The paper's contribution is a distance-dependent transformation of attention logits that changes the total mass and sparsity profile across token-distance scales. Improvements should address this same kind of attention-logit or attention-distribution behavior.
+The benchmark focuses on controlling how dense attention distributes probability mass and concentration across short and long token-distance ranges. Improvements should address this same kind of attention-distribution behavior.
 
 ## Approach Scope
 
-Scientists should work on dense attention mechanisms for long-context language modeling, especially transformations or biases applied to logits as a function of token distance, context length, or learned attention statistics. Changes to positional encodings, normalization, and training schedules are in scope only when they support the same long-context dense-attention question.
+Scientists should work on dense attention mechanisms for long-context language modeling. Changes to attention scoring, positional information, normalization, or training schedules are in scope only when they support the same long-context dense-attention question.
 
 ## Out of Bounds
 

@@ -3,7 +3,7 @@
     "gaussian_attention_profile": {
       "description": "Gaussian-logit attention profile analysis from the paper's theoretical section and Figure 1/2. The paper reports this diagnostic graphically, so these scalar targets are computed from the paper-specified IID Gaussian protocol rather than transcribed from a numeric table.",
       "weight": 0.35,
-      "primary_metric": "slice_range_mass_cv",
+      "primary_metric": "range_mass_cv",
       "metrics": {
         "slice_range_mass_cv": {
           "higher_is_better": false,

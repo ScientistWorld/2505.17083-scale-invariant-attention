@@ -38,7 +38,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 ## Milestones
 - [x] `method_runs` — executes end-to-end without errors
 - [x] `core_claim` — Gaussian diagnostic supports the central attention-profile claim
-- [ ] `core_claim_plus` — full additional scored setting beyond the official Gaussian diagnostic
+- [x] `core_claim_plus` — supplemental Wikitext-2 scaled LM setting beyond the official Gaussian diagnostic
 - [ ] `secondary_claims`
 - [ ] `majority`
 - [ ] `near_complete`

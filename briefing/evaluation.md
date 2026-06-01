@@ -15,12 +15,10 @@ For attention-profile diagnostics, use:
 
 ## Baselines and Targets
 
-Reference baselines include unmodified positional attention, position-encoding variants, global logit scaling, and linear-bias attention. The paper reports language-model validation loss and retrieval accuracy for these baselines and for the proposed system in `scoring/reference.json`.
+Reference results in `scoring/reference.json` include prior attention and position-handling families that address the same long-context generalization problem. The scored methods are compared on the same metric scales: lower loss for language modeling, higher exact-match accuracy for retrieval, and healthier distance-profile statistics for attention diagnostics.
 
 ## Evaluation Protocol
 
-The main paper protocol trains GPT-style models from scratch on fixed FineWeb token streams and evaluates fixed validation streams at 4k, 16k, and 64k context lengths. The retrieval protocol fine-tunes at 4k on contexts containing city-number facts and evaluates exact retrieval at 4k, 16k, and 64k.
+The main language-model protocol trains autoregressive models from scratch on fixed text streams at a short context length and evaluates fixed validation streams at the training length and longer context lengths. The retrieval protocol trains or adapts only at the short context length, then evaluates exact retrieval at short, medium, and long context lengths.
 
-This reproduction first implements the paper's attention-profile diagnostic using IID Gaussian logits. The method writes an artifact under `outputs/attention_analysis/metrics.json`; `scripts/evaluate.sh` scores only that artifact through code in `eval/`.
-
-The reproduction also includes a supplemental scaled language-model experiment. It trains a small GPT-style model from scratch at 128-token context on downloaded Wikitext-2 raw text and evaluates the same checkpoint at 128, 256, and 512 tokens. This is documented in progress notes rather than encoded as paper reference numbers because the paper's reported language-model table used FineWeb at much larger scale.
+The currently scored gym target is an attention-profile diagnostic. A submitted method must write `outputs/attention_analysis/metrics.json` with per-method summaries over logarithmic distance ranges. `scripts/evaluate.sh` reads that artifact through code in `eval/` and writes `scoring/scores.json`; it does not import or rerun any method implementation.
