@@ -184,4 +184,7 @@ The reproduction also includes a scaled language-model experiment. It trains a s
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
+
+## Stop Justification
+- Completed at milestone `core_claim`.
