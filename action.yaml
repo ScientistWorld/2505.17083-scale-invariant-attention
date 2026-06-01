@@ -1,6 +1,6 @@
-# Regenerate method artifacts and score files in the packaged environment.
-action: submit
-gpus: 1
-test: true
+# Final verification passed; finish this reproduction.
+action: done
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "GPU smoke job to regenerate Gaussian attention artifacts, supplemental Wikitext tiny LM results, and train/test score splits after final metadata alignment."
+notes: "Final verification passed; gym is ready with official Gaussian attention-profile scoring and supplemental scaled language-model evidence."

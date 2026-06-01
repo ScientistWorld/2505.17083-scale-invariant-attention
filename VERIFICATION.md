@@ -2,25 +2,21 @@
 
 ## Initial Assessment
 
-The workspace contained a working implementation of the paper's attention-logit computation, official scores for the Gaussian attention-profile diagnostic, train/test split evaluators, and a supplemental scaled language-model run. The prior milestone had been conservatively lowered to `core_claim`, but the completed supplemental run is a legitimate additional scaled setting, so `core_claim_plus` is justified with a clear limitation: official `scoring/scores.json` covers only the Gaussian diagnostic.
+The workspace already contained a working implementation of the paper's attention-logit computation, reusable evaluation for the Gaussian attention-profile diagnostic, train/test split evaluators, and a supplemental scaled language-model run. The claimed milestone `core_claim_plus` is justified: the official score demonstrates the core attention-profile claim, and the supplemental language-model result demonstrates the same idea on an additional scaled setting.
 
 ## Issues Found
 
-- **Minor:** `briefing/evaluation.md` described reproduction-specific scripts and named method families, which leaked solution context into a method-agnostic file.
-- **Minor:** `scoring/EXPERIMENTS.md` documented a supplemental experiment that is not present in `scoring/scores.json`.
-- **Minor:** `scoring/reference.json` was temporarily changed to use the full-profile metric as the primary metric, which made train/test slice scores compare against paper-level full-profile baseline values.
-- **Minor:** Official `scores.json` did not emit the split-aware primary metric name, even though the train/test split is designed around held-in and held-out distance ranges.
-- **Cosmetic:** Generated root core dumps and Python cache files were present locally.
+- **Minor limitation:** Official `scoring/scores.json` currently covers the Gaussian attention-profile experiment only. The full paper-scale language-model and retrieval experiments remain in `scoring/reference.json` as context and future targets.
+- **Cosmetic:** Unrelated dirty files were present before this final audit (`README.md`, `manifest.json`, and deleted `trajectory/turn_*.jsonl`). They do not affect the gym and were left untouched.
+- No critical issues were found in method/problem separation, scoring definitions, download portability, train/test wiring, or validation.
 
 ## Fixes Applied
 
-- Rewrote `briefing/evaluation.md` to describe the problem and artifact contract without revealing implementation details.
-- Trimmed `scoring/EXPERIMENTS.md` so it corresponds exactly to the official `gaussian_attention_profile` experiment in `scores.json`.
-- Adjusted `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, and `scoring/DIRECTION.md` to keep guidance high-level and method-safe.
-- Restored the official primary metric for `gaussian_attention_profile` to `slice_range_mass_cv`, which is the metric used by the train/test split and avoids treating slice values as paper-level full-profile values.
-- Updated `eval/evaluate_attention.py` so official `scores.json` emits `slice_range_mass_cv` from the method artifact alongside the full-profile metrics.
-- Regenerated `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json`.
-- Removed local generated core/cache files and verified all download URLs return HTTP 200.
+- Ran `python validate.py --compare`; all scoring, import-separation, train/test split, and shared-path checks passed.
+- Ran shell syntax checks for `scripts/*.sh` and Python byte-compilation for `method/`, `eval/`, and `baseline/`; all passed.
+- Verified the Wikitext-2 URLs in `scripts/download.sh` resolve with HTTP 200 and that the script is self-contained and `shared/`-free.
+- Confirmed method-agnostic files (`briefing/problem.md`, `briefing/evaluation.md`, and `scoring/EXPERIMENTS.md`) do not reveal the paper's specific algorithm.
+- Updated `action.yaml` to signal final completion. No functional code changes were needed in this final audit.
 
 ## Final Judgment
 
