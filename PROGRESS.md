@@ -40,11 +40,11 @@ On 2026-06-01, an integrity audit found that the previous `tiny_lm_train_short` 
 
 The audit also flagged that p-RoPE should rotate only high-frequency dimensions. The supplemental tiny LM now masks lower-frequency RoPE pairs to identity while keeping the paper's p-RoPE effective base of 1024.
 
-Until the updated Wikitext/p-RoPE job has completed, the defensible milestone is `method_runs`: the actual scale-invariant logit transform runs and the Gaussian diagnostic supports the theoretical attention-profile part of the paper, but the updated scaled language-model evidence has not yet been regenerated.
+After audit, the defensible official milestone is `core_claim`: the actual scale-invariant logit transform runs, evaluation reads the method artifact, and the Gaussian diagnostic supports the paper's central attention-profile claim. The corrected Wikitext/p-RoPE language-model run is still pending and is required before restoring `core_claim_plus`.
 
 ## Remaining
 
-The main remaining gaps are full FineWeb-scale language modeling and needle retrieval. Those require substantially larger training runs than the available budget and are left as future expansion targets.
+The main remaining gaps are the corrected Wikitext/p-RoPE supplemental language-model run, full FineWeb-scale language modeling, and needle retrieval. The full FineWeb and retrieval settings require substantially larger training runs than the available budget and are left as future expansion targets.
 
 ## Issues
 
