@@ -2,4 +2,5 @@
 action: done
 gpus: 0
 test: false
-notes: "Alternating logarithmic distance-band split; 5 train metrics, 5 test metrics for gaussian_attention_profile; proposed slice_range_mass_cv train=0.0743 test=0.1135 vs baselines ~0.97 on both slices; no nulls or saturation."
+milestone: core_claim_plus
+notes: "core_claim_plus: actual scale-invariant logit transform runs and supports the central attention-profile claim; supplemental Wikitext tiny-LM train-short/test-long run also favors scale_invariant_p_rope at 128/256/512. Split scores populated with 5 train and 5 test metrics; no nulls or saturation."
