@@ -18,7 +18,7 @@ This supports the core attention-profile claim: the proposed transform balances 
 
 ## Remaining
 
-The main remaining gap is full language-model reproduction with p-RoPE on FineWeb-style token streams. That would require a scaled GPT-style training implementation and GPU time. The current environment is usable for the paper's core attention-transform claim but does not reproduce the paper's Table 1 or Table 2 training results.
+A scaled language-model experiment has been added and is pending a GPU job. It trains a tiny GPT-style model from scratch at 128-token context and evaluates at 128/256/512 with p-RoPE, LogN+p-RoPE, and scale-invariant p-RoPE. The main remaining gap after that is full FineWeb-scale language modeling and needle retrieval.
 
 ## Issues
 
@@ -28,4 +28,4 @@ The Gaussian profile scalars in `reference.json` are computed from the paper-spe
 
 ## Deviations from Paper
 
-The current experiment reproduces the paper's Gaussian-logit attention analysis rather than full GPT-style FineWeb pretraining. This is a scale/procedure subset, not an algorithm replacement: the implemented computation is the paper's exact position-dependent logit transformation.
+The current completed experiment reproduces the paper's Gaussian-logit attention analysis rather than full GPT-style FineWeb pretraining. The next submitted job uses a procedural token stream instead of FineWeb to keep the run within budget; it preserves the from-scratch train-short/test-long procedure and the p-RoPE plus scale-invariant attention computation.

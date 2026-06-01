@@ -8,6 +8,10 @@ For `gaussian_attention_profile`, use the fixed evaluator inputs: IID standard n
 
 For future language-model reproductions under `language_model_train4k`, use the same model scale family as the paper's 162M GPT-style setup or document a smaller scale under a new experiment name. Do not compare a larger pretrained model against the paper's from-scratch baselines under the same experiment key.
 
+## Tiny Language Model
+
+For `tiny_lm_train_short`, keep the model class, training context length, evaluation context lengths, procedural stream generator, and training-step budget fixed unless adding a new experiment key. Improvements should come from attention-method changes, not from a larger model or longer training.
+
 ## Data
 
 For language-model scores under the paper experiment keys, use FineWeb-derived GPT-2-tokenized streams with fixed train/validation ordering. For retrieval scores under `needle_retrieval`, use the fixed city-number task structure and do not train on validation contexts.

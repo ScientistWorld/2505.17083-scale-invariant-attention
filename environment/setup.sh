@@ -16,4 +16,4 @@
 
 set -e
 
-echo "No Python package installs are required for the current benchmark."
+uv pip install --system torch

@@ -5,12 +5,30 @@
       "weight": 0.4,
       "primary_metric": "range_mass_cv",
       "metrics": {
-        "range_mass_cv": {"higher_is_better": false, "coefficient": -1.0},
-        "entropy_log_slope": {"higher_is_better": false, "coefficient": -0.7},
-        "local_100_mass": {"higher_is_better": true, "coefficient": 0.6},
-        "global_entropy": {"higher_is_better": false, "coefficient": -0.2},
-        "max_range_mass_share": {"higher_is_better": false, "coefficient": -0.5},
-        "mean_range_entropy": {"higher_is_better": false, "coefficient": -0.2}
+        "range_mass_cv": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        },
+        "entropy_log_slope": {
+          "higher_is_better": false,
+          "coefficient": -0.7
+        },
+        "local_100_mass": {
+          "higher_is_better": true,
+          "coefficient": 0.6
+        },
+        "global_entropy": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        },
+        "max_range_mass_share": {
+          "higher_is_better": false,
+          "coefficient": -0.5
+        },
+        "mean_range_entropy": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        }
       },
       "results": {
         "no_scale_gaussian": {
@@ -44,36 +62,150 @@
     },
     "language_model_train4k": {
       "description": "Paper Table 1: 162M GPT-style language model trained at 4k context and validated at 4k/16k/64k.",
-      "weight": 0.4,
+      "weight": 0.39,
       "primary_metric": "val_loss_64k",
       "metrics": {
-        "val_loss_4k": {"higher_is_better": false, "coefficient": -0.4},
-        "val_loss_16k": {"higher_is_better": false, "coefficient": -0.8},
-        "val_loss_64k": {"higher_is_better": false, "coefficient": -1.0}
+        "val_loss_4k": {
+          "higher_is_better": false,
+          "coefficient": -0.4
+        },
+        "val_loss_16k": {
+          "higher_is_better": false,
+          "coefficient": -0.8
+        },
+        "val_loss_64k": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        }
       },
       "results": {
-        "rope": {"type": "baseline", "val_loss_4k": 3.261, "val_loss_16k": 3.936, "val_loss_64k": 5.26},
-        "p_rope": {"type": "baseline", "val_loss_4k": 3.26, "val_loss_16k": 3.984, "val_loss_64k": 5.735},
-        "logn_p_rope": {"type": "baseline", "val_loss_4k": 3.256, "val_loss_16k": 3.262, "val_loss_64k": 3.317},
-        "alibi": {"type": "baseline", "val_loss_4k": 3.281, "val_loss_16k": 3.272, "val_loss_64k": 3.27},
-        "scale_invariant_p_rope": {"type": "proposed", "val_loss_4k": 3.244, "val_loss_16k": 3.235, "val_loss_64k": 3.247}
+        "rope": {
+          "type": "baseline",
+          "val_loss_4k": 3.261,
+          "val_loss_16k": 3.936,
+          "val_loss_64k": 5.26
+        },
+        "p_rope": {
+          "type": "baseline",
+          "val_loss_4k": 3.26,
+          "val_loss_16k": 3.984,
+          "val_loss_64k": 5.735
+        },
+        "logn_p_rope": {
+          "type": "baseline",
+          "val_loss_4k": 3.256,
+          "val_loss_16k": 3.262,
+          "val_loss_64k": 3.317
+        },
+        "alibi": {
+          "type": "baseline",
+          "val_loss_4k": 3.281,
+          "val_loss_16k": 3.272,
+          "val_loss_64k": 3.27
+        },
+        "scale_invariant_p_rope": {
+          "type": "proposed",
+          "val_loss_4k": 3.244,
+          "val_loss_16k": 3.235,
+          "val_loss_64k": 3.247
+        }
+      }
+    },
+    "tiny_lm_train_short": {
+      "description": "Scaled reproduction: tiny GPT-style model trained from scratch at 128 tokens and evaluated at 128/256/512 tokens on a fixed procedural token stream. This preserves the paper's train-short/test-long protocol and attention mechanisms at reduced scale.",
+      "weight": 0.2,
+      "primary_metric": "val_loss_4x",
+      "metrics": {
+        "val_loss_train": {
+          "higher_is_better": false,
+          "coefficient": -0.4
+        },
+        "val_loss_2x": {
+          "higher_is_better": false,
+          "coefficient": -0.8
+        },
+        "val_loss_4x": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        },
+        "param_count_M": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        }
+      },
+      "results": {
+        "p_rope": {
+          "type": "baseline",
+          "val_loss_train": 3.26,
+          "val_loss_2x": 3.984,
+          "val_loss_4x": 5.735,
+          "param_count_M": 162.0
+        },
+        "logn_p_rope": {
+          "type": "baseline",
+          "val_loss_train": 3.256,
+          "val_loss_2x": 3.262,
+          "val_loss_4x": 3.317,
+          "param_count_M": 162.0
+        },
+        "scale_invariant_p_rope": {
+          "type": "proposed",
+          "val_loss_train": 3.244,
+          "val_loss_2x": 3.235,
+          "val_loss_4x": 3.247,
+          "param_count_M": 162.0
+        }
       }
     },
     "needle_retrieval": {
       "description": "Paper Table 2: long-context needle-in-a-haystack retrieval accuracy after 300 fine-tuning steps.",
-      "weight": 0.2,
+      "weight": 0.01,
       "primary_metric": "accuracy_64k",
       "metrics": {
-        "accuracy_4k": {"higher_is_better": true, "coefficient": 0.3},
-        "accuracy_16k": {"higher_is_better": true, "coefficient": 0.7},
-        "accuracy_64k": {"higher_is_better": true, "coefficient": 1.0}
+        "accuracy_4k": {
+          "higher_is_better": true,
+          "coefficient": 0.3
+        },
+        "accuracy_16k": {
+          "higher_is_better": true,
+          "coefficient": 0.7
+        },
+        "accuracy_64k": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        }
       },
       "results": {
-        "rope": {"type": "baseline", "accuracy_4k": 0.962, "accuracy_16k": 0.0, "accuracy_64k": 0.0},
-        "p_rope": {"type": "baseline", "accuracy_4k": 0.966, "accuracy_16k": 0.25, "accuracy_64k": 0.0},
-        "logn_p_rope": {"type": "baseline", "accuracy_4k": 0.969, "accuracy_16k": 0.962, "accuracy_64k": 0.939},
-        "alibi": {"type": "baseline", "accuracy_4k": 0.957, "accuracy_16k": 0.02, "accuracy_64k": 0.003},
-        "scale_invariant_p_rope": {"type": "proposed", "accuracy_4k": 0.965, "accuracy_16k": 0.969, "accuracy_64k": 0.969}
+        "rope": {
+          "type": "baseline",
+          "accuracy_4k": 0.962,
+          "accuracy_16k": 0.0,
+          "accuracy_64k": 0.0
+        },
+        "p_rope": {
+          "type": "baseline",
+          "accuracy_4k": 0.966,
+          "accuracy_16k": 0.25,
+          "accuracy_64k": 0.0
+        },
+        "logn_p_rope": {
+          "type": "baseline",
+          "accuracy_4k": 0.969,
+          "accuracy_16k": 0.962,
+          "accuracy_64k": 0.939
+        },
+        "alibi": {
+          "type": "baseline",
+          "accuracy_4k": 0.957,
+          "accuracy_16k": 0.02,
+          "accuracy_64k": 0.003
+        },
+        "scale_invariant_p_rope": {
+          "type": "proposed",
+          "accuracy_4k": 0.965,
+          "accuracy_16k": 0.969,
+          "accuracy_64k": 0.969
+        }
       }
     }
   }

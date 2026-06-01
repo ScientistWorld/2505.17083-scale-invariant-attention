@@ -37,7 +37,7 @@ def entropy_log_slope(ranges: dict[str, dict[str, float]]) -> float:
     return numerator / denominator
 
 
-def evaluate(artifact: Path) -> dict:
+def evaluate_attention_artifact(artifact: Path) -> dict:
     raw = json.loads(artifact.read_text())
     results = {}
     for raw_name, method in raw["methods"].items():
@@ -61,12 +61,49 @@ def evaluate(artifact: Path) -> dict:
     }
 
 
+def evaluate_tiny_lm_artifact(artifact: Path) -> dict:
+    raw = json.loads(artifact.read_text())
+    results = {}
+    for method, metrics in raw["results"].items():
+        result = {}
+        for key, value in metrics.items():
+            if key.startswith("val_loss_"):
+                result[key.replace("128", "train").replace("256", "2x").replace("512", "4x")] = value
+            else:
+                result[key] = value
+        results[method] = result
+    return {
+        "experiments": {
+            "tiny_lm_train_short": {
+                "results": results,
+            }
+        }
+    }
+
+
+def merge_scores(parts: list[dict]) -> dict:
+    merged = {"experiments": {}}
+    for part in parts:
+        merged["experiments"].update(part["experiments"])
+    return merged
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifact", default="outputs/attention_analysis/metrics.json")
+    parser.add_argument("--lm-artifact", default="outputs/tiny_lm/metrics.json")
     parser.add_argument("--out", default="scoring/scores.json")
     args = parser.parse_args()
-    scores = evaluate(Path(args.artifact))
+    parts = []
+    artifact = Path(args.artifact)
+    if artifact.exists():
+        parts.append(evaluate_attention_artifact(artifact))
+    lm_artifact = Path(args.lm_artifact)
+    if lm_artifact.exists():
+        parts.append(evaluate_tiny_lm_artifact(lm_artifact))
+    if not parts:
+        raise FileNotFoundError(f"no evaluation artifacts found: {artifact}, {lm_artifact}")
+    scores = merge_scores(parts)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(scores, indent=2, sort_keys=True) + "\n")
