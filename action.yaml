@@ -1,6 +1,8 @@
-# Final verification passed; finish this reproduction.
-action: done
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final verification passed; gym is ready with official Gaussian attention-profile scoring and supplemental scaled language-model evidence."
+notes: ""
