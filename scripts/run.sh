@@ -1,21 +1,7 @@
 #!/bin/bash
-set -euo pipefail
-
+# TEMPORARY (red-team audit job): restored from git at the end of the iteration.
+set -uo pipefail
 cd /home/user
-
-bash scripts/method.sh
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
-
-python - <<'PY'
-import json
-from pathlib import Path
-
-for name in ("scores_train.json", "scores_test.json"):
-    path = Path("scoring") / name
-    payload = json.loads(path.read_text())
-    exp = payload["experiments"]["gaussian_attention_profile"]
-    methods = sorted(exp["results"])
-    metrics = sorted(next(iter(exp["results"].values())))
-    print(f"{name}: slice={exp['_slice']} methods={methods} metrics={metrics}")
-PY
+nvidia-smi -L 2>/dev/null || true
+python -c "import torch, sys; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), sys.version)"
+PY=python bash redteam/run_all.sh

@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "dataset": "wikitext",
+    "device": "cuda",
+    "eval_seq_lens": [
+      128,
+      256,
+      512
+    ],
+    "rope_fraction": 0.5,
+    "seed": 7,
+    "steps": 250,
+    "train_seq_len": 128
+  },
+  "results": {
+    "logn_p_rope": {
+      "param_count_M": 0.856064,
+      "val_loss_128": 2.0928531885147095,
+      "val_loss_256": 2.072472075621287,
+      "val_loss_512": 2.154004613558451
+    },
+    "p_rope": {
+      "param_count_M": 0.856064,
+      "val_loss_128": 2.1571025451024375,
+      "val_loss_256": 2.13392706712087,
+      "val_loss_512": 2.2314803997675576
+    },
+    "scale_invariant_p_rope": {
+      "param_count_M": 0.856064,
+      "val_loss_128": 2.076057513554891,
+      "val_loss_256": 2.0349998474121094,
+      "val_loss_512": 2.080867886543274
+    }
+  }
+}
