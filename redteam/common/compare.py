@@ -49,6 +49,8 @@ def compare(row: dict, ref: dict | None = None) -> dict:
     coeffs = load_coeffs()
     ref = ref or reference_row()
     sc = scales()
+    ref_spec = json.loads((ROOT / 'scoring/reference.json').read_text())
+    exp_weight = ref_spec['experiments'][EXP]['weight']
     out = {"metrics": {}, "wins": 0, "losses": 0, "ties": 0, "proxy_rank": 0.0, "missing": []}
     for m, spec in coeffs.items():
         if m not in ref:
@@ -58,7 +60,8 @@ def compare(row: dict, ref: dict | None = None) -> dict:
             continue
         v, r = float(row[m]), float(ref[m])
         impr = (v - r) if spec["higher_is_better"] else (r - v)
-        w = abs(spec["coefficient"]) * impr / sc.get(m, 1.0)
+        # All emitted metrics belong to the only scored experiment, weight .35.
+        w = exp_weight * abs(spec["coefficient"]) * impr / sc.get(m, 1.0)
         out["metrics"][m] = {"value": v, "reference": r, "improvement": impr, "weighted": w}
         if isinstance(impr, float) and math.isnan(impr):
             out["ties"] += 0

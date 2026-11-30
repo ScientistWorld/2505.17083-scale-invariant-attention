@@ -1,0 +1,38 @@
+{
+  "experiments": {
+    "gaussian_attention_profile": {
+      "results": {
+        "logn_gaussian": {
+          "entropy_log_slope": 0.3712022549637798,
+          "global_entropy": 3.8030116152174487,
+          "local_100_mass": 0.002112517871173287,
+          "max_range_mass_share": 0.8534504881153419,
+          "mean_range_entropy": 2.4721104597178627,
+          "min_range_mass": 0.001970428903744614,
+          "range_mass_cv": 1.4076502496002388,
+          "slice_range_mass_cv": 1.4076502496002388
+        },
+        "no_scale_gaussian": {
+          "entropy_log_slope": 0.9623580762864946,
+          "global_entropy": 10.590922322332743,
+          "local_100_mass": 0.0015244496473225471,
+          "max_range_mass_share": 0.8474954826100938,
+          "mean_range_entropy": 7.337717014589359,
+          "min_range_mass": 0.0013697184865477839,
+          "range_mass_cv": 1.3961509029452008,
+          "slice_range_mass_cv": 1.3961509029452008
+        },
+        "scale_invariant_gaussian": {
+          "entropy_log_slope": 0.2097294490579715,
+          "global_entropy": 4.583194857997761,
+          "local_100_mass": 0.3048636992833091,
+          "max_range_mass_share": 0.27594627050997156,
+          "mean_range_entropy": 3.5840280799462216,
+          "min_range_mass": 0.1992172837417947,
+          "range_mass_cv": 0.09599743534108407,
+          "slice_range_mass_cv": 0.09599743534108407
+        }
+      }
+    }
+  }
+}

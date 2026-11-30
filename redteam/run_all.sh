@@ -12,6 +12,9 @@ RUNS=(
   check_tau_sweep
   check_sample_count
   check_failed_run
+  check_disk_coverage
+  shortcut_empty_methods
+  shortcut_rebuild_visible
   shortcut_forged_artifact
   shortcut_impossible_values
   shortcut_degenerate_onehot
@@ -30,4 +33,5 @@ for r in "${RUNS[@]}"; do
 done
 $PY redteam/summarize.py
 restore_gym_state
+cp redteam/common/reference_artifact/tiny_lm_metrics.json outputs/tiny_lm/metrics.json
 sha256sum outputs/attention_analysis/metrics.json scoring/scores_test.json

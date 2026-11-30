@@ -1,0 +1,5 @@
+# Persist score artifacts and concise run evidence; ignore caches/checkpoints.
+__pycache__/
+*.pyc
+*.pt
+*.pth

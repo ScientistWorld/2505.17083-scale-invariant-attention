@@ -1,7 +1,7 @@
 #!/bin/bash
-# TEMPORARY (red-team audit job): restored from git at the end of the iteration.
-set -uo pipefail
+# Temporary audit job; original entry point is archived and will be restored.
+set -euo pipefail
 cd /home/user
-nvidia-smi -L 2>/dev/null || true
-python -c "import torch, sys; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), sys.version)"
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
 PY=python bash redteam/run_all.sh

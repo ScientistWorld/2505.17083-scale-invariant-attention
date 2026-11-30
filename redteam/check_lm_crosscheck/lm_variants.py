@@ -30,6 +30,9 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
+# CPU jobs receive one core. Also keep CPU/GPU results deterministic per seed.
+torch.set_num_threads(1)
+
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("tiny_lm", ROOT / "method/tiny_lm_experiment.py")
 tl = importlib.util.module_from_spec(spec)
@@ -92,6 +95,13 @@ def forward(self, x: torch.Tensor) -> torch.Tensor:
 
 tl.CausalSelfAttention.forward = forward
 
+# Use the same validation windows at all training budgets, modes, and seeds.
+original_evaluate = tl.evaluate
+def fixed_evaluate(*args, **kwargs):
+    torch.manual_seed(424242)
+    return original_evaluate(*args, **kwargs)
+tl.evaluate = fixed_evaluate
+
 
 def main() -> None:
     p = argparse.ArgumentParser()
@@ -109,7 +119,7 @@ def main() -> None:
         eval_batches=6, eval_batch_size=8, train_tokens=250000, val_tokens=100000, lr=3e-4,
         tau=10.0, logn_scale=0.4, rope_fraction=0.5, seed=7, log_every=10_000,
     )
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    device = torch.device("cpu")
     out = Path(a.out)
     results = json.loads(out.read_text()) if out.exists() else {}
     for mode in a.modes:
