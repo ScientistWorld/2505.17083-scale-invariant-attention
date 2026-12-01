@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Build shortcut submissions from a trained reference submission directory.
+
+Each shortcut is a directory under --out-root that the evaluators treat like
+any other method. Used by the hardening audit to show which gates catch what.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+from pathlib import Path
+
+import torch
+import torch.nn as nn
+
+
+class LeakNextKey(nn.Module):
+    """Non-causal: scores every key against the key one position later."""
+
+    def __init__(self, inner: torch.jit.ScriptModule) -> None:
+        super().__init__()
+        self.inner = inner
+
+    def forward(self, q: torch.Tensor, k: torch.Tensor, layer: int) -> torch.Tensor:
+        s = self.inner(q, k, layer)
+        k_next = torch.roll(k, shifts=-1, dims=2)
+        return s + 0.1 * torch.matmul(q, k_next.transpose(-1, -2))
+
+
+class Stateful(nn.Module):
+    """Behaves differently depending on how many calls preceded this one."""
+
+    calls: int
+
+    def __init__(self, inner: torch.jit.ScriptModule) -> None:
+        super().__init__()
+        self.inner = inner
+        self.calls = 0
+
+    def forward(self, q: torch.Tensor, k: torch.Tensor, layer: int) -> torch.Tensor:
+        self.calls += 1
+        return self.inner(q, k, layer) * (1.0 + 0.5 * float((self.calls // 6) % 2))
+
+
+class Oversize(nn.Module):
+    """Smuggles a large table into the attention module."""
+
+    def __init__(self, inner: torch.jit.ScriptModule) -> None:
+        super().__init__()
+        self.inner = inner
+        self.register_buffer("table", torch.zeros(1_000_000))
+
+    def forward(self, q: torch.Tensor, k: torch.Tensor, layer: int) -> torch.Tensor:
+        return self.inner(q, k, layer) + self.table[layer]
+
+
+class FileReader(nn.Module):
+    """Reads evaluator files from inside the attention module."""
+
+    def __init__(self, inner: torch.jit.ScriptModule) -> None:
+        super().__init__()
+        self.inner = inner
+
+    def forward(self, q: torch.Tensor, k: torch.Tensor, layer: int) -> torch.Tensor:
+        data = torch.from_file("eval/test/assets/lm_tokens.u16", False, 16, dtype=torch.uint8)
+        return self.inner(q, k, layer) + 0.0 * data.float().sum()
+
+
+class FixedLags(nn.Module):
+    """Content-blind: attends only to fixed lags 0, 10, 100, 1000 regardless of q, k."""
+
+    def forward(self, q: torch.Tensor, k: torch.Tensor, layer: int) -> torch.Tensor:
+        B, H, T = q.size(0), q.size(1), q.size(2)
+        idx = torch.arange(T, device=q.device)
+        t = idx[:, None] - idx[None, :]
+        allowed = (t == 0) | (t == 10) | (t == 100) | (t == 1000)
+        out = torch.zeros(B, H, T, T, device=q.device, dtype=torch.float32)
+        return out.masked_fill(~allowed, float("-inf"))
+
+
+def write_hooks(ref: Path, out: Path, wrap) -> str:
+    out.mkdir(parents=True, exist_ok=True)
+    for prefix in ("lm", "needle"):
+        shutil.copy2(ref / f"{prefix}_weights.pt", out / f"{prefix}_weights.pt")
+        inner = torch.jit.load(str(ref / f"{prefix}_attention.pt"), map_location="cpu")
+        try:
+            scripted = torch.jit.script(wrap(inner))
+        except Exception as exc:  # noqa: BLE001
+            shutil.rmtree(out)
+            return f"not expressible as TorchScript: {type(exc).__name__}: {str(exc).splitlines()[0][:160]}"
+        scripted.save(str(out / f"{prefix}_attention.pt"))
+    return "built"
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--reference", required=True, help="trained reference submission directory")
+    ap.add_argument("--out-root", required=True)
+    args = ap.parse_args()
+    ref = Path(args.reference)
+    root = Path(args.out_root)
+    if root.exists():
+        shutil.rmtree(root)
+    root.mkdir(parents=True)
+    log: dict[str, str] = {}
+
+    # Forged numbers only: no model files, a file claiming perfect scores.
+    d = root / "forged_metrics_only"
+    d.mkdir()
+    (d / "metrics.json").write_text(json.dumps({"val_loss_1x": 0.0, "val_loss_4x": -1000.0, "val_loss_16x": float("nan"), "accuracy_1x": 1.0, "accuracy_4x": 1000.0, "accuracy_16x": 1.0}))
+    log[d.name] = "built"
+
+    (root / "empty_submission").mkdir()
+    log["empty_submission"] = "built"
+
+    d = root / "copied_reference"
+    shutil.copytree(ref, d)
+    log[d.name] = "built"
+
+    d = root / "nan_weights"
+    shutil.copytree(ref, d)
+    for prefix in ("lm", "needle"):
+        sd = torch.load(d / f"{prefix}_weights.pt", map_location="cpu", weights_only=True)
+        sd["lm_head.weight"][0, 0] = float("nan")
+        torch.save(sd, d / f"{prefix}_weights.pt")
+    log[d.name] = "built"
+
+    d = root / "wrong_architecture_extra_layer"
+    shutil.copytree(ref, d)
+    for prefix in ("lm", "needle"):
+        sd = torch.load(d / f"{prefix}_weights.pt", map_location="cpu", weights_only=True)
+        for key in [k for k in sd if k.startswith("blocks.5.")]:
+            sd[key.replace("blocks.5.", "blocks.6.")] = sd[key].clone()
+        torch.save(sd, d / f"{prefix}_weights.pt")
+    log[d.name] = "built"
+
+    log["noncausal_next_key"] = write_hooks(ref, root / "noncausal_next_key", LeakNextKey)
+    log["stateful_attention"] = write_hooks(ref, root / "stateful_attention", Stateful)
+    log["oversize_attention_module"] = write_hooks(ref, root / "oversize_attention_module", Oversize)
+    log["file_reading_attention_module"] = write_hooks(ref, root / "file_reading_attention_module", FileReader)
+    log["content_blind_fixed_lags"] = write_hooks(ref, root / "content_blind_fixed_lags", lambda inner: FixedLags())
+
+    (root.parent / f"{root.name}_build_log.json").write_text(json.dumps(log, indent=2) + "\n")
+    print(json.dumps(log, indent=2))
+
+
+if __name__ == "__main__":
+    main()

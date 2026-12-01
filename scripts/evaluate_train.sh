@@ -1,17 +1,9 @@
 #!/bin/bash
-# Train-slice scoring entry point. Mirrors scripts/evaluate.sh argument shape
-# while writing only scoring/scores_train.json.
-
-set -e
-
+# Public development split (same protocol and interface as the hidden test, on
+# public held-out FineWeb validation text). Scores every submission directory
+# under outputs/submissions/ and writes scoring/scores_train.json.
+set -euo pipefail
 cd /home/user
-
 mkdir -p scoring
-
-ARTIFACT="${1:-outputs/attention_analysis/metrics.json}"
-LM_ARGS=()
-if [ -n "${2:-}" ]; then
-    LM_ARGS=(--lm-artifact "$2")
-fi
-
-python eval/train/evaluate.py --artifact "$ARTIFACT" "${LM_ARGS[@]}" --out scoring/scores_train.json
+rm -f scoring/scores_train.json
+python eval/train/evaluate.py --out scoring/scores_train.json

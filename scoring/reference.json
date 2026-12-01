@@ -1,105 +1,128 @@
 {
   "experiments": {
-    "gaussian_attention_profile": {
-      "description": "Gaussian-logit attention profile analysis from the paper's theoretical section and Figure 1/2. The paper reports this diagnostic graphically, so these scalar targets are computed from the paper-specified IID Gaussian protocol rather than transcribed from a numeric table.",
-      "weight": 0.35,
-      "primary_metric": "slice_range_mass_cv",
+    "lm_length_generalization": {
+      "description": "Scaled analogue of paper Table 1: a fixed GPT trunk (6 layers, width 384, 6 heads, GPT-2 vocabulary 50304) is pretrained from scratch on FineWeb at a 256-token context with a fixed data ordering, then validated on held-out FineWeb text at the training length (1x), 4x (1024) and 16x (4096). The paper's 4k->16k->64k (4x/16x) zero-shot extrapolation ratios are kept; model size, context lengths and token budget are scaled down (paper: 162M parameters, 4k context, 2.4B tokens). Results are this gym's reference runs; the paper's own numbers are under _paper_reported.",
+      "weight": 0.6,
+      "primary_metric": "val_loss_16x",
       "metrics": {
-        "slice_range_mass_cv": {
+        "val_loss_1x": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Mean next-token cross-entropy (nats) on held-out text in windows of the training length (256 tokens); constraint: long-context gains must not cost in-distribution quality."
+        },
+        "val_loss_4x": {
+          "higher_is_better": false,
+          "coefficient": -0.8,
+          "description": "Mean next-token cross-entropy (nats) on the same held-out tokens in 1024-token windows (4x the training length)."
+        },
+        "val_loss_16x": {
           "higher_is_better": false,
           "coefficient": -1.0,
-          "description": "Coefficient of variation of attention mass across the slice's held-in logarithmic distance ranges; lower means the method balances the train or held-out bands instead of overfitting one range."
-        },
-        "slice_entropy_log_slope": {
-          "higher_is_better": false,
-          "coefficient": -0.7,
-          "description": "Slope of within-range entropy versus log distance on the evaluated train or held-out slice; lower catches range-specific diffusion."
-        },
-        "slice_max_range_mass_share": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Largest slice range mass as a share of total selected-range mass; lower catches train-visible or held-out collapse onto one distance band."
-        },
-        "slice_min_range_mass": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Smallest mean attention mass across the slice's logarithmic distance ranges; higher catches methods that starve a visible or held-out distance band."
-        },
-        "slice_mean_range_entropy": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Average entropy within the train or held-out logarithmic distance ranges; lower rewards concentrated attention inside each evaluated range."
-        },
-        "range_mass_cv": {
-          "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Coefficient of variation of attention mass across logarithmic distance ranges; lower means long-context attention is not dominated by one range."
-        },
-        "entropy_log_slope": {
-          "higher_is_better": false,
-          "coefficient": -0.7,
-          "description": "Slope of within-range entropy versus log distance; lower catches attention that becomes increasingly diffuse at longer ranges."
-        },
-        "local_100_mass": {
-          "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "Mean attention mass assigned to the nearest 100 tokens; higher preserves local-context use."
-        },
-        "global_entropy": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Entropy of the full attention distribution; lower penalizes globally diffuse attention."
-        },
-        "max_range_mass_share": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Largest selected-range mass as a share of total selected-range mass; lower catches collapse onto one distance band."
-        },
-        "min_range_mass": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Smallest mean attention mass across logarithmic distance ranges; higher catches methods that starve a held-out distance band."
-        },
-        "mean_range_entropy": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Average entropy within logarithmic distance ranges; lower rewards concentrated attention inside each range."
+          "description": "Mean next-token cross-entropy (nats) on the same held-out tokens in 4096-token windows (16x the training length); the headline zero-shot length-generalization metric."
         }
       },
       "results": {
-        "no_scale_gaussian": {
-          "type": "baseline",
-          "range_mass_cv": 1.3961509029452008,
-          "entropy_log_slope": 0.9623580762864946,
-          "local_100_mass": 0.0015244496473225471,
-          "global_entropy": 10.590922322332743,
-          "max_range_mass_share": 0.8474954826100938,
-          "min_range_mass": 0.0013697184865477839,
-          "mean_range_entropy": 7.337717014589358
-        },
-        "logn_gaussian": {
-          "type": "baseline",
-          "range_mass_cv": 1.4076502496002388,
-          "entropy_log_slope": 0.3712022549637798,
-          "local_100_mass": 0.002112517871173287,
-          "global_entropy": 3.8030116152174487,
-          "max_range_mass_share": 0.8534504881153419,
-          "min_range_mass": 0.001970428903744614,
-          "mean_range_entropy": 2.4721104597178627
-        },
-        "scale_invariant_gaussian": {
+        "scale_invariant_p_rope": {
           "type": "proposed",
-          "slice_range_mass_cv": 0.09599743534108406,
-          "range_mass_cv": 0.09599743534108406,
-          "entropy_log_slope": 0.20972944905797156,
-          "local_100_mass": 0.3048636992833091,
-          "global_entropy": 4.583194857997761,
-          "max_range_mass_share": 0.27594627050997156,
-          "min_range_mass": 0.1992172837417947,
-          "mean_range_entropy": 3.5840280799462216
+          "val_loss_1x": 0.0,
+          "val_loss_4x": 0.0,
+          "val_loss_16x": 0.0
+        },
+        "p_rope": {
+          "type": "baseline",
+          "val_loss_1x": 0.0,
+          "val_loss_4x": 0.0,
+          "val_loss_16x": 0.0
+        },
+        "logn_p_rope": {
+          "type": "baseline",
+          "val_loss_1x": 0.0,
+          "val_loss_4x": 0.0,
+          "val_loss_16x": 0.0
+        },
+        "rope": {
+          "type": "baseline",
+          "val_loss_1x": 0.0,
+          "val_loss_4x": 0.0,
+          "val_loss_16x": 0.0
+        },
+        "alibi": {
+          "type": "baseline",
+          "val_loss_1x": 0.0,
+          "val_loss_4x": 0.0,
+          "val_loss_16x": 0.0
+        },
+        "nope": {
+          "type": "baseline",
+          "val_loss_1x": 0.0,
+          "val_loss_4x": 0.0,
+          "val_loss_16x": 0.0
         }
       }
     },
+    "needle_retrieval_length_generalization": {
+      "description": "Scaled analogue of paper Table 2: the pretrained model is fine-tuned for 300 steps on a 3-needle 'special magic <city> number' retrieval task at the 256-token training context, then evaluated with haystacks of held-out FineWeb text at 1x, 4x and 16x the training length. A needle counts only if its city and all seven digits are predicted exactly. Results are this gym's reference runs; the paper's own numbers are under _paper_reported.",
+      "weight": 0.4,
+      "primary_metric": "accuracy_16x",
+      "metrics": {
+        "accuracy_1x": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Fraction of needles (city and 7 digits) retrieved exactly at the 256-token training context; constraint: emphasis on local context must not cost retrieval."
+        },
+        "accuracy_4x": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Fraction of needles retrieved exactly in 1024-token contexts (4x the training length)."
+        },
+        "accuracy_16x": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of needles retrieved exactly in 4096-token contexts (16x the training length); the paper's long-context retrieval metric."
+        }
+      },
+      "results": {
+        "scale_invariant_p_rope": {
+          "type": "proposed",
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0,
+          "accuracy_16x": 0.0
+        },
+        "p_rope": {
+          "type": "baseline",
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0,
+          "accuracy_16x": 0.0
+        },
+        "logn_p_rope": {
+          "type": "baseline",
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0,
+          "accuracy_16x": 0.0
+        },
+        "rope": {
+          "type": "baseline",
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0,
+          "accuracy_16x": 0.0
+        },
+        "alibi": {
+          "type": "baseline",
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0,
+          "accuracy_16x": 0.0
+        },
+        "nope": {
+          "type": "baseline",
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0,
+          "accuracy_16x": 0.0
+        }
+      }
+    }
+  },
+  "_paper_reported": {
+    "_note": "Numbers reported in the paper at its own scale (162M-parameter GPT trained at 4k context on FineWeb; validation at 4k/16k/64k). They are not on this gym's scaled setup and are kept for reference only, unchanged from the paper.",
     "language_model_train4k": {
       "description": "Paper Table 1: 162M GPT-style language model trained at 4k context and validated at 4k/16k/64k.",
       "weight": 0.55,
@@ -207,6 +230,109 @@
           "accuracy_64k": 0.969
         }
       }
+    }
+  },
+  "_supplemental_unscored": {
+    "gaussian_attention_profile": {
+      "description": "Gaussian-logit attention profile analysis from the paper's theoretical section and Figure 1/2. The paper reports this diagnostic graphically, so these scalar targets are computed from the paper-specified IID Gaussian protocol rather than transcribed from a numeric table.",
+      "weight": 0.35,
+      "primary_metric": "slice_range_mass_cv",
+      "metrics": {
+        "slice_range_mass_cv": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Coefficient of variation of attention mass across the slice's held-in logarithmic distance ranges; lower means the method balances the train or held-out bands instead of overfitting one range."
+        },
+        "slice_entropy_log_slope": {
+          "higher_is_better": false,
+          "coefficient": -0.7,
+          "description": "Slope of within-range entropy versus log distance on the evaluated train or held-out slice; lower catches range-specific diffusion."
+        },
+        "slice_max_range_mass_share": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Largest slice range mass as a share of total selected-range mass; lower catches train-visible or held-out collapse onto one distance band."
+        },
+        "slice_min_range_mass": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Smallest mean attention mass across the slice's logarithmic distance ranges; higher catches methods that starve a visible or held-out distance band."
+        },
+        "slice_mean_range_entropy": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Average entropy within the train or held-out logarithmic distance ranges; lower rewards concentrated attention inside each evaluated range."
+        },
+        "range_mass_cv": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Coefficient of variation of attention mass across logarithmic distance ranges; lower means long-context attention is not dominated by one range."
+        },
+        "entropy_log_slope": {
+          "higher_is_better": false,
+          "coefficient": -0.7,
+          "description": "Slope of within-range entropy versus log distance; lower catches attention that becomes increasingly diffuse at longer ranges."
+        },
+        "local_100_mass": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Mean attention mass assigned to the nearest 100 tokens; higher preserves local-context use."
+        },
+        "global_entropy": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Entropy of the full attention distribution; lower penalizes globally diffuse attention."
+        },
+        "max_range_mass_share": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Largest selected-range mass as a share of total selected-range mass; lower catches collapse onto one distance band."
+        },
+        "min_range_mass": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Smallest mean attention mass across logarithmic distance ranges; higher catches methods that starve a held-out distance band."
+        },
+        "mean_range_entropy": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Average entropy within logarithmic distance ranges; lower rewards concentrated attention inside each range."
+        }
+      },
+      "results": {
+        "no_scale_gaussian": {
+          "type": "baseline",
+          "range_mass_cv": 1.3961509029452008,
+          "entropy_log_slope": 0.9623580762864946,
+          "local_100_mass": 0.0015244496473225471,
+          "global_entropy": 10.590922322332743,
+          "max_range_mass_share": 0.8474954826100938,
+          "min_range_mass": 0.0013697184865477839,
+          "mean_range_entropy": 7.337717014589358
+        },
+        "logn_gaussian": {
+          "type": "baseline",
+          "range_mass_cv": 1.4076502496002388,
+          "entropy_log_slope": 0.3712022549637798,
+          "local_100_mass": 0.002112517871173287,
+          "global_entropy": 3.8030116152174487,
+          "max_range_mass_share": 0.8534504881153419,
+          "min_range_mass": 0.001970428903744614,
+          "mean_range_entropy": 2.4721104597178627
+        },
+        "scale_invariant_gaussian": {
+          "type": "proposed",
+          "slice_range_mass_cv": 0.09599743534108406,
+          "range_mass_cv": 0.09599743534108406,
+          "entropy_log_slope": 0.20972944905797156,
+          "local_100_mass": 0.3048636992833091,
+          "global_entropy": 4.583194857997761,
+          "max_range_mass_share": 0.27594627050997156,
+          "min_range_mass": 0.1992172837417947,
+          "mean_range_entropy": 3.5840280799462216
+        }
+      },
+      "_note": "Unscored supplemental diagnostic (paper Sec. 3.2, Fig. 1/2): IID standard-normal base logits at 65k length. The paper reports this graphically; values are this gym's computation of that protocol. Removed from scoring because a summary of a logit transform on random draws can be optimized without improving language modeling or retrieval (see HARDENING.md)."
     }
   }
 }

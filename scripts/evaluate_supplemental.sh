@@ -1,16 +1,8 @@
 #!/bin/bash
-# Evaluate supplemental artifacts that are not part of the official
-# paper-number scoring contract. This intentionally does not write
-# scoring/scores.json, which is reserved for experiments in reference.json.
-
-set -e
-
+# Unscored supplemental diagnostic: summarizes the Gaussian-logit attention
+# profile artifact (paper Sec. 3.2, Fig. 1/2) into
+# scoring/supplemental_gaussian_profile.json. Not part of the ranked score.
+set -euo pipefail
 cd /home/user
-
-ARTIFACT="${1:-outputs/tiny_lm/metrics.json}"
-OUT="${2:-scoring/supplemental_tiny_lm.json}"
-
-python eval/evaluate_attention.py \
-    --artifact "__missing_attention_artifact__.json" \
-    --lm-artifact "$ARTIFACT" \
-    --out "$OUT"
+ARTIFACT="${1:-outputs/attention_analysis/metrics.json}"
+python eval/evaluate_attention.py --artifact "$ARTIFACT" --out scoring/supplemental_gaussian_profile.json

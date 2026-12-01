@@ -1,16 +1,8 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
-
-set -e
-
+# Train the paper's method (scale-invariant p-RoPE): pretrain at 256 tokens on
+# FineWeb, fine-tune on needle retrieval, export to
+# outputs/submissions/scale_invariant_p_rope/. Needs one GPU (~5-10 min).
+# Extra arguments are passed to method/train_lm.py (e.g. --force, --seed 1).
+set -euo pipefail
 cd /home/user
-
-python method/run_attention_analysis.py "$@"
-python method/tiny_lm_experiment.py
-bash scripts/evaluate.sh outputs/attention_analysis/metrics.json
-bash scripts/evaluate_supplemental.sh outputs/tiny_lm/metrics.json scoring/supplemental_tiny_lm.json
+python method/train_lm.py --variant scale_invariant_p_rope --out-dir outputs/submissions/scale_invariant_p_rope "$@"
