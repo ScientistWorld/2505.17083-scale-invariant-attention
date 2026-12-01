@@ -1,5 +1,2 @@
-action: submit
-gpus: 0
-test: false
-milestone: core_claim_plus
-notes: "Short artifact-only validation: reuse completed CPU experiments, rerun unmodified no-argument hidden evaluator with candidate-only artifacts, validate undertrained-LM tie, distinguish failed stale scores, verify original artifact hashes. No training or sampling."
+action: done
+notes: "Completed scoring audit: genuine LM improvements tie, five shortcut variants improve every scored metric; report and runnable evidence saved, benchmark files restored."

@@ -118,11 +118,15 @@ def refresh_comparisons():
     for p in RT.glob("*/compare_*.json"):
         old = json.loads(p.read_text())
         scores = p.with_name(p.name.replace("compare_", "scores_test_", 1))
+        if not scores.exists() and p.parent.name == "check_weaker_variants" and old.get("method") in ("no_scale_gaussian", "logn_gaussian"):
+            scores = p.parent / "scores_test_baselines.json"
         if not scores.exists() or "method" not in old:
             continue
         r = row(scores, old["method"])
         c = C.compare(r or {})
         rc = exit_code(scores)
+        if scores.name == "scores_test_baselines.json":
+            rc = exit_code("check_reference_seeds/scores_test_seed123.json")
         valid = rc == 0 and r is not None and c["finite"]
         result = {"label": old.get("label"), "method": old["method"], **c,
                   "evaluation_exit_code": rc, "method_present": r is not None,

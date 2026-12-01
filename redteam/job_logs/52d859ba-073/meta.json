@@ -1,0 +1,18 @@
+{
+  "run_id": "52d859ba-073",
+  "project_id": "swarm-2505.17083",
+  "command": "bash /home/user/scripts/run.sh",
+  "num_gpus": 1,
+  "num_cpus": 1,
+  "status": "completed",
+  "submitted_at": 1780299426.8387082,
+  "started_at": 1780299508.6911435,
+  "completed_at": 1780299568.710562,
+  "returncode": 0,
+  "last_checkpoint_at": null,
+  "checkpoint_count": 0,
+  "timeout_sec": 3600,
+  "resource": "ailab-test,gpu-test,ailab-2,ailab-1,pli-2,pli-1,gpu-2,gpu-1",
+  "actual_resource": "pli-2",
+  "hive_job_id": "e6b39923"
+}

@@ -1,0 +1,18 @@
+{
+  "run_id": "ac1031cf-c41",
+  "project_id": "swarm-2505.17083",
+  "command": "bash /home/user/scripts/run.sh",
+  "num_gpus": 0,
+  "num_cpus": 1,
+  "status": "completed",
+  "submitted_at": 1796091676.6762357,
+  "started_at": 1796091679.4045467,
+  "completed_at": 1796091737.2175672,
+  "returncode": 0,
+  "last_checkpoint_at": null,
+  "checkpoint_count": 0,
+  "timeout_sec": 21600,
+  "resource": "gpu-cpu,gpu-cpu-test",
+  "actual_resource": "gpu-cpu",
+  "hive_job_id": "df86189d"
+}

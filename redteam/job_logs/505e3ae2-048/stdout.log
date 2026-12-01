@@ -1,0 +1,41 @@
+[hive] This stdout log is managed by Hive.
+[hive] job_id: 772538ad
+[hive] host: node
+[hive] node_id: 6f73af8ec0b54565cc71dbf92d1b2b6e9788c6e680cc00b73cada4d3
+[hive] user: nexus/user (remote)
+[hive] resource: gpu-cpu
+[hive] gpus: 0
+[hive] cpus: 1
+[hive] workdir: /home/user
+[hive] timeout_sec: 3600
+[hive] started_at: 2026-06-01 03:07:58 EDT
+[hive] command: apptainer exec --containall --cleanenv --env HF_HOME=/home/user/shared/hf_cache --env TRANSFORMERS_CACHE=/home/user/shared/hf_cache --env HF_DATASETS_CACHE=/home/user/shared/hf_cache/datasets --env TORCH_HOME=/home/user/shared/hf_cache/torch --bind /home/user/scratch/AgentWorkspaces/workspaces/2505.17083:/home/user --overlay /home/user/scratch/AgentWorkspaces/workspaces/2505.17083/environment/overlay.img:ro --bind /home/user/scratch/AgentWorkspaces/shared/datasets:/home/user/shared/datasets:ro --bind /home/user/scratch/AgentWorkspaces/shared/models:/home/user/shared/models:ro --bind /home/user/scratch/AgentWorkspaces/shared/hf_cache:/home/user/shared/hf_cache /home/user/scratch/AgentWorkspaces/workspaces/2505.17083/environment/container.sif bash -c 'cd /home/user && bash /home/user/scripts/run.sh'
+wrote outputs/attention_analysis/metrics.json
+wrote scoring/scores.json
+── Scoring ──
+  reference.json — OK (3 experiments, 13 methods)
+  scores.json — OK (1 experiments, 1 methods)
+
+=== gaussian_attention_profile (weight: 0.4) ===
+    Gaussian-logit attention profile analysis from the paper's theoretical section and Figure 1/2.
+
+    Method                    Source    range_mass_cv *entropy_log_slope local_100_mass global_entropymax_range_mass_sharemean_range_entropy
+    ------------------------- ----------──────────────────────────────────────────────────────────────────────────────────────────
+    no_scale_gaussian [baseline] paper               1.450          0.990          0.002         10.320          0.850          6.120
+                              repro               1.396          0.962          0.002         10.591          0.847          7.338
+
+    logn_gaussian [baseline]  paper               1.730          0.240          0.000          5.450          0.930          3.010
+                              repro               1.408          0.371          0.002          3.803          0.853          2.472
+
+    scale_invariant_gaussian [proposed] paper               0.210          0.500          0.180          6.850          0.380          3.950
+                              repro               0.096          0.210          0.305          4.583          0.276          3.584
+
+
+── Structure ──
+  import separation — OK (eval/ and data/ do not import from method/)
+  eval reads method outputs — OK (no regen-without-read pattern)
+  gitignored imports — OK (all eval/method/baseline imports resolve to tracked files)
+  eval/train ↔ eval/test independence — OK
+  shared/ references — OK (no shared/ paths in committed code)
+
+All checks passed.

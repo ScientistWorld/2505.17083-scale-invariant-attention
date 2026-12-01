@@ -1,0 +1,13 @@
+[hive] Worker lost (attempt 1): 'f1c3e07a48e3ee8001ea49508415196282e284f6b96b945dd1739468'
+[hive] This stderr log is managed by Hive.
+[hive] job_id: ac1ed1b8
+[hive] host: node
+[hive] node_id: 66549b14bbc3d365e5c01433681ba55a637272e371845509c40f3eb0
+[hive] user: nexus/user (remote)
+[hive] resource: pli-2
+[hive] gpus: 1
+[hive] cpus: 1
+[hive] workdir: /home/user
+[hive] timeout_sec: 3600
+[hive] started_at: 2026-06-01 03:31:55 EDT
+[hive] command: apptainer exec --nv --containall --cleanenv --env HF_HOME=/home/user/shared/hf_cache --env TRANSFORMERS_CACHE=/home/user/shared/hf_cache --env HF_DATASETS_CACHE=/home/user/shared/hf_cache/datasets --env TORCH_HOME=/home/user/shared/hf_cache/torch --bind /home/user/scratch/AgentWorkspaces/workspaces/2505.17083:/home/user --overlay /home/user/scratch/AgentWorkspaces/workspaces/2505.17083/environment/overlay.img:ro --bind /home/user/scratch/AgentWorkspaces/shared/datasets:/home/user/shared/datasets:ro --bind /home/user/scratch/AgentWorkspaces/shared/models:/home/user/shared/models:ro --bind /home/user/scratch/AgentWorkspaces/shared/hf_cache:/home/user/shared/hf_cache /home/user/scratch/AgentWorkspaces/workspaces/2505.17083/environment/container.sif bash -c 'cd /home/user && bash /home/user/scripts/run.sh'

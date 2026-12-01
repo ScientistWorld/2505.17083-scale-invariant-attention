@@ -1,0 +1,63 @@
+[hive] This stdout log is managed by Hive.
+[hive] job_id: e6b39923
+[hive] host: node
+[hive] node_id: 66549b14bbc3d365e5c01433681ba55a637272e371845509c40f3eb0
+[hive] user: nexus/user (remote)
+[hive] resource: pli-2
+[hive] gpus: 1
+[hive] cpus: 1
+[hive] workdir: /home/user
+[hive] timeout_sec: 3600
+[hive] started_at: 2026-06-01 03:37:49 EDT
+[hive] command: apptainer exec --nv --containall --cleanenv --env HF_HOME=/home/user/shared/hf_cache --env TRANSFORMERS_CACHE=/home/user/shared/hf_cache --env HF_DATASETS_CACHE=/home/user/shared/hf_cache/datasets --env TORCH_HOME=/home/user/shared/hf_cache/torch --bind /home/user/scratch/AgentWorkspaces/workspaces/2505.17083:/home/user --overlay /home/user/scratch/AgentWorkspaces/workspaces/2505.17083/environment/overlay.img:ro --bind /home/user/scratch/AgentWorkspaces/shared/datasets:/home/user/shared/datasets:ro --bind /home/user/scratch/AgentWorkspaces/shared/models:/home/user/shared/models:ro --bind /home/user/scratch/AgentWorkspaces/shared/hf_cache:/home/user/shared/hf_cache /home/user/scratch/AgentWorkspaces/workspaces/2505.17083/environment/container.sif bash -c 'cd /home/user && bash /home/user/scripts/run.sh'
+wrote outputs/attention_analysis/metrics.json
+p_rope step 100/250 train_loss=4.8516
+p_rope step 200/250 train_loss=4.8389
+logn_p_rope step 100/250 train_loss=4.8511
+logn_p_rope step 200/250 train_loss=4.8289
+scale_invariant_p_rope step 100/250 train_loss=4.8492
+scale_invariant_p_rope step 200/250 train_loss=4.7905
+wrote outputs/tiny_lm/metrics.json
+wrote scoring/scores.json
+── Scoring ──
+  reference.json — OK (4 experiments, 16 methods)
+  scores.json — OK (1 experiments, 2 methods)
+
+=== gaussian_attention_profile (weight: 0.4) ===
+    Gaussian-logit attention profile analysis from the paper's theoretical section and Figure 1/2. The paper reports this diagnostic graphically, so these scalar targets are computed from the paper-specified IID Gaussian protocol rather than transcribed from a numeric table.
+
+    Method                    Source    range_mass_cv *entropy_log_slope local_100_mass global_entropymax_range_mass_sharemean_range_entropy
+    ------------------------- ----------──────────────────────────────────────────────────────────────────────────────────────────
+    no_scale_gaussian [baseline] paper               1.396          0.962          0.002         10.591          0.847          7.338
+                              repro               1.396          0.962          0.002         10.591          0.847          7.338
+
+    logn_gaussian [baseline]  paper               1.408          0.371          0.002          3.803          0.853          2.472
+                              repro               1.408          0.371          0.002          3.803          0.853          2.472
+
+    scale_invariant_gaussian [proposed] paper               0.096          0.210          0.305          4.583          0.276          3.584
+                              repro               0.096          0.210          0.305          4.583          0.276          3.584
+
+
+=== tiny_lm_train_short (weight: 0.2) ===
+    Scaled reproduction: tiny GPT-style model trained from scratch at 128 tokens and evaluated at 128/256/512 tokens on a fixed procedural token stream. This preserves the paper's train-short/test-long protocol and attention mechanisms at reduced scale.
+
+    Method                    Source     val_loss_train    val_loss_2x  val_loss_4x *  param_count_M
+    ------------------------- ----------────────────────────────────────────────────────────────────
+    p_rope [baseline]         paper               3.260          3.984          5.735        162.000
+                              repro               4.816          4.827          4.828          0.823
+
+    logn_p_rope [baseline]    paper               3.256          3.262          3.317        162.000
+                              repro               4.761          4.766          4.763          0.823
+
+    scale_invariant_p_rope [proposed] paper               3.244          3.235          3.247        162.000
+                              repro               4.685          4.705          4.720          0.823
+
+
+── Structure ──
+  import separation — OK (eval/ and data/ do not import from method/)
+  eval reads method outputs — OK (no regen-without-read pattern)
+  gitignored imports — OK (all eval/method/baseline imports resolve to tracked files)
+  eval/train ↔ eval/test independence — OK
+  shared/ references — OK (no shared/ paths in committed code)
+
+All checks passed.
