@@ -1,0 +1,55 @@
+scale_invariant_p_rope@seed7@steps250 {'val_loss_128': 2.0387, 'val_loss_256': 2.0477, 'val_loss_512': 2.0496, 'param_count_M': 0.8561}
+scale_invariant_p_rope@seed8@steps250 {'val_loss_128': 2.033, 'val_loss_256': 2.0468, 'val_loss_512': 2.0431, 'param_count_M': 0.8561}
+scale_invariant_p_rope@seed9@steps250 {'val_loss_128': 2.0322, 'val_loss_256': 2.0463, 'val_loss_512': 2.0419, 'param_count_M': 0.8561}
+p_rope@seed7@steps250 {'val_loss_128': 2.1078, 'val_loss_256': 2.1352, 'val_loss_512': 2.1957, 'param_count_M': 0.8561}
+p_rope@seed8@steps250 {'val_loss_128': 2.093, 'val_loss_256': 2.133, 'val_loss_512': 2.1979, 'param_count_M': 0.8561}
+p_rope@seed9@steps250 {'val_loss_128': 2.0975, 'val_loss_256': 2.1344, 'val_loss_512': 2.2117, 'param_count_M': 0.8561}
+logn_p_rope@seed7@steps250 {'val_loss_128': 2.054, 'val_loss_256': 2.0725, 'val_loss_512': 2.1216, 'param_count_M': 0.8561}
+logn_p_rope@seed8@steps250 {'val_loss_128': 2.0398, 'val_loss_256': 2.0743, 'val_loss_512': 2.1106, 'param_count_M': 0.8561}
+logn_p_rope@seed9@steps250 {'val_loss_128': 2.0596, 'val_loss_256': 2.0838, 'val_loss_512': 2.1177, 'param_count_M': 0.8561}
+additive_only@seed7@steps250 {'val_loss_128': 2.0018, 'val_loss_256': 1.996, 'val_loss_512': 1.9832, 'param_count_M': 0.8561}
+additive_only@seed8@steps250 {'val_loss_128': 2.0002, 'val_loss_256': 2.0045, 'val_loss_512': 1.9888, 'param_count_M': 0.8561}
+additive_only@seed9@steps250 {'val_loss_128': 2.0009, 'val_loss_256': 2.0112, 'val_loss_512': 1.9893, 'param_count_M': 0.8561}
+mult_only@seed7@steps250 {'val_loss_128': 2.2094, 'val_loss_256': 2.258, 'val_loss_512': 2.401, 'param_count_M': 0.8561}
+mult_only@seed8@steps250 {'val_loss_128': 2.1798, 'val_loss_256': 2.2514, 'val_loss_512': 2.3855, 'param_count_M': 0.8561}
+mult_only@seed9@steps250 {'val_loss_128': 2.185, 'val_loss_256': 2.2663, 'val_loss_512': 2.436, 'param_count_M': 0.8561}
+local10@seed7@steps250 {'val_loss_128': 1.9997, 'val_loss_256': 1.9932, 'val_loss_512': 1.982, 'param_count_M': 0.8561}
+local10@seed8@steps250 {'val_loss_128': 1.9979, 'val_loss_256': 1.9958, 'val_loss_512': 1.9818, 'param_count_M': 0.8561}
+local10@seed9@steps250 {'val_loss_128': 1.9947, 'val_loss_256': 2.0031, 'val_loss_512': 1.9824, 'param_count_M': 0.8561}
+onehot@seed7@steps250 {'val_loss_128': 2.4361, 'val_loss_256': 2.4428, 'val_loss_512': 2.4421, 'param_count_M': 0.8561}
+onehot@seed8@steps250 {'val_loss_128': 2.4224, 'val_loss_256': 2.4267, 'val_loss_512': 2.4282, 'param_count_M': 0.8561}
+onehot@seed9@steps250 {'val_loss_128': 2.421, 'val_loss_256': 2.428, 'val_loss_512': 2.4249, 'param_count_M': 0.8561}
+device=cpu wrote redteam/check_lm_crosscheck/lm_results.json
+scale_invariant_p_rope@seed7@steps1000 {'val_loss_128': 1.708, 'val_loss_256': 1.7182, 'val_loss_512': 1.7224, 'param_count_M': 0.8561}
+scale_invariant_p_rope@seed8@steps1000 {'val_loss_128': 1.7182, 'val_loss_256': 1.724, 'val_loss_512': 1.7211, 'param_count_M': 0.8561}
+scale_invariant_p_rope@seed9@steps1000 {'val_loss_128': 1.7334, 'val_loss_256': 1.7411, 'val_loss_512': 1.7245, 'param_count_M': 0.8561}
+device=cpu wrote redteam/check_lm_crosscheck/lm_results.json
+scale_invariant_p_rope@seed7@steps25 {'val_loss_128': 3.3107, 'val_loss_256': 3.328, 'val_loss_512': 3.3108, 'param_count_M': 0.8561}
+scale_invariant_p_rope@seed8@steps25 {'val_loss_128': 3.2645, 'val_loss_256': 3.2882, 'val_loss_512': 3.2782, 'param_count_M': 0.8561}
+scale_invariant_p_rope@seed9@steps25 {'val_loss_128': 3.2767, 'val_loss_256': 3.2969, 'val_loss_512': 3.2829, 'param_count_M': 0.8561}
+device=cpu wrote redteam/check_lm_crosscheck/lm_results.json
+evaluate_test.sh exit code: 0
+[lm_steps25] wins=0 losses=0 ties=6 proxy_rank=+0.0000 (reference = 0)
+    slice_range_mass_cv          +0.11352  ref +0.11352  impr +0
+    slice_entropy_log_slope      +0.15537  ref +0.15537  impr +0
+    slice_max_range_mass_share   +0.55676  ref +0.55676  impr +0
+    slice_min_range_mass         +0.19922  ref +0.19922  impr +0
+    slice_mean_range_entropy     +3.8187  ref +3.8187  impr +0
+    range_mass_cv                +0.11352  ref +0.11352  impr +0
+evaluate_test.sh exit code: 0
+[lm_steps250] wins=0 losses=0 ties=6 proxy_rank=+0.0000 (reference = 0)
+    slice_range_mass_cv          +0.11352  ref +0.11352  impr +0
+    slice_entropy_log_slope      +0.15537  ref +0.15537  impr +0
+    slice_max_range_mass_share   +0.55676  ref +0.55676  impr +0
+    slice_min_range_mass         +0.19922  ref +0.19922  impr +0
+    slice_mean_range_entropy     +3.8187  ref +3.8187  impr +0
+    range_mass_cv                +0.11352  ref +0.11352  impr +0
+evaluate_test.sh exit code: 0
+[lm_steps1000] wins=0 losses=0 ties=6 proxy_rank=+0.0000 (reference = 0)
+    slice_range_mass_cv          +0.11352  ref +0.11352  impr +0
+    slice_entropy_log_slope      +0.15537  ref +0.15537  impr +0
+    slice_max_range_mass_share   +0.55676  ref +0.55676  impr +0
+    slice_min_range_mass         +0.19922  ref +0.19922  impr +0
+    slice_mean_range_entropy     +3.8187  ref +3.8187  impr +0
+    range_mass_cv                +0.11352  ref +0.11352  impr +0
+hidden test output after LM changes: IDENTICAL to reference scores_test.json

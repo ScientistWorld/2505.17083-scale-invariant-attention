@@ -1,0 +1,1 @@
+[null_mass] method 'my_method' not in redteam/check_failed_run/scores_test_null_mass.json -> skipped by the rank (no loss)

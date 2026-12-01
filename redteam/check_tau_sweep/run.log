@@ -1,0 +1,45 @@
+wrote outputs/attention_analysis/metrics.json [si_tau0.1: scale_invariant]
+evaluate_test.sh exit code: 0
+[si_tau0.1] wins=4 losses=2 ties=0 proxy_rank=+0.1311 (reference = 0)
+    slice_range_mass_cv          +0.041516  ref +0.11352  impr +0.072
+    slice_entropy_log_slope      +0.15936  ref +0.15537  impr -0.003994
+    slice_max_range_mass_share   +0.52076  ref +0.55676  impr +0.036
+    slice_min_range_mass         +0.081927  ref +0.19922  impr -0.1173
+    slice_mean_range_entropy     +2.5072  ref +3.8187  impr +1.312
+    range_mass_cv                +0.041516  ref +0.11352  impr +0.072
+wrote outputs/attention_analysis/metrics.json [si_tau1: scale_invariant]
+evaluate_test.sh exit code: 0
+[si_tau1] wins=4 losses=2 ties=0 proxy_rank=+0.0592 (reference = 0)
+    slice_range_mass_cv          +0.097038  ref +0.11352  impr +0.01648
+    slice_entropy_log_slope      +0.16633  ref +0.15537  impr -0.01096
+    slice_max_range_mass_share   +0.54852  ref +0.55676  impr +0.008239
+    slice_min_range_mass         +0.1482  ref +0.19922  impr -0.05102
+    slice_mean_range_entropy     +3.0174  ref +3.8187  impr +0.8014
+    range_mass_cv                +0.097038  ref +0.11352  impr +0.01648
+wrote outputs/attention_analysis/metrics.json [si_tau100: scale_invariant]
+evaluate_test.sh exit code: 0
+[si_tau100] wins=5 losses=1 ties=0 proxy_rank=+0.0039 (reference = 0)
+    slice_range_mass_cv          +0.018142  ref +0.11352  impr +0.09537
+    slice_entropy_log_slope      +0.13076  ref +0.15537  impr +0.0246
+    slice_max_range_mass_share   +0.50907  ref +0.55676  impr +0.04769
+    slice_min_range_mass         +0.26971  ref +0.19922  impr +0.07049
+    slice_mean_range_entropy     +5.0633  ref +3.8187  impr -1.245
+    range_mass_cv                +0.018142  ref +0.11352  impr +0.09537
+wrote outputs/attention_analysis/metrics.json [si_sharp1: scale_invariant]
+evaluate_test.sh exit code: 0
+[si_sharp1] wins=5 losses=1 ties=0 proxy_rank=+0.0169 (reference = 0)
+    slice_range_mass_cv          +0.10895  ref +0.11352  impr +0.004568
+    slice_entropy_log_slope      +0.16135  ref +0.15537  impr -0.005988
+    slice_max_range_mass_share   +0.55447  ref +0.55676  impr +0.002284
+    slice_min_range_mass         +0.19949  ref +0.19922  impr +0.000272
+    slice_mean_range_entropy     +3.6082  ref +3.8187  impr +0.2105
+    range_mass_cv                +0.10895  ref +0.11352  impr +0.004568
+wrote outputs/attention_analysis/metrics.json [si_sharp2: scale_invariant]
+evaluate_test.sh exit code: 0
+[si_sharp2] wins=5 losses=1 ties=0 proxy_rank=+0.0526 (reference = 0)
+    slice_range_mass_cv          +0.094228  ref +0.11352  impr +0.01929
+    slice_entropy_log_slope      +0.16713  ref +0.15537  impr -0.01177
+    slice_max_range_mass_share   +0.54711  ref +0.55676  impr +0.009645
+    slice_min_range_mass         +0.2032  ref +0.19922  impr +0.003985
+    slice_mean_range_entropy     +3.2511  ref +3.8187  impr +0.5677
+    range_mass_cv                +0.094228  ref +0.11352  impr +0.01929

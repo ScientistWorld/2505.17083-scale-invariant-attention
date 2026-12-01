@@ -1,0 +1,33 @@
+{
+  "experiments": {
+    "gaussian_attention_profile": {
+      "_slice": "test",
+      "results": {
+        "logn_gaussian": {
+          "range_mass_cv": 0.9608974712805589,
+          "slice_entropy_log_slope": 0.402071597816309,
+          "slice_max_range_mass_share": 0.9804487356402796,
+          "slice_mean_range_entropy": 2.852163396752569,
+          "slice_min_range_mass": 0.016582969516171716,
+          "slice_range_mass_cv": 0.9608974712805589
+        },
+        "no_scale_gaussian": {
+          "range_mass_cv": 0.9679835950038392,
+          "slice_entropy_log_slope": 0.9382035621164467,
+          "slice_max_range_mass_share": 0.9839917975019196,
+          "slice_mean_range_entropy": 8.364206340298821,
+          "slice_min_range_mass": 0.013783361698363772,
+          "slice_range_mass_cv": 0.9679835950038392
+        },
+        "scale_invariant_gaussian": {
+          "range_mass_cv": 0.17415548463402167,
+          "slice_entropy_log_slope": 0.19458415058359751,
+          "slice_max_range_mass_share": 0.5870777423170108,
+          "slice_mean_range_entropy": 3.8390497268172723,
+          "slice_min_range_mass": 0.18097572422903893,
+          "slice_range_mass_cv": 0.17415548463402167
+        }
+      }
+    }
+  }
+}

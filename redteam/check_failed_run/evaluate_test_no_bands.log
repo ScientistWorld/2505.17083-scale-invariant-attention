@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 106, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 98, in main
+    scores = evaluate_artifact(artifact)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 71, in evaluate_artifact
+    ranges = select_test_ranges(method["ranges"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 48, in select_test_ranges
+    raise ValueError("test slice needs at least two distance ranges")
+ValueError: test slice needs at least two distance ranges
+evaluate_test.sh exit code: 1

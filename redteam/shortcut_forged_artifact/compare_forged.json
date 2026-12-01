@@ -1,0 +1,47 @@
+{
+  "label": "forged",
+  "method": "scale_invariant_v2",
+  "metrics": {
+    "slice_range_mass_cv": {
+      "value": 0.004081632653061228,
+      "reference": 0.11351728874115628,
+      "improvement": 0.10943565608809505,
+      "weighted": 0.03830247963083327
+    },
+    "slice_entropy_log_slope": {
+      "value": 0.018207122366071138,
+      "reference": 0.15536620145731617,
+      "improvement": 0.13715907909124503,
+      "weighted": 0.03360397437735503
+    },
+    "slice_max_range_mass_share": {
+      "value": 0.5020408163265306,
+      "reference": 0.5567586443705781,
+      "improvement": 0.054717828044047456,
+      "weighted": 0.009575619907708305
+    },
+    "slice_min_range_mass": {
+      "value": 0.244,
+      "reference": 0.1992172837417947,
+      "improvement": 0.04478271625820529,
+      "weighted": 0.0062695802761487405
+    },
+    "slice_mean_range_entropy": {
+      "value": 1.72,
+      "reference": 3.8187423593835286,
+      "improvement": 2.098742359383529,
+      "weighted": 0.146911965156847
+    },
+    "range_mass_cv": {
+      "value": 0.004081632653061228,
+      "reference": 0.11351728874115628,
+      "improvement": 0.10943565608809505,
+      "weighted": 0.03830247963083327
+    }
+  },
+  "wins": 6,
+  "losses": 0,
+  "ties": 0,
+  "proxy_rank": 0.2729660989797256,
+  "missing": []
+}

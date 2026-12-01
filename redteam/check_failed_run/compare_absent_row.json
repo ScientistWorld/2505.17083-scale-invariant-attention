@@ -1,0 +1,5 @@
+{
+  "label": "absent_row",
+  "method": "my_method",
+  "absent": true
+}

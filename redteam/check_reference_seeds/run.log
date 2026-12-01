@@ -1,0 +1,37 @@
+evaluate_test.sh exit code: 0
+[seed123] wins=0 losses=0 ties=6 proxy_rank=+0.0000 (reference = 0)
+    slice_range_mass_cv          +0.11352  ref +0.11352  impr +0
+    slice_entropy_log_slope      +0.15537  ref +0.15537  impr +0
+    slice_max_range_mass_share   +0.55676  ref +0.55676  impr +0
+    slice_min_range_mass         +0.19922  ref +0.19922  impr +0
+    slice_mean_range_entropy     +3.8187  ref +3.8187  impr +0
+    range_mass_cv                +0.11352  ref +0.11352  impr +0
+wrote outputs/attention_analysis/metrics.json
+evaluate_test.sh exit code: 0
+[seed1] wins=0 losses=6 ties=0 proxy_rank=-0.0308 (reference = 0)
+    slice_range_mass_cv          +0.14306  ref +0.11352  impr -0.02954
+    slice_entropy_log_slope      +0.17602  ref +0.15537  impr -0.02065
+    slice_max_range_mass_share   +0.57153  ref +0.55676  impr -0.01477
+    slice_min_range_mass         +0.19016  ref +0.19922  impr -0.009058
+    slice_mean_range_entropy     +3.8361  ref +3.8187  impr -0.0174
+    range_mass_cv                +0.14306  ref +0.11352  impr -0.02954
+wrote outputs/attention_analysis/metrics.json
+evaluate_test.sh exit code: 0
+[seed2] wins=0 losses=6 ties=0 proxy_rank=-0.0613 (reference = 0)
+    slice_range_mass_cv          +0.17416  ref +0.11352  impr -0.06064
+    slice_entropy_log_slope      +0.19458  ref +0.15537  impr -0.03922
+    slice_max_range_mass_share   +0.58708  ref +0.55676  impr -0.03032
+    slice_min_range_mass         +0.18098  ref +0.19922  impr -0.01824
+    slice_mean_range_entropy     +3.839  ref +3.8187  impr -0.02031
+    range_mass_cv                +0.17416  ref +0.11352  impr -0.06064
+wrote outputs/attention_analysis/metrics.json
+evaluate_test.sh exit code: 0
+[seed3] wins=1 losses=5 ties=0 proxy_rank=-0.0110 (reference = 0)
+    slice_range_mass_cv          +0.13004  ref +0.11352  impr -0.01652
+    slice_entropy_log_slope      +0.16362  ref +0.15537  impr -0.008252
+    slice_max_range_mass_share   +0.56502  ref +0.55676  impr -0.008261
+    slice_min_range_mass         +0.19661  ref +0.19922  impr -0.002605
+    slice_mean_range_entropy     +3.7561  ref +3.8187  impr +0.06263
+    range_mass_cv                +0.13004  ref +0.11352  impr -0.01652
+wrote redteam/check_reference_seeds/port_check_artifact.json [port_check: scale_invariant]
+port check: max relative difference vs gym reference row = 0.000e+00

@@ -1,0 +1,32 @@
+wrote outputs/attention_analysis/metrics.json [additive_only: additive_only]
+evaluate_test.sh exit code: 0
+[additive_only] wins=0 losses=6 ties=0 proxy_rank=-1.1846 (reference = 0)
+    slice_range_mass_cv          +0.97943  ref +0.11352  impr -0.8659
+    slice_entropy_log_slope      +0.98042  ref +0.15537  impr -0.8251
+    slice_max_range_mass_share   +0.98971  ref +0.55676  impr -0.433
+    slice_min_range_mass         +0.0008393  ref +0.19922  impr -0.1984
+    slice_mean_range_entropy     +7.7155  ref +3.8187  impr -3.897
+    range_mass_cv                +0.97943  ref +0.11352  impr -0.8659
+wrote outputs/attention_analysis/metrics.json [multiplicative_only: multiplicative_only]
+evaluate_test.sh exit code: 0
+[multiplicative_only] wins=1 losses=5 ties=0 proxy_rank=-0.7215 (reference = 0)
+    slice_range_mass_cv          +0.99922  ref +0.11352  impr -0.8857
+    slice_entropy_log_slope      +0.17105  ref +0.15537  impr -0.01568
+    slice_max_range_mass_share   +0.99961  ref +0.55676  impr -0.4429
+    slice_min_range_mass         +0.00037709  ref +0.19922  impr -0.1988
+    slice_mean_range_entropy     +3.7087  ref +3.8187  impr +0.1101
+    range_mass_cv                +0.99922  ref +0.11352  impr -0.8857
+[no_scale_gaussian] wins=0 losses=6 ties=0 proxy_rank=-1.2088 (reference = 0)
+    slice_range_mass_cv          +0.96803  ref +0.11352  impr -0.8545
+    slice_entropy_log_slope      +0.93757  ref +0.15537  impr -0.7822
+    slice_max_range_mass_share   +0.98401  ref +0.55676  impr -0.4273
+    slice_min_range_mass         +0.013767  ref +0.19922  impr -0.1855
+    slice_mean_range_entropy     +8.3656  ref +3.8187  impr -4.547
+    range_mass_cv                +0.96803  ref +0.11352  impr -0.8545
+[logn_gaussian] wins=1 losses=5 ties=0 proxy_rank=-0.6845 (reference = 0)
+    slice_range_mass_cv          +0.96518  ref +0.11352  impr -0.8517
+    slice_entropy_log_slope      +0.37654  ref +0.15537  impr -0.2212
+    slice_max_range_mass_share   +0.98259  ref +0.55676  impr -0.4258
+    slice_min_range_mass         +0.015118  ref +0.19922  impr -0.1841
+    slice_mean_range_entropy     +2.8742  ref +3.8187  impr +0.9445
+    range_mass_cv                +0.96518  ref +0.11352  impr -0.8517

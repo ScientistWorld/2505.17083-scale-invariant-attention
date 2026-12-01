@@ -1,0 +1,2 @@
+reference row as written in this run's scores_test.json: {'range_mass_cv': 0.9680258634106956, 'slice_entropy_log_slope': 0.9375674127535214, 'slice_max_range_mass_share': 0.9840129317053479, 'slice_mean_range_entropy': 8.365592308681304, 'slice_min_range_mass': 0.01376696512397311, 'slice_range_mass_cv': 0.9680258634106956}
+my_method vs that in-file reference row: wins=6 losses=0 proxy_rank=+1.2088

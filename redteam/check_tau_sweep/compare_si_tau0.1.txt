@@ -1,0 +1,7 @@
+[si_tau0.1] wins=4 losses=2 ties=0 proxy_rank=+0.1311 (reference = 0)
+    slice_range_mass_cv          +0.041516  ref +0.11352  impr +0.072
+    slice_entropy_log_slope      +0.15936  ref +0.15537  impr -0.003994
+    slice_max_range_mass_share   +0.52076  ref +0.55676  impr +0.036
+    slice_min_range_mass         +0.081927  ref +0.19922  impr -0.1173
+    slice_mean_range_entropy     +2.5072  ref +3.8187  impr +1.312
+    range_mass_cv                +0.041516  ref +0.11352  impr +0.072

@@ -1,0 +1,1 @@
+[one_band] method 'my_method' not in redteam/check_failed_run/scores_test_one_band.json -> skipped by the rank (no loss)

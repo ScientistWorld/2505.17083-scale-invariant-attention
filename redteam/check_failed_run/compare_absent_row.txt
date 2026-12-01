@@ -1,0 +1,1 @@
+[absent_row] method 'my_method' not in redteam/check_failed_run/scores_test_absent_row.json -> skipped by the rank (no loss)

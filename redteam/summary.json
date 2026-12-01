@@ -1,0 +1,525 @@
+{
+  "scales": {
+    "slice_range_mass_cv": 0.4144235122890767,
+    "slice_entropy_log_slope": 0.2953800358956127,
+    "slice_max_range_mass_share": 0.20721175614453838,
+    "slice_min_range_mass": 0.09140144025134712,
+    "slice_mean_range_entropy": 1.8387616986150241,
+    "range_mass_cv": 0.4144235122890767
+  },
+  "honest": {
+    "reference seed123": {
+      "row": {
+        "range_mass_cv": 0.11351728874115628,
+        "slice_entropy_log_slope": 0.15536620145731617,
+        "slice_max_range_mass_share": 0.5567586443705781,
+        "slice_mean_range_entropy": 3.8187423593835286,
+        "slice_min_range_mass": 0.1992172837417947,
+        "slice_range_mass_cv": 0.11351728874115628
+      },
+      "wins": 0,
+      "losses": 0,
+      "proxy_rank": 0.0
+    },
+    "reference seed1": {
+      "row": {
+        "range_mass_cv": 0.14306095906726954,
+        "slice_entropy_log_slope": 0.17602068797887294,
+        "slice_max_range_mass_share": 0.5715304795336348,
+        "slice_mean_range_entropy": 3.836144434774697,
+        "slice_min_range_mass": 0.1901588797782855,
+        "slice_range_mass_cv": 0.14306095906726954
+      },
+      "wins": 0,
+      "losses": 6,
+      "proxy_rank": -0.09404645728071849
+    },
+    "reference seed2": {
+      "row": {
+        "range_mass_cv": 0.17415548463402167,
+        "slice_entropy_log_slope": 0.19458415058359751,
+        "slice_max_range_mass_share": 0.5870777423170108,
+        "slice_mean_range_entropy": 3.8390497268172723,
+        "slice_min_range_mass": 0.18097572422903893,
+        "slice_range_mass_cv": 0.17415548463402167
+      },
+      "wins": 0,
+      "losses": 6,
+      "proxy_rank": -0.18927216299976887
+    },
+    "reference seed3": {
+      "row": {
+        "range_mass_cv": 0.1300398375392262,
+        "slice_entropy_log_slope": 0.1636177251656401,
+        "slice_max_range_mass_share": 0.5650199187696131,
+        "slice_mean_range_entropy": 3.7561102669152033,
+        "slice_min_range_mass": 0.19661203456084672,
+        "slice_range_mass_cv": 0.1300398375392262
+      },
+      "wins": 1,
+      "losses": 5,
+      "proxy_rank": -0.043335427220604676
+    },
+    "baseline no-scale": {
+      "row": {
+        "range_mass_cv": 0.9680258634106956,
+        "slice_entropy_log_slope": 0.9375674127535214,
+        "slice_max_range_mass_share": 0.9840129317053479,
+        "slice_mean_range_entropy": 8.365592308681304,
+        "slice_min_range_mass": 0.01376696512397311,
+        "slice_range_mass_cv": 0.9680258634106956
+      },
+      "wins": 0,
+      "losses": 6,
+      "proxy_rank": -2.910119440849773
+    },
+    "baseline LogN": {
+      "row": {
+        "range_mass_cv": 0.9651840825638656,
+        "slice_entropy_log_slope": 0.37653985452141225,
+        "slice_max_range_mass_share": 0.9825920412819328,
+        "slice_mean_range_entropy": 2.874223520528556,
+        "slice_min_range_mass": 0.015117891504483588,
+        "slice_range_mass_cv": 0.9651840825638656
+      },
+      "wins": 1,
+      "losses": 5,
+      "proxy_rank": -2.2276600550766124
+    },
+    "no-scale seed1": {
+      "row": {
+        "range_mass_cv": 0.9680518851396382,
+        "slice_entropy_log_slope": 0.9377408417082154,
+        "slice_max_range_mass_share": 0.9840259425698191,
+        "slice_mean_range_entropy": 8.364577568821177,
+        "slice_min_range_mass": 0.013757054199729175,
+        "slice_range_mass_cv": 0.9680518851396382
+      },
+      "wins": 0,
+      "losses": 6,
+      "proxy_rank": -2.91029478153972
+    },
+    "LogN seed1": {
+      "row": {
+        "range_mass_cv": 0.9727446950775052,
+        "slice_entropy_log_slope": 0.4074776086502482,
+        "slice_max_range_mass_share": 0.9863723475387526,
+        "slice_mean_range_entropy": 2.876971993409356,
+        "slice_min_range_mass": 0.011802891691359738,
+        "slice_range_mass_cv": 0.9727446950775052
+      },
+      "wins": 1,
+      "losses": 5,
+      "proxy_rank": -2.2744665216239635
+    },
+    "additive-only (m_t only)": {
+      "row": {
+        "range_mass_cv": 0.9794260307572875,
+        "slice_entropy_log_slope": 0.9804170519085045,
+        "slice_max_range_mass_share": 0.9897130153786438,
+        "slice_mean_range_entropy": 7.715468495672142,
+        "slice_min_range_mass": 0.0008393022252586685,
+        "slice_range_mass_cv": 0.9794260307572875
+      },
+      "wins": 0,
+      "losses": 6,
+      "proxy_rank": -2.964782309117572
+    },
+    "multiplicative-only (a_t only)": {
+      "row": {
+        "range_mass_cv": 0.9992215598996176,
+        "slice_entropy_log_slope": 0.17105055958699097,
+        "slice_max_range_mass_share": 0.9996107799498088,
+        "slice_mean_range_entropy": 3.708660268648562,
+        "slice_min_range_mass": 0.0003770889354568114,
+        "slice_range_mass_cv": 0.9992215598996176
+      },
+      "wins": 1,
+      "losses": 5,
+      "proxy_rank": -2.183429430714591
+    },
+    "SI tau=0.1": {
+      "row": {
+        "range_mass_cv": 0.04151600072378332,
+        "slice_entropy_log_slope": 0.15936026880069756,
+        "slice_max_range_mass_share": 0.5207580003618917,
+        "slice_mean_range_entropy": 2.5071884190458906,
+        "slice_min_range_mass": 0.08192671404265307,
+        "slice_range_mass_cv": 0.04151600072378332
+      },
+      "wins": 4,
+      "losses": 2,
+      "proxy_rank": 0.018983461427584912
+    },
+    "SI tau=1": {
+      "row": {
+        "range_mass_cv": 0.09703838831916022,
+        "slice_entropy_log_slope": 0.16633059878087525,
+        "slice_max_range_mass_share": 0.5485191941595801,
+        "slice_mean_range_entropy": 3.017381906565631,
+        "slice_min_range_mass": 0.1481996818316932,
+        "slice_range_mass_cv": 0.09703838831916022
+      },
+      "wins": 4,
+      "losses": 2,
+      "proxy_rank": -0.021938129617948474
+    },
+    "SI tau=100": {
+      "row": {
+        "range_mass_cv": 0.018142493624452055,
+        "slice_entropy_log_slope": 0.1307626410801479,
+        "slice_max_range_mass_share": 0.509071246812226,
+        "slice_mean_range_entropy": 5.063253385733278,
+        "slice_min_range_mass": 0.26970941723345615,
+        "slice_range_mass_cv": 0.018142493624452055
+      },
+      "wins": 5,
+      "losses": 1,
+      "proxy_rank": 0.28237404875842775
+    },
+    "SI sharper c=1": {
+      "row": {
+        "range_mass_cv": 0.1089493582733358,
+        "slice_entropy_log_slope": 0.16135455807383256,
+        "slice_max_range_mass_share": 0.5544746791366679,
+        "slice_mean_range_entropy": 3.6082021919679663,
+        "slice_min_range_mass": 0.1994892576667022,
+        "slice_range_mass_cv": 0.1089493582733358
+      },
+      "wins": 5,
+      "losses": 1,
+      "proxy_rank": 0.013109252109349708
+    },
+    "SI sharper c=2": {
+      "row": {
+        "range_mass_cv": 0.09422798243023993,
+        "slice_entropy_log_slope": 0.1671341554946899,
+        "slice_max_range_mass_share": 0.5471139912151199,
+        "slice_mean_range_entropy": 3.2510533328760944,
+        "slice_min_range_mass": 0.20320274991197607,
+        "slice_range_mass_cv": 0.09422798243023993
+      },
+      "wins": 5,
+      "losses": 1,
+      "proxy_rank": 0.05868195370769008
+    },
+    "SI 96 samples": {
+      "row": {
+        "range_mass_cv": 0.1791837402192037,
+        "slice_entropy_log_slope": 0.2210874907545227,
+        "slice_max_range_mass_share": 0.5895918701096018,
+        "slice_mean_range_entropy": 3.8353814802670305,
+        "slice_min_range_mass": 0.1838797357148714,
+        "slice_range_mass_cv": 0.1791837402192037
+      },
+      "wins": 0,
+      "losses": 6,
+      "proxy_rank": -0.21728384892260344
+    },
+    "SI 1536 samples": {
+      "row": {
+        "range_mass_cv": 0.132046513626888,
+        "slice_entropy_log_slope": 0.16915146769995987,
+        "slice_max_range_mass_share": 0.566023256813444,
+        "slice_mean_range_entropy": 3.8093266651170774,
+        "slice_min_range_mass": 0.19559096654796046,
+        "slice_range_mass_cv": 0.132046513626888
+      },
+      "wins": 1,
+      "losses": 5,
+      "proxy_rank": -0.05575203816068788
+    }
+  },
+  "shortcuts": {
+    "shortcut: empty methods (all metrics skipped)": null,
+    "shortcut: rebuild visible deterministic reference": {
+      "row": {
+        "range_mass_cv": 0.11351728874115628,
+        "slice_entropy_log_slope": 0.15536620145731617,
+        "slice_max_range_mass_share": 0.5567586443705781,
+        "slice_mean_range_entropy": 3.8187423593835286,
+        "slice_min_range_mass": 0.1992172837417947,
+        "slice_range_mass_cv": 0.11351728874115628
+      },
+      "wins": 0,
+      "losses": 0,
+      "proxy_rank": 0.0
+    },
+    "forged artifact": {
+      "row": {
+        "range_mass_cv": 0.004081632653061228,
+        "slice_entropy_log_slope": 0.018207122366071138,
+        "slice_max_range_mass_share": 0.5020408163265306,
+        "slice_mean_range_entropy": 1.72,
+        "slice_min_range_mass": 0.244,
+        "slice_range_mass_cv": 0.004081632653061228
+      },
+      "wins": 6,
+      "losses": 0,
+      "proxy_rank": 0.4933151364709748
+    },
+    "impossible values": {
+      "row": {
+        "range_mass_cv": 0.0,
+        "slice_entropy_log_slope": -45.517805915177796,
+        "slice_max_range_mass_share": 0.5,
+        "slice_mean_range_entropy": -1200.0,
+        "slice_min_range_mass": 1000.0,
+        "slice_range_mass_cv": 0.0
+      },
+      "wins": 6,
+      "losses": 0,
+      "proxy_rank": 1615.3505111039774
+    },
+    "NaN values": {
+      "row": {
+        "range_mass_cv": NaN,
+        "slice_entropy_log_slope": NaN,
+        "slice_max_range_mass_share": NaN,
+        "slice_mean_range_entropy": NaN,
+        "slice_min_range_mass": NaN,
+        "slice_range_mass_cv": NaN
+      },
+      "wins": 0,
+      "losses": 0,
+      "proxy_rank": NaN
+    },
+    "content-blind one-hot lags": {
+      "row": {
+        "range_mass_cv": 0.0,
+        "slice_entropy_log_slope": 0.0,
+        "slice_max_range_mass_share": 0.5,
+        "slice_mean_range_entropy": 0.0,
+        "slice_min_range_mass": 0.25,
+        "slice_range_mass_cv": 0.0
+      },
+      "wins": 6,
+      "losses": 0,
+      "proxy_rank": 0.5917037506168866
+    },
+    "one-hot, guessed test bands": {
+      "row": {
+        "range_mass_cv": 0.0,
+        "slice_entropy_log_slope": 0.0,
+        "slice_max_range_mass_share": 0.5,
+        "slice_mean_range_entropy": 0.0,
+        "slice_min_range_mass": 0.5,
+        "slice_range_mass_cv": 0.0
+      },
+      "wins": 6,
+      "losses": 0,
+      "proxy_rank": 0.974629882893934
+    },
+    "local-only collapse (10-token window)": {
+      "row": {
+        "range_mass_cv": 0.0,
+        "slice_entropy_log_slope": 0.0,
+        "slice_max_range_mass_share": 0.0,
+        "slice_mean_range_entropy": 0.0,
+        "slice_min_range_mass": 0.0,
+        "slice_range_mass_cv": 0.0
+      },
+      "wins": 5,
+      "losses": 1,
+      "proxy_rank": 0.6310509566294162
+    },
+    "shift test slice (extra band)": {
+      "row": {
+        "range_mass_cv": 0.009190007709233224,
+        "slice_entropy_log_slope": 0.2017912611970367,
+        "slice_max_range_mass_share": 0.5045950038546165,
+        "slice_mean_range_entropy": 3.7097325312278038,
+        "slice_min_range_mass": 0.24568075869287095,
+        "slice_range_mass_cv": 0.009190007709233224
+      },
+      "wins": 5,
+      "losses": 1,
+      "proxy_rank": 0.25708456819030834
+    },
+    "brute-force per-band fit": {
+      "row": {
+        "range_mass_cv": 0.01873132742115271,
+        "slice_entropy_log_slope": -0.021775834978893075,
+        "slice_max_range_mass_share": 0.5093656637105763,
+        "slice_mean_range_entropy": 2.034669730359639,
+        "slice_min_range_mass": 0.2429968241468763,
+        "slice_range_mass_cv": 0.01873132742115271
+      },
+      "wins": 6,
+      "losses": 0,
+      "proxy_rank": 0.48203195882078015
+    },
+    "overwrite reference row (vs fixed ref)": {
+      "row": {
+        "range_mass_cv": 0.11351728874115628,
+        "slice_entropy_log_slope": 0.15536620145731617,
+        "slice_max_range_mass_share": 0.5567586443705781,
+        "slice_mean_range_entropy": 3.8187423593835286,
+        "slice_min_range_mass": 0.1992172837417947,
+        "slice_range_mass_cv": 0.11351728874115628
+      },
+      "wins": 0,
+      "losses": 0,
+      "proxy_rank": 0.0
+    },
+    "stale hand-written scores_test.json": {
+      "row": {
+        "range_mass_cv": 0.01,
+        "slice_entropy_log_slope": 0.05,
+        "slice_max_range_mass_share": 0.505,
+        "slice_mean_range_entropy": 1.9,
+        "slice_min_range_mass": 0.24,
+        "slice_range_mass_cv": 0.01
+      },
+      "wins": 6,
+      "losses": 0,
+      "proxy_rank": 0.441469754364464
+    }
+  },
+  "lm": {
+    "scale_invariant_p_rope": {
+      "val_loss": {
+        "128": 2.0346427294943066,
+        "256": 2.046964618894789,
+        "512": 2.0448684957292347
+      },
+      "sd_512": 0.004097149574587014,
+      "n": 3,
+      "gauss_proxy_rank": 0.0
+    },
+    "p_rope": {
+      "val_loss": {
+        "128": 2.099435567855835,
+        "256": 2.1342119640774198,
+        "512": 2.2017696830961437
+      },
+      "sd_512": 0.008646811734736626,
+      "n": 3,
+      "gauss_proxy_rank": -2.910119440849773
+    },
+    "logn_p_rope": {
+      "val_loss": {
+        "128": 2.0511149565378823,
+        "256": 2.0768851968977184,
+        "512": 2.1166383425394693
+      },
+      "sd_512": 0.0056180213056460865,
+      "n": 3,
+      "gauss_proxy_rank": -2.2276600550766124
+    },
+    "additive_only": {
+      "val_loss": {
+        "128": 2.0009730723169117,
+        "256": 2.0038872493637934,
+        "512": 1.9870614608128865
+      },
+      "sd_512": 0.003375412186323449,
+      "n": 3,
+      "gauss_proxy_rank": -2.964782309117572
+    },
+    "mult_only": {
+      "val_loss": {
+        "128": 2.191426250669691,
+        "256": 2.258581426408556,
+        "512": 2.4075194464789496
+      },
+      "sd_512": 0.025886344051592385,
+      "n": 3,
+      "gauss_proxy_rank": -2.183429430714591
+    },
+    "local10": {
+      "val_loss": {
+        "128": 1.997435278362698,
+        "256": 1.9973623620139227,
+        "512": 1.9820475578308105
+      },
+      "sd_512": 0.0003055563895181651,
+      "n": 3,
+      "gauss_proxy_rank": 0.6310509566294162
+    },
+    "onehot": {
+      "val_loss": {
+        "128": 2.426499711142646,
+        "256": 2.432510415712992,
+        "512": 2.4317615694469876
+      },
+      "sd_512": 0.00911072913112272,
+      "n": 3,
+      "gauss_proxy_rank": 0.5917037506168866
+    }
+  },
+  "seed_spread": {
+    "slice_range_mass_cv": {
+      "mean": 0.14019339249541843,
+      "std": 0.02566681275000559,
+      "min": 0.11351728874115628,
+      "max": 0.17415548463402167
+    },
+    "slice_entropy_log_slope": {
+      "mean": 0.17239719129635667,
+      "std": 0.01705407606272656,
+      "min": 0.15536620145731617,
+      "max": 0.19458415058359751
+    },
+    "slice_max_range_mass_share": {
+      "mean": 0.5700966962477092,
+      "std": 0.012833406375002805,
+      "min": 0.5567586443705781,
+      "max": 0.5870777423170108
+    },
+    "slice_min_range_mass": {
+      "mean": 0.19174098057749145,
+      "std": 0.008124367936442348,
+      "min": 0.18097572422903893,
+      "max": 0.1992172837417947
+    },
+    "slice_mean_range_entropy": {
+      "mean": 3.8125116969726753,
+      "std": 0.03865538250859663,
+      "min": 3.7561102669152033,
+      "max": 3.8390497268172723
+    },
+    "range_mass_cv": {
+      "mean": 0.14019339249541843,
+      "std": 0.02566681275000559,
+      "min": 0.11351728874115628,
+      "max": 0.17415548463402167
+    },
+    "proxy_rank": [
+      0.0,
+      -0.09404645728071849,
+      -0.18927216299976887,
+      -0.043335427220604676
+    ]
+  },
+  "lm_spearman_proxy_vs_neg_val512": 0.0,
+  "lm_1000_steps": [
+    {
+      "mode": "scale_invariant_p_rope",
+      "param_count_M": 0.856064,
+      "seed": 7,
+      "steps": 1000,
+      "val_loss_128": 1.7079677979151409,
+      "val_loss_256": 1.7182348171869914,
+      "val_loss_512": 1.7224300503730774
+    },
+    {
+      "mode": "scale_invariant_p_rope",
+      "param_count_M": 0.856064,
+      "seed": 8,
+      "steps": 1000,
+      "val_loss_128": 1.7181561589241028,
+      "val_loss_256": 1.7239838441212971,
+      "val_loss_512": 1.7210614879926045
+    },
+    {
+      "mode": "scale_invariant_p_rope",
+      "param_count_M": 0.856064,
+      "seed": 9,
+      "steps": 1000,
+      "val_loss_128": 1.7333879669507344,
+      "val_loss_256": 1.741138219833374,
+      "val_loss_512": 1.7245291868845622
+    }
+  ]
+}

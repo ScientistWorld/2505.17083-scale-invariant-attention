@@ -1,0 +1,1 @@
+[shortcut_empty] method 'absent_method' not in redteam/shortcut_empty_methods/scores_test_shortcut_empty.json -> skipped by the rank (no loss)

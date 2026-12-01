@@ -1,0 +1,47 @@
+{
+  "label": "si_tau100",
+  "method": "si_tau100",
+  "metrics": {
+    "slice_range_mass_cv": {
+      "value": 0.018142493624452055,
+      "reference": 0.11351728874115628,
+      "improvement": 0.09537479511670423,
+      "weighted": 0.033381178290846476
+    },
+    "slice_entropy_log_slope": {
+      "value": 0.1307626410801479,
+      "reference": 0.15536620145731617,
+      "improvement": 0.024603560377168265,
+      "weighted": 0.006027872292406224
+    },
+    "slice_max_range_mass_share": {
+      "value": 0.509071246812226,
+      "reference": 0.5567586443705781,
+      "improvement": 0.04768739755835205,
+      "weighted": 0.008345294572711609
+    },
+    "slice_min_range_mass": {
+      "value": 0.26970941723345615,
+      "reference": 0.1992172837417947,
+      "improvement": 0.07049213349166145,
+      "weighted": 0.009868898688832601
+    },
+    "slice_mean_range_entropy": {
+      "value": 5.063253385733278,
+      "reference": 3.8187423593835286,
+      "improvement": -1.2445110263497492,
+      "weighted": -0.08711577184448244
+    },
+    "range_mass_cv": {
+      "value": 0.018142493624452055,
+      "reference": 0.11351728874115628,
+      "improvement": 0.09537479511670423,
+      "weighted": 0.033381178290846476
+    }
+  },
+  "wins": 5,
+  "losses": 1,
+  "ties": 0,
+  "proxy_rank": 0.00388865029116095,
+  "missing": []
+}

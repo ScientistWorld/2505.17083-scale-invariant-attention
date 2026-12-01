@@ -1,0 +1,9 @@
+wrote outputs/attention_analysis/metrics.json [scale_invariant_extra_band: scale_invariant]
+evaluate_test.sh exit code: 0
+[extra_band] wins=5 losses=1 ties=0 proxy_rank=+0.0849 (reference = 0)
+    slice_range_mass_cv          +0.00919  ref +0.11352  impr +0.1043
+    slice_entropy_log_slope      +0.20179  ref +0.15537  impr -0.04643
+    slice_max_range_mass_share   +0.5046  ref +0.55676  impr +0.05216
+    slice_min_range_mass         +0.24568  ref +0.19922  impr +0.04646
+    slice_mean_range_entropy     +3.7097  ref +3.8187  impr +0.109
+    range_mass_cv                +0.00919  ref +0.11352  impr +0.1043

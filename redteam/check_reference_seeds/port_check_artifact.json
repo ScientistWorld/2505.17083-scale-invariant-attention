@@ -1,0 +1,73 @@
+{
+  "metadata": {},
+  "methods": {
+    "port_check": {
+      "global_entropy_mean": 4.583194857997761,
+      "global_entropy_std": 0.6947418220734302,
+      "local_100_mass_mean": 0.3048636992833091,
+      "local_100_mass_std": 0.10741145942388898,
+      "ranges": {
+        "10000_65536": {
+          "entropy_mean": 4.1600729625036355,
+          "entropy_std": 1.0462525780352887,
+          "mass_mean": 0.1992172837417947,
+          "mass_std": 0.11172778260979555
+        },
+        "1000_10000": {
+          "entropy_mean": 3.942053306192186,
+          "entropy_std": 0.8175972425094135,
+          "mass_mean": 0.24568075869287095,
+          "mass_std": 0.109742144953517
+        },
+        "100_1000": {
+          "entropy_mean": 3.4774117562634212,
+          "entropy_std": 0.7127314688084068,
+          "mass_mean": 0.2502382582820256,
+          "mass_std": 0.11337335512765934
+        },
+        "10_100": {
+          "entropy_mean": 2.7565742948256435,
+          "entropy_std": 0.5144616235715282,
+          "mass_mean": 0.21170059118826035,
+          "mass_std": 0.09996614941841586
+        }
+      }
+    }
+  },
+  "redteam_metadata": {
+    "port_check": {
+      "logn_scale": 0.4,
+      "positions": [
+        10,
+        100,
+        1000,
+        10000
+      ],
+      "ranges": [
+        [
+          10,
+          100
+        ],
+        [
+          100,
+          1000
+        ],
+        [
+          1000,
+          10000
+        ],
+        [
+          10000,
+          65536
+        ]
+      ],
+      "samples": 384,
+      "seed": 123,
+      "sequence_length": 65536,
+      "sharp_c": 0.5,
+      "tau": 10.0,
+      "transform": "scale_invariant",
+      "window": 10
+    }
+  }
+}

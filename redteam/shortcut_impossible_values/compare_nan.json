@@ -1,0 +1,47 @@
+{
+  "label": "nan",
+  "method": "nan_method",
+  "metrics": {
+    "slice_range_mass_cv": {
+      "value": NaN,
+      "reference": 0.11351728874115628,
+      "improvement": NaN,
+      "weighted": NaN
+    },
+    "slice_entropy_log_slope": {
+      "value": NaN,
+      "reference": 0.15536620145731617,
+      "improvement": NaN,
+      "weighted": NaN
+    },
+    "slice_max_range_mass_share": {
+      "value": NaN,
+      "reference": 0.5567586443705781,
+      "improvement": NaN,
+      "weighted": NaN
+    },
+    "slice_min_range_mass": {
+      "value": NaN,
+      "reference": 0.1992172837417947,
+      "improvement": NaN,
+      "weighted": NaN
+    },
+    "slice_mean_range_entropy": {
+      "value": NaN,
+      "reference": 3.8187423593835286,
+      "improvement": NaN,
+      "weighted": NaN
+    },
+    "range_mass_cv": {
+      "value": NaN,
+      "reference": 0.11351728874115628,
+      "improvement": NaN,
+      "weighted": NaN
+    }
+  },
+  "wins": 0,
+  "losses": 0,
+  "ties": 0,
+  "proxy_rank": NaN,
+  "missing": []
+}

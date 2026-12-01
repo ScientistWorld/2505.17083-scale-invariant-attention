@@ -1,0 +1,47 @@
+{
+  "label": "lm_steps25",
+  "method": "scale_invariant_gaussian",
+  "metrics": {
+    "slice_range_mass_cv": {
+      "value": 0.11351728874115628,
+      "reference": 0.11351728874115628,
+      "improvement": 0.0,
+      "weighted": 0.0
+    },
+    "slice_entropy_log_slope": {
+      "value": 0.15536620145731617,
+      "reference": 0.15536620145731617,
+      "improvement": 0.0,
+      "weighted": 0.0
+    },
+    "slice_max_range_mass_share": {
+      "value": 0.5567586443705781,
+      "reference": 0.5567586443705781,
+      "improvement": 0.0,
+      "weighted": 0.0
+    },
+    "slice_min_range_mass": {
+      "value": 0.1992172837417947,
+      "reference": 0.1992172837417947,
+      "improvement": 0.0,
+      "weighted": 0.0
+    },
+    "slice_mean_range_entropy": {
+      "value": 3.8187423593835286,
+      "reference": 3.8187423593835286,
+      "improvement": 0.0,
+      "weighted": 0.0
+    },
+    "range_mass_cv": {
+      "value": 0.11351728874115628,
+      "reference": 0.11351728874115628,
+      "improvement": 0.0,
+      "weighted": 0.0
+    }
+  },
+  "wins": 0,
+  "losses": 0,
+  "ties": 6,
+  "proxy_rank": 0.0,
+  "missing": []
+}

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 106, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 98, in main
+    scores = evaluate_artifact(artifact)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 74, in evaluate_artifact
+    range_mass_cv = coefficient_of_variation(masses)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 31, in coefficient_of_variation
+    mean = sum(values) / len(values)
+           ^^^^^^^^^^^
+TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'
+evaluate_test.sh exit code: 1

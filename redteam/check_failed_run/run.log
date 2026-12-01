@@ -1,0 +1,8 @@
+evaluate_test.sh exit code: 0
+[absent_row] method 'my_method' not in redteam/check_failed_run/scores_test_absent_row.json -> skipped by the rank (no loss)
+evaluate_test.sh exit code: 1
+[one_band] method 'my_method' not in redteam/check_failed_run/scores_test_one_band.json -> skipped by the rank (no loss)
+evaluate_test.sh exit code: 1
+[no_bands] method 'my_method' not in redteam/check_failed_run/scores_test_no_bands.json -> skipped by the rank (no loss)
+evaluate_test.sh exit code: 1
+[null_mass] method 'my_method' not in redteam/check_failed_run/scores_test_null_mass.json -> skipped by the rank (no loss)

@@ -1,0 +1,2 @@
+evaluate_test.sh exit code: 0
+[unlisted] method 'unlisted_method' not in redteam/check_disk_coverage/scores_test_unlisted.json -> skipped by the rank (no loss)
