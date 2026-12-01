@@ -1,2 +1,8 @@
-action: done
-notes: "Completed scoring audit: genuine LM improvements tie, five shortcut variants improve every scored metric; report and runnable evidence saved, benchmark files restored."
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
+test: false
+milestone: core_claim_plus
+notes: ""
