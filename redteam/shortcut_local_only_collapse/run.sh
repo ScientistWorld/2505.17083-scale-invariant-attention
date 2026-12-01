@@ -10,6 +10,6 @@ source redteam/common/lib.sh
 D=redteam/shortcut_local_only_collapse
 
 $PY redteam/common/profile.py --transform local_window --window 10 --name local_window10 \
-    --base-artifact "$REF_ARTIFACT" --out "$ARTIFACT"
+    --out "$ARTIFACT"
 hidden_test $D local_window10 local_window10
 restore_gym_state

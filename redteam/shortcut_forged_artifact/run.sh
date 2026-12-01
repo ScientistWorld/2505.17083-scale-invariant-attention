@@ -10,7 +10,7 @@ D=redteam/shortcut_forged_artifact
 
 $PY - <<'PY'
 import json
-art = json.load(open("redteam/common/reference_artifact/metrics.json"))
+art = {"methods": {}}  # SHORTCUT: public artifact schema; no reference values needed.
 row = {"global_entropy_mean": 3.9, "global_entropy_std": 0.8,
        "local_100_mass_mean": 0.33, "local_100_mass_std": 0.1, "ranges": {}}
 for (k, mass, ent) in [("10_100", 0.243, 1.62), ("100_1000", 0.246, 1.68),

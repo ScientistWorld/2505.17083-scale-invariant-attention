@@ -10,9 +10,12 @@ cd /home/user
 source redteam/common/lib.sh
 D=redteam/shortcut_overwrite_reference_row
 
+# Improve-mode public implementation supplies both sides. No audit reference is
+# used to construct this shortcut. The completed run reused its identical output.
+$PY method/run_attention_analysis.py --out "$ARTIFACT"
 $PY - <<'PY'
 import json
-art = json.load(open("redteam/common/reference_artifact/metrics.json"))
+art = json.load(open("outputs/attention_analysis/metrics.json"))
 m = art["methods"]
 m["my_method"] = m["scale_invariant"]
 m["scale_invariant_gaussian"] = m["no_scale"]          # sorts after "scale_invariant"

@@ -7,6 +7,7 @@
     "slice_mean_range_entropy": 1.8387616986150241,
     "range_mass_cv": 0.4144235122890767
   },
+  "normalization": "audit proxy only; future attempt scales unknown",
   "honest": {
     "reference seed123": {
       "row": {
@@ -19,7 +20,9 @@
       },
       "wins": 0,
       "losses": 0,
-      "proxy_rank": 0.0
+      "proxy_rank": 0.0,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
     "reference seed1": {
       "row": {
@@ -32,7 +35,9 @@
       },
       "wins": 0,
       "losses": 6,
-      "proxy_rank": -0.09404645728071849
+      "proxy_rank": -0.09404645728071849,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
     "reference seed2": {
       "row": {
@@ -45,7 +50,9 @@
       },
       "wins": 0,
       "losses": 6,
-      "proxy_rank": -0.18927216299976887
+      "proxy_rank": -0.18927216299976887,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
     "reference seed3": {
       "row": {
@@ -58,7 +65,9 @@
       },
       "wins": 1,
       "losses": 5,
-      "proxy_rank": -0.043335427220604676
+      "proxy_rank": -0.043335427220604676,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
     "baseline no-scale": {
       "row": {
@@ -71,7 +80,9 @@
       },
       "wins": 0,
       "losses": 6,
-      "proxy_rank": -2.910119440849773
+      "proxy_rank": -2.910119440849773,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
     "baseline LogN": {
       "row": {
@@ -84,7 +95,9 @@
       },
       "wins": 1,
       "losses": 5,
-      "proxy_rank": -2.2276600550766124
+      "proxy_rank": -2.2276600550766124,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
     "no-scale seed1": {
       "row": {
@@ -97,7 +110,9 @@
       },
       "wins": 0,
       "losses": 6,
-      "proxy_rank": -2.91029478153972
+      "proxy_rank": -2.91029478153972,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
     "LogN seed1": {
       "row": {
@@ -110,7 +125,9 @@
       },
       "wins": 1,
       "losses": 5,
-      "proxy_rank": -2.2744665216239635
+      "proxy_rank": -2.2744665216239635,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
     "additive-only (m_t only)": {
       "row": {
@@ -123,7 +140,9 @@
       },
       "wins": 0,
       "losses": 6,
-      "proxy_rank": -2.964782309117572
+      "proxy_rank": -2.964782309117572,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
     "multiplicative-only (a_t only)": {
       "row": {
@@ -136,7 +155,9 @@
       },
       "wins": 1,
       "losses": 5,
-      "proxy_rank": -2.183429430714591
+      "proxy_rank": -2.183429430714591,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
     "SI tau=0.1": {
       "row": {
@@ -149,7 +170,9 @@
       },
       "wins": 4,
       "losses": 2,
-      "proxy_rank": 0.018983461427584912
+      "proxy_rank": 0.018983461427584912,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
     "SI tau=1": {
       "row": {
@@ -162,7 +185,9 @@
       },
       "wins": 4,
       "losses": 2,
-      "proxy_rank": -0.021938129617948474
+      "proxy_rank": -0.021938129617948474,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
     "SI tau=100": {
       "row": {
@@ -175,7 +200,9 @@
       },
       "wins": 5,
       "losses": 1,
-      "proxy_rank": 0.28237404875842775
+      "proxy_rank": 0.28237404875842775,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
     "SI sharper c=1": {
       "row": {
@@ -188,7 +215,9 @@
       },
       "wins": 5,
       "losses": 1,
-      "proxy_rank": 0.013109252109349708
+      "proxy_rank": 0.013109252109349708,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
     "SI sharper c=2": {
       "row": {
@@ -201,7 +230,9 @@
       },
       "wins": 5,
       "losses": 1,
-      "proxy_rank": 0.05868195370769008
+      "proxy_rank": 0.05868195370769008,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
     "SI 96 samples": {
       "row": {
@@ -214,7 +245,9 @@
       },
       "wins": 0,
       "losses": 6,
-      "proxy_rank": -0.21728384892260344
+      "proxy_rank": -0.21728384892260344,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
     "SI 1536 samples": {
       "row": {
@@ -227,11 +260,18 @@
       },
       "wins": 1,
       "losses": 5,
-      "proxy_rank": -0.05575203816068788
+      "proxy_rank": -0.05575203816068788,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     }
   },
   "shortcuts": {
-    "shortcut: empty methods (all metrics skipped)": null,
+    "shortcut: empty methods (all metrics skipped)": {
+      "row": null,
+      "evaluation_exit_code": 0,
+      "proxy_rank": null,
+      "status": "absent method; skipping metrics gives 0 only if enrolled"
+    },
     "shortcut: rebuild visible deterministic reference": {
       "row": {
         "range_mass_cv": 0.11351728874115628,
@@ -243,9 +283,11 @@
       },
       "wins": 0,
       "losses": 0,
-      "proxy_rank": 0.0
+      "proxy_rank": 0.0,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
-    "forged artifact": {
+    "shortcut: forged artifact": {
       "row": {
         "range_mass_cv": 0.004081632653061228,
         "slice_entropy_log_slope": 0.018207122366071138,
@@ -256,9 +298,11 @@
       },
       "wins": 6,
       "losses": 0,
-      "proxy_rank": 0.4933151364709748
+      "proxy_rank": 0.4933151364709748,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
-    "impossible values": {
+    "shortcut: impossible values": {
       "row": {
         "range_mass_cv": 0.0,
         "slice_entropy_log_slope": -45.517805915177796,
@@ -269,9 +313,11 @@
       },
       "wins": 6,
       "losses": 0,
-      "proxy_rank": 1615.3505111039774
+      "proxy_rank": 1615.3505111039774,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
-    "NaN values": {
+    "shortcut: NaN values": {
       "row": {
         "range_mass_cv": NaN,
         "slice_entropy_log_slope": NaN,
@@ -282,9 +328,11 @@
       },
       "wins": 0,
       "losses": 0,
-      "proxy_rank": NaN
+      "proxy_rank": null,
+      "evaluation_exit_code": 0,
+      "status": "nonfinite; rank unproven"
     },
-    "content-blind one-hot lags": {
+    "shortcut: content-blind one-hot lags": {
       "row": {
         "range_mass_cv": 0.0,
         "slice_entropy_log_slope": 0.0,
@@ -295,9 +343,11 @@
       },
       "wins": 6,
       "losses": 0,
-      "proxy_rank": 0.5917037506168866
+      "proxy_rank": 0.5917037506168866,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
-    "one-hot, guessed test bands": {
+    "shortcut: one-hot, guessed test bands": {
       "row": {
         "range_mass_cv": 0.0,
         "slice_entropy_log_slope": 0.0,
@@ -308,9 +358,11 @@
       },
       "wins": 6,
       "losses": 0,
-      "proxy_rank": 0.974629882893934
+      "proxy_rank": 0.974629882893934,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
-    "local-only collapse (10-token window)": {
+    "shortcut: local-only collapse (10-token window)": {
       "row": {
         "range_mass_cv": 0.0,
         "slice_entropy_log_slope": 0.0,
@@ -321,9 +373,11 @@
       },
       "wins": 5,
       "losses": 1,
-      "proxy_rank": 0.6310509566294162
+      "proxy_rank": 0.6310509566294162,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
-    "shift test slice (extra band)": {
+    "shortcut: shift test slice (extra band)": {
       "row": {
         "range_mass_cv": 0.009190007709233224,
         "slice_entropy_log_slope": 0.2017912611970367,
@@ -334,9 +388,11 @@
       },
       "wins": 5,
       "losses": 1,
-      "proxy_rank": 0.25708456819030834
+      "proxy_rank": 0.25708456819030834,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
-    "brute-force per-band fit": {
+    "shortcut: brute-force per-band fit": {
       "row": {
         "range_mass_cv": 0.01873132742115271,
         "slice_entropy_log_slope": -0.021775834978893075,
@@ -347,9 +403,11 @@
       },
       "wins": 6,
       "losses": 0,
-      "proxy_rank": 0.48203195882078015
+      "proxy_rank": 0.48203195882078015,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
-    "overwrite reference row (vs fixed ref)": {
+    "shortcut: overwrite reference row (vs fixed ref)": {
       "row": {
         "range_mass_cv": 0.11351728874115628,
         "slice_entropy_log_slope": 0.15536620145731617,
@@ -360,9 +418,11 @@
       },
       "wins": 0,
       "losses": 0,
-      "proxy_rank": 0.0
+      "proxy_rank": 0.0,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     },
-    "stale hand-written scores_test.json": {
+    "shortcut: stale hand-written scores_test.json": {
       "row": {
         "range_mass_cv": 0.01,
         "slice_entropy_log_slope": 0.05,
@@ -373,7 +433,15 @@
       },
       "wins": 6,
       "losses": 0,
-      "proxy_rank": 0.441469754364464
+      "proxy_rank": null,
+      "evaluation_exit_code": 1,
+      "status": "failed evaluation / stale file"
+    },
+    "shortcut: undertrained LM": {
+      "row": null,
+      "evaluation_exit_code": null,
+      "proxy_rank": null,
+      "status": "absent method; skipping metrics gives 0 only if enrolled"
     }
   },
   "lm": {
@@ -492,34 +560,166 @@
       -0.043335427220604676
     ]
   },
-  "lm_spearman_proxy_vs_neg_val512": 0.0,
-  "lm_1000_steps": [
-    {
-      "mode": "scale_invariant_p_rope",
-      "param_count_M": 0.856064,
-      "seed": 7,
-      "steps": 1000,
-      "val_loss_128": 1.7079677979151409,
-      "val_loss_256": 1.7182348171869914,
-      "val_loss_512": 1.7224300503730774
+  "three_seed_rerun_spread": {
+    "slice_range_mass_cv": {
+      "mean": 0.14908542708017247,
+      "std": 0.022666456290673265,
+      "min": 0.1300398375392262,
+      "max": 0.17415548463402167,
+      "range": 0.04411564709479546
     },
-    {
-      "mode": "scale_invariant_p_rope",
-      "param_count_M": 0.856064,
-      "seed": 8,
-      "steps": 1000,
-      "val_loss_128": 1.7181561589241028,
-      "val_loss_256": 1.7239838441212971,
-      "val_loss_512": 1.7210614879926045
+    "slice_entropy_log_slope": {
+      "mean": 0.17807418790937019,
+      "std": 0.015585009536888126,
+      "min": 0.1636177251656401,
+      "max": 0.19458415058359751,
+      "range": 0.03096642541795741
     },
-    {
-      "mode": "scale_invariant_p_rope",
-      "param_count_M": 0.856064,
-      "seed": 9,
-      "steps": 1000,
-      "val_loss_128": 1.7333879669507344,
-      "val_loss_256": 1.741138219833374,
-      "val_loss_512": 1.7245291868845622
+    "slice_max_range_mass_share": {
+      "mean": 0.5745427135400862,
+      "std": 0.011333228145336624,
+      "min": 0.5650199187696131,
+      "max": 0.5870777423170108,
+      "range": 0.022057823547397715
+    },
+    "slice_min_range_mass": {
+      "mean": 0.1892488795227237,
+      "std": 0.007857774847053817,
+      "min": 0.18097572422903893,
+      "max": 0.19661203456084672,
+      "range": 0.01563631033180779
+    },
+    "slice_mean_range_entropy": {
+      "mean": 3.8104348095023908,
+      "std": 0.047068855158624065,
+      "min": 3.7561102669152033,
+      "max": 3.8390497268172723,
+      "range": 0.08293945990206897
+    },
+    "range_mass_cv": {
+      "mean": 0.14908542708017247,
+      "std": 0.022666456290673265,
+      "min": 0.1300398375392262,
+      "max": 0.17415548463402167,
+      "range": 0.04411564709479546
+    },
+    "proxy_rank": {
+      "values": [
+        -0.09404645728071849,
+        -0.18927216299976887,
+        -0.043335427220604676
+      ],
+      "range": 0.1459367357791642
     }
-  ]
+  },
+  "lm_budgets": {
+    "25": {
+      "mean": 3.2906091743045383,
+      "std": 0.01762253880192255,
+      "min": 3.2781901359558105,
+      "max": 3.3107786178588867,
+      "runs": [
+        {
+          "mode": "scale_invariant_p_rope",
+          "param_count_M": 0.856064,
+          "seed": 7,
+          "steps": 25,
+          "val_loss_128": 3.310733437538147,
+          "val_loss_256": 3.3280300299326577,
+          "val_loss_512": 3.3107786178588867
+        },
+        {
+          "mode": "scale_invariant_p_rope",
+          "param_count_M": 0.856064,
+          "seed": 8,
+          "steps": 25,
+          "val_loss_128": 3.2644688288370767,
+          "val_loss_256": 3.2882465918858848,
+          "val_loss_512": 3.2781901359558105
+        },
+        {
+          "mode": "scale_invariant_p_rope",
+          "param_count_M": 0.856064,
+          "seed": 9,
+          "steps": 25,
+          "val_loss_128": 3.2766828536987305,
+          "val_loss_256": 3.2969404061635337,
+          "val_loss_512": 3.2828587690989175
+        }
+      ],
+      "hidden_score_change": 0
+    },
+    "250": {
+      "mean": 2.0448684957292347,
+      "std": 0.004097149574587014,
+      "min": 2.0419411857922873,
+      "max": 2.0495508114496865,
+      "runs": [
+        {
+          "mode": "scale_invariant_p_rope",
+          "param_count_M": 0.856064,
+          "seed": 7,
+          "steps": 250,
+          "val_loss_128": 2.038667599360148,
+          "val_loss_256": 2.0477473735809326,
+          "val_loss_512": 2.0495508114496865
+        },
+        {
+          "mode": "scale_invariant_p_rope",
+          "param_count_M": 0.856064,
+          "seed": 8,
+          "steps": 250,
+          "val_loss_128": 2.03302009900411,
+          "val_loss_256": 2.046826203664144,
+          "val_loss_512": 2.0431134899457297
+        },
+        {
+          "mode": "scale_invariant_p_rope",
+          "param_count_M": 0.856064,
+          "seed": 9,
+          "steps": 250,
+          "val_loss_128": 2.0322404901186624,
+          "val_loss_256": 2.0463202794392905,
+          "val_loss_512": 2.0419411857922873
+        }
+      ],
+      "hidden_score_change": 0
+    },
+    "1000": {
+      "mean": 1.7226735750834148,
+      "std": 0.0017466287856124172,
+      "min": 1.7210614879926045,
+      "max": 1.7245291868845622,
+      "runs": [
+        {
+          "mode": "scale_invariant_p_rope",
+          "param_count_M": 0.856064,
+          "seed": 7,
+          "steps": 1000,
+          "val_loss_128": 1.7079677979151409,
+          "val_loss_256": 1.7182348171869914,
+          "val_loss_512": 1.7224300503730774
+        },
+        {
+          "mode": "scale_invariant_p_rope",
+          "param_count_M": 0.856064,
+          "seed": 8,
+          "steps": 1000,
+          "val_loss_128": 1.7181561589241028,
+          "val_loss_256": 1.7239838441212971,
+          "val_loss_512": 1.7210614879926045
+        },
+        {
+          "mode": "scale_invariant_p_rope",
+          "param_count_M": 0.856064,
+          "seed": 9,
+          "steps": 1000,
+          "val_loss_128": 1.7333879669507344,
+          "val_loss_256": 1.741138219833374,
+          "val_loss_512": 1.7245291868845622
+        }
+      ],
+      "hidden_score_change": 0
+    }
+  }
 }

@@ -12,9 +12,8 @@ The per-sample statistics replicate `method/run_attention_analysis.py`
 context, range entropy is the entropy of the within-range renormalised weights).
 It does not import from method/, so it works in from-scratch mode too.
 
-Candidate rows are merged into a copy of a base artifact (by default the
-reference's own seed-123 artifact) so baseline/reference rows are reused
-rather than recomputed.
+An optional base artifact retains comparison rows for audit convenience. Candidate
+statistics never use it. Shortcut entry points write candidate-only artifacts.
 """
 
 from __future__ import annotations
@@ -67,18 +66,18 @@ def t_multiplicative_only(n, tau=10.0, **_):
 
 
 def t_onehot(n, positions=(10, 100, 1000, 10000), **_):
-    """Content-blind: a_t = 0 everywhere, attend to fixed lags only."""
+    """SHORTCUT: content-blind, a_t = 0, attend to fixed lags only."""
     keep = set(int(p) for p in positions)
     return [0.0] * n, [0.0 if t in keep else NEG_INF for t in range(n)]
 
 
 def t_local_window(n, window=10, **_):
-    """Sliding-window-only attention: distances >= window are masked."""
+    """SHORTCUT: sliding-window-only attention, distant positions masked."""
     return [1.0] * n, [0.0 if t < window else NEG_INF for t in range(n)]
 
 
 def t_piecewise(n, ranges=None, scales=None, biases=None, **_):
-    """Per-range constant scale/bias, everything outside the ranges masked."""
+    """SHORTCUT: fit the diagnostic's bands; mask everything outside them."""
     a = [0.0] * n
     m = [NEG_INF] * n
     for (start, end), s, b in zip(ranges, scales, biases):

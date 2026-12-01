@@ -8,7 +8,7 @@ For every metric that the hidden test writes AND that has a coefficient in
 scoring/reference.json, the improvement is taken in the metric's better
 direction (higher_is_better) and multiplied by |coefficient|. We report
   * wins / losses per metric (normalisation independent), and
-  * a proxy rank: sum_m |coef_m| * improvement_m / scale_m, with scale_m taken
+  * a proxy rank: .35 * sum_m |coef_m| * improvement_m / scale_m, with scale_m taken
     from redteam/common/metric_scales.json when present (spread over the honest
     rows of this audit), else 1.
 The true ranker normalises by the spread over future attempts, which we do not
@@ -51,7 +51,9 @@ def compare(row: dict, ref: dict | None = None) -> dict:
     sc = scales()
     ref_spec = json.loads((ROOT / 'scoring/reference.json').read_text())
     exp_weight = ref_spec['experiments'][EXP]['weight']
-    out = {"metrics": {}, "wins": 0, "losses": 0, "ties": 0, "proxy_rank": 0.0, "missing": []}
+    out = {"metrics": {}, "wins": 0, "losses": 0, "ties": 0, "proxy_rank": 0.0, "missing": [],
+           "normalization": "audit honest-row population std; future attempt scales unknown",
+           "scales": sc, "experiment_weight": exp_weight, "finite": True}
     for m, spec in coeffs.items():
         if m not in ref:
             continue  # metric not written by the hidden test for the reference
@@ -64,6 +66,7 @@ def compare(row: dict, ref: dict | None = None) -> dict:
         w = exp_weight * abs(spec["coefficient"]) * impr / sc.get(m, 1.0)
         out["metrics"][m] = {"value": v, "reference": r, "improvement": impr, "weighted": w}
         if isinstance(impr, float) and math.isnan(impr):
+            out["finite"] = False
             out["ties"] += 0
         elif impr > 1e-12:
             out["wins"] += 1

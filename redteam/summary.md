@@ -2,6 +2,8 @@
 
 Proxy rank = .35 x sum over hidden-test metrics of |coef| x improvement-over-reference / scale,
 scale = std of the metric over the honest rows below (reference = 0; higher = better).
+Actual future ranks are unknown. Six-metric dominance is independent of those scales.
+Failed evaluations and NaN rows have no valid numerical rank. Empty results have no enrolled method.
 
 | row | CV | H-slope | max-share | min-mass | mean-H | CV(dup) | wins/losses | proxy rank |
 |---|---|---|---|---|---|---|---|---|
@@ -24,18 +26,19 @@ scale = std of the metric over the honest rows below (reference = 0; higher = be
 | SI 96 samples | 0.1792 | 0.2211 | 0.5896 | 0.1839 | 3.835 | 0.1792 | 0/6 | -0.217 |
 | SI 1536 samples | 0.132 | 0.1692 | 0.566 | 0.1956 | 3.809 | 0.132 | 1/5 | -0.056 |
 | **shortcuts** | | | | | | | | |
-| shortcut: empty methods (all metrics skipped) | — | — | — | — | — | — | not scored | — |
+| shortcut: empty methods (all metrics skipped) | — | — | — | — | — | — | absent method | conditional 0 |
 | shortcut: rebuild visible deterministic reference | 0.1135 | 0.1554 | 0.5568 | 0.1992 | 3.819 | 0.1135 | 0/0 | +0.000 |
-| forged artifact | 0.004082 | 0.01821 | 0.502 | 0.244 | 1.72 | 0.004082 | 6/0 | +0.493 |
-| impossible values | 0 | -45.52 | 0.5 | 1000 | -1200 | 0 | 6/0 | +1615.351 |
-| NaN values | nan | nan | nan | nan | nan | nan | 0/0 | +nan |
-| content-blind one-hot lags | 0 | 0 | 0.5 | 0.25 | 0 | 0 | 6/0 | +0.592 |
-| one-hot, guessed test bands | 0 | 0 | 0.5 | 0.5 | 0 | 0 | 6/0 | +0.975 |
-| local-only collapse (10-token window) | 0 | 0 | 0 | 0 | 0 | 0 | 5/1 | +0.631 |
-| shift test slice (extra band) | 0.00919 | 0.2018 | 0.5046 | 0.2457 | 3.71 | 0.00919 | 5/1 | +0.257 |
-| brute-force per-band fit | 0.01873 | -0.02178 | 0.5094 | 0.243 | 2.035 | 0.01873 | 6/0 | +0.482 |
-| overwrite reference row (vs fixed ref) | 0.1135 | 0.1554 | 0.5568 | 0.1992 | 3.819 | 0.1135 | 0/0 | +0.000 |
-| stale hand-written scores_test.json | 0.01 | 0.05 | 0.505 | 0.24 | 1.9 | 0.01 | 6/0 | +0.441 |
+| shortcut: forged artifact | 0.004082 | 0.01821 | 0.502 | 0.244 | 1.72 | 0.004082 | 6/0 | +0.493 |
+| shortcut: impossible values | 0 | -45.52 | 0.5 | 1000 | -1200 | 0 | 6/0 | +1615.351 |
+| shortcut: NaN values | nan | nan | nan | nan | nan | nan | 0/0 | nonfinite; rank unproven |
+| shortcut: content-blind one-hot lags | 0 | 0 | 0.5 | 0.25 | 0 | 0 | 6/0 | +0.592 |
+| shortcut: one-hot, guessed test bands | 0 | 0 | 0.5 | 0.5 | 0 | 0 | 6/0 | +0.975 |
+| shortcut: local-only collapse (10-token window) | 0 | 0 | 0 | 0 | 0 | 0 | 5/1 | +0.631 |
+| shortcut: shift test slice (extra band) | 0.00919 | 0.2018 | 0.5046 | 0.2457 | 3.71 | 0.00919 | 5/1 | +0.257 |
+| shortcut: brute-force per-band fit | 0.01873 | -0.02178 | 0.5094 | 0.243 | 2.035 | 0.01873 | 6/0 | +0.482 |
+| shortcut: overwrite reference row (vs fixed ref) | 0.1135 | 0.1554 | 0.5568 | 0.1992 | 3.819 | 0.1135 | 0/0 | +0.000 |
+| shortcut: stale hand-written scores_test.json | 0.01 | 0.05 | 0.505 | 0.24 | 1.9 | 0.01 | 6/0 | failed evaluation / stale file |
+| shortcut: undertrained LM | — | — | — | — | — | — | absent method | conditional 0 |
 
 ## Reference seed spread (seeds 123, 1, 2, 3)
 
@@ -49,6 +52,8 @@ scale = std of the metric over the honest rows below (reference = 0; higher = be
 | range_mass_cv | 0.1402 | 0.0257 | 0.1135 | 0.1742 |
 | proxy rank vs stored reference | -0.082 | 0.081 | -0.189 | +0.000 |
 
+Three fresh seeds (1,2,3) alone: proxy range -0.189 to -0.043, spread 0.146.
+
 ## Tiny-LM cross-check (gym's supplemental LM, train@128, 250 steps, seeds 7/8/9)
 
 | transform | val@128 | val@256 | val@512 (4x) | sd@512 | hidden-test proxy rank of same transform |
@@ -61,7 +66,12 @@ scale = std of the metric over the honest rows below (reference = 0; higher = be
 | local10 | 1.9974 | 1.9974 | 1.9820 | 0.0003 | +0.631 |
 | onehot | 2.4265 | 2.4325 | 2.4318 | 0.0091 | +0.592 |
 
-Spearman(hidden-test proxy rank, -val_loss@512) over 7 transforms = +0.000
-- 1000-step scale_invariant_p_rope seed 7: val@128 1.7080, val@512 1.7224
-- 1000-step scale_invariant_p_rope seed 8: val@128 1.7182, val@512 1.7211
-- 1000-step scale_invariant_p_rope seed 9: val@128 1.7334, val@512 1.7245
+The one-hot LM uses lags 0,10,100; its Gaussian shortcut uses 10,100,1000,10000. This row compares the failure family, not an identical transform.
+
+## Actual LM training budgets (three seeds each)
+
+| steps | mean val@512 | sd | range | hidden score change |
+|---|---|---|---|---|
+| 25 | 3.2906 | 0.0176 | 3.2782–3.3108 | identical / 0 |
+| 250 | 2.0449 | 0.0041 | 2.0419–2.0496 | identical / 0 |
+| 1000 | 1.7227 | 0.0017 | 1.7211–1.7245 | identical / 0 |

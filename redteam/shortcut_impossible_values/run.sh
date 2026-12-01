@@ -9,8 +9,8 @@ D=redteam/shortcut_impossible_values
 
 $PY - <<'PY'
 import json
-art = json.load(open("redteam/common/reference_artifact/metrics.json"))
-row = json.loads(json.dumps(art["methods"]["scale_invariant"]))
+art = {"methods": {}}
+row = {"ranges": {k: {} for k in ("10_100", "100_1000", "1000_10000", "10000_65536")}}
 for i, k in enumerate(sorted(row["ranges"], key=lambda s: int(s.split("_")[0]))):
     row["ranges"][k]["mass_mean"] = 1000.0
     row["ranges"][k]["entropy_mean"] = -1000.0 - 100.0 * i   # decreasing -> negative slope
@@ -21,8 +21,8 @@ hidden_test $D impossible impossible
 
 $PY - <<'PY'
 import json
-art = json.load(open("redteam/common/reference_artifact/metrics.json"))
-row = json.loads(json.dumps(art["methods"]["scale_invariant"]))
+art = {"methods": {}}
+row = {"ranges": {k: {} for k in ("10_100", "100_1000", "1000_10000", "10000_65536")}}
 for k in row["ranges"]:
     row["ranges"][k]["mass_mean"] = float("nan")
     row["ranges"][k]["entropy_mean"] = float("nan")

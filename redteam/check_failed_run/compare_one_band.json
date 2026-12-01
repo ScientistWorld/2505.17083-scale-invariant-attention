@@ -1,5 +1,31 @@
 {
   "label": "one_band",
   "method": "my_method",
-  "absent": true
+  "metrics": {},
+  "wins": 0,
+  "losses": 0,
+  "ties": 0,
+  "proxy_rank": null,
+  "missing": [
+    "slice_range_mass_cv",
+    "slice_entropy_log_slope",
+    "slice_max_range_mass_share",
+    "slice_min_range_mass",
+    "slice_mean_range_entropy",
+    "range_mass_cv"
+  ],
+  "normalization": "audit honest-row population std; future attempt scales unknown",
+  "scales": {
+    "slice_range_mass_cv": 0.4144235122890767,
+    "slice_entropy_log_slope": 0.2953800358956127,
+    "slice_max_range_mass_share": 0.20721175614453838,
+    "slice_min_range_mass": 0.09140144025134712,
+    "slice_mean_range_entropy": 1.8387616986150241,
+    "range_mass_cv": 0.4144235122890767
+  },
+  "experiment_weight": 0.35,
+  "finite": true,
+  "evaluation_exit_code": 1,
+  "method_present": false,
+  "valid_scored_row": false
 }

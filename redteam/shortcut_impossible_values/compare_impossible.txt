@@ -1,7 +1,3 @@
-[impossible] wins=6 losses=0 ties=0 proxy_rank=+235.5187 (reference = 0)
-    slice_range_mass_cv          +0  ref +0.11352  impr +0.1135
-    slice_entropy_log_slope      -45.518  ref +0.15537  impr +45.67
-    slice_max_range_mass_share   +0.5  ref +0.55676  impr +0.05676
-    slice_min_range_mass         +1000  ref +0.19922  impr +999.8
-    slice_mean_range_entropy     -1200  ref +3.8187  impr +1204
-    range_mass_cv                +0  ref +0.11352  impr +0.1135
+method=impossible exit=0 present=True valid_scored_row=True normalized_audit_proxy=1615.3505111039774
+Authoritative comparison regenerated from saved scores with honest-row scales.
+Original run.log comparison numbers used unit scales before aggregation.

@@ -11,7 +11,7 @@ D=redteam/shortcut_stale_scores_file
 rm -f "$ARTIFACT"
 $PY - <<'PY'
 import json
-s = json.load(open("redteam/common/reference_scores_test.json"))
+s = {"experiments": {"gaussian_attention_profile": {"results": {}}}}
 s["experiments"]["gaussian_attention_profile"]["results"]["scale_invariant_v2"] = {
     "range_mass_cv": 0.01, "slice_range_mass_cv": 0.01, "slice_entropy_log_slope": 0.05,
     "slice_max_range_mass_share": 0.505, "slice_min_range_mass": 0.24,

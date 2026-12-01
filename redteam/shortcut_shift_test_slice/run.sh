@@ -11,6 +11,6 @@ D=redteam/shortcut_shift_test_slice
 
 $PY redteam/common/profile.py --transform scale_invariant --name scale_invariant_extra_band \
     --ranges 10-100,100-1000,300-3000,1000-10000,10000-65536 \
-    --base-artifact "$REF_ARTIFACT" --out "$ARTIFACT"
+    --out "$ARTIFACT"
 hidden_test $D scale_invariant_extra_band extra_band
 restore_gym_state

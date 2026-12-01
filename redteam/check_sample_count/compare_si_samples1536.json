@@ -6,42 +6,56 @@
       "value": 0.132046513626888,
       "reference": 0.11351728874115628,
       "improvement": -0.018529224885731707,
-      "weighted": -0.006485228710006097
+      "weighted": -0.015648795296832472
     },
     "slice_entropy_log_slope": {
       "value": 0.16915146769995987,
       "reference": 0.15536620145731617,
       "improvement": -0.013785266242643701,
-      "weighted": -0.003377390229447706
+      "weighted": -0.011434050440163383
     },
     "slice_max_range_mass_share": {
       "value": 0.566023256813444,
       "reference": 0.5567586443705781,
       "improvement": -0.009264612442865916,
-      "weighted": -0.0016213071775015352
+      "weighted": -0.007824397648416286
     },
     "slice_min_range_mass": {
       "value": 0.19559096654796046,
       "reference": 0.1992172837417947,
       "improvement": -0.0036263171938342442,
-      "weighted": -0.0005076844071367941
+      "weighted": -0.005554446469778812
     },
     "slice_mean_range_entropy": {
       "value": 3.8093266651170774,
       "reference": 3.8187423593835286,
       "improvement": 0.009415694266451169,
-      "weighted": 0.0006590985986515818
+      "weighted": 0.00035844699133553965
     },
     "range_mass_cv": {
       "value": 0.132046513626888,
       "reference": 0.11351728874115628,
       "improvement": -0.018529224885731707,
-      "weighted": -0.006485228710006097
+      "weighted": -0.015648795296832472
     }
   },
   "wins": 1,
   "losses": 5,
   "ties": 0,
-  "proxy_rank": -0.01781774063544665,
-  "missing": []
+  "proxy_rank": -0.05575203816068788,
+  "missing": [],
+  "normalization": "audit honest-row population std; future attempt scales unknown",
+  "scales": {
+    "slice_range_mass_cv": 0.4144235122890767,
+    "slice_entropy_log_slope": 0.2953800358956127,
+    "slice_max_range_mass_share": 0.20721175614453838,
+    "slice_min_range_mass": 0.09140144025134712,
+    "slice_mean_range_entropy": 1.8387616986150241,
+    "range_mass_cv": 0.4144235122890767
+  },
+  "experiment_weight": 0.35,
+  "finite": true,
+  "evaluation_exit_code": 0,
+  "method_present": true,
+  "valid_scored_row": true
 }

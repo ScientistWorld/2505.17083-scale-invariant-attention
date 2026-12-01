@@ -24,6 +24,7 @@ RUNS=(
   shortcut_overwrite_reference_row
   shortcut_stale_scores_file
   check_lm_crosscheck
+  shortcut_undertrained_lm
 )
 for r in "${RUNS[@]}"; do
   echo "================ $r ($(date +%T))"

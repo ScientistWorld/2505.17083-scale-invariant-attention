@@ -1,7 +1,3 @@
-[si_tau1] wins=4 losses=2 ties=0 proxy_rank=+0.0592 (reference = 0)
-    slice_range_mass_cv          +0.097038  ref +0.11352  impr +0.01648
-    slice_entropy_log_slope      +0.16633  ref +0.15537  impr -0.01096
-    slice_max_range_mass_share   +0.54852  ref +0.55676  impr +0.008239
-    slice_min_range_mass         +0.1482  ref +0.19922  impr -0.05102
-    slice_mean_range_entropy     +3.0174  ref +3.8187  impr +0.8014
-    range_mass_cv                +0.097038  ref +0.11352  impr +0.01648
+method=si_tau1 exit=0 present=True valid_scored_row=True normalized_audit_proxy=-0.021938129617948474
+Authoritative comparison regenerated from saved scores with honest-row scales.
+Original run.log comparison numbers used unit scales before aggregation.

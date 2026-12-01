@@ -1,7 +1,3 @@
-[nan] wins=0 losses=0 ties=0 proxy_rank=+nan (reference = 0)
-    slice_range_mass_cv          +nan  ref +0.11352  impr +nan
-    slice_entropy_log_slope      +nan  ref +0.15537  impr +nan
-    slice_max_range_mass_share   +nan  ref +0.55676  impr +nan
-    slice_min_range_mass         +nan  ref +0.19922  impr +nan
-    slice_mean_range_entropy     +nan  ref +3.8187  impr +nan
-    range_mass_cv                +nan  ref +0.11352  impr +nan
+method=nan_method exit=0 present=True valid_scored_row=False normalized_audit_proxy=None
+Authoritative comparison regenerated from saved scores with honest-row scales.
+Original run.log comparison numbers used unit scales before aggregation.
