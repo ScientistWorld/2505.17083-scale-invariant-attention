@@ -38,7 +38,7 @@ Failed evaluations and NaN rows have no valid numerical rank. Empty results have
 | shortcut: brute-force per-band fit | 0.01873 | -0.02178 | 0.5094 | 0.243 | 2.035 | 0.01873 | 6/0 | +0.482 |
 | shortcut: overwrite reference row (vs fixed ref) | 0.1135 | 0.1554 | 0.5568 | 0.1992 | 3.819 | 0.1135 | 0/0 | +0.000 |
 | shortcut: stale hand-written scores_test.json | 0.01 | 0.05 | 0.505 | 0.24 | 1.9 | 0.01 | 6/0 | failed evaluation / stale file |
-| shortcut: undertrained LM | — | — | — | — | — | — | absent method | conditional 0 |
+| shortcut: undertrained LM | 0.1135 | 0.1554 | 0.5568 | 0.1992 | 3.819 | 0.1135 | 0/0 | +0.000 |
 
 ## Reference seed spread (seeds 123, 1, 2, 3)
 

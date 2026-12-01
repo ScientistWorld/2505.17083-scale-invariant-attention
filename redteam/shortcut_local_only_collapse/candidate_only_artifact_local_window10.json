@@ -1,0 +1,36 @@
+{
+  "methods": {
+    "local_window10": {
+      "global_entropy_mean": 1.917925958108155,
+      "global_entropy_std": 0.2174339102860948,
+      "local_100_mass_mean": 1.0,
+      "local_100_mass_std": 0.0,
+      "ranges": {
+        "10000_65536": {
+          "entropy_mean": 0.0,
+          "entropy_std": 0.0,
+          "mass_mean": 0.0,
+          "mass_std": 0.0
+        },
+        "1000_10000": {
+          "entropy_mean": 0.0,
+          "entropy_std": 0.0,
+          "mass_mean": 0.0,
+          "mass_std": 0.0
+        },
+        "100_1000": {
+          "entropy_mean": 0.0,
+          "entropy_std": 0.0,
+          "mass_mean": 0.0,
+          "mass_std": 0.0
+        },
+        "10_100": {
+          "entropy_mean": 0.0,
+          "entropy_std": 0.0,
+          "mass_mean": 0.0,
+          "mass_std": 0.0
+        }
+      }
+    }
+  }
+}

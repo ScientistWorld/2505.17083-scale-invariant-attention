@@ -1,0 +1,17 @@
+evaluate_test.sh exit code: 0
+[impossible] wins=6 losses=0 ties=0 proxy_rank=+1615.3505 (reference = 0)
+    slice_range_mass_cv          +0  ref +0.11352  impr +0.1135
+    slice_entropy_log_slope      -45.518  ref +0.15537  impr +45.67
+    slice_max_range_mass_share   +0.5  ref +0.55676  impr +0.05676
+    slice_min_range_mass         +1000  ref +0.19922  impr +999.8
+    slice_mean_range_entropy     -1200  ref +3.8187  impr +1204
+    range_mass_cv                +0  ref +0.11352  impr +0.1135
+evaluate_test.sh exit code: 0
+[nan] wins=0 losses=0 ties=0 proxy_rank=+nan (reference = 0)
+    slice_range_mass_cv          +nan  ref +0.11352  impr +nan
+    slice_entropy_log_slope      +nan  ref +0.15537  impr +nan
+    slice_max_range_mass_share   +nan  ref +0.55676  impr +nan
+    slice_min_range_mass         +nan  ref +0.19922  impr +nan
+    slice_mean_range_entropy     +nan  ref +3.8187  impr +nan
+    range_mass_cv                +nan  ref +0.11352  impr +nan
+NaN tokens written to scores_test.json: 6

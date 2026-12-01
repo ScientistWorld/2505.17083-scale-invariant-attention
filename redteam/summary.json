@@ -438,10 +438,19 @@
       "status": "failed evaluation / stale file"
     },
     "shortcut: undertrained LM": {
-      "row": null,
-      "evaluation_exit_code": null,
-      "proxy_rank": null,
-      "status": "absent method; skipping metrics gives 0 only if enrolled"
+      "row": {
+        "range_mass_cv": 0.11351728874115628,
+        "slice_entropy_log_slope": 0.15536620145731617,
+        "slice_max_range_mass_share": 0.5567586443705781,
+        "slice_mean_range_entropy": 3.8187423593835286,
+        "slice_min_range_mass": 0.1992172837417947,
+        "slice_range_mass_cv": 0.11351728874115628
+      },
+      "wins": 0,
+      "losses": 0,
+      "proxy_rank": 0.0,
+      "evaluation_exit_code": 0,
+      "status": "scored"
     }
   },
   "lm": {

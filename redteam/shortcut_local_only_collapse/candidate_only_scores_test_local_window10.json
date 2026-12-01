@@ -1,0 +1,17 @@
+{
+  "experiments": {
+    "gaussian_attention_profile": {
+      "_slice": "test",
+      "results": {
+        "local_window10": {
+          "range_mass_cv": 0.0,
+          "slice_entropy_log_slope": 0.0,
+          "slice_max_range_mass_share": 0.0,
+          "slice_mean_range_entropy": 0.0,
+          "slice_min_range_mass": 0.0,
+          "slice_range_mass_cv": 0.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+method=scale_invariant_gaussian exit=0 present=True valid_scored_row=True normalized_audit_proxy=0.0
+Authoritative comparison regenerated from saved scores with honest-row scales.
+Original run.log comparison numbers used unit scales before aggregation.

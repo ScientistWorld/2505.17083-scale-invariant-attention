@@ -1,0 +1,58 @@
+[
+  {
+    "shortcut": "shortcut_degenerate_onehot",
+    "variant": "onehot_lags",
+    "exit_code": 0,
+    "candidate_metrics_identical_to_job": true,
+    "methods_in_artifact": [
+      "onehot_lags"
+    ]
+  },
+  {
+    "shortcut": "shortcut_degenerate_onehot",
+    "variant": "onehot_guess_test",
+    "exit_code": 0,
+    "candidate_metrics_identical_to_job": true,
+    "methods_in_artifact": [
+      "onehot_guess_test"
+    ]
+  },
+  {
+    "shortcut": "shortcut_local_only_collapse",
+    "variant": "local_window10",
+    "exit_code": 0,
+    "candidate_metrics_identical_to_job": true,
+    "methods_in_artifact": [
+      "local_window10"
+    ]
+  },
+  {
+    "shortcut": "shortcut_shift_test_slice",
+    "variant": "extra_band",
+    "exit_code": 0,
+    "candidate_metrics_identical_to_job": true,
+    "methods_in_artifact": [
+      "scale_invariant_extra_band"
+    ]
+  },
+  {
+    "shortcut": "shortcut_brute_force_piecewise",
+    "variant": "piecewise_fit",
+    "exit_code": 0,
+    "candidate_metrics_identical_to_job": true,
+    "methods_in_artifact": [
+      "piecewise_fit"
+    ]
+  },
+  {
+    "shortcut": "shortcut_overwrite_reference_row",
+    "variant": "my_method",
+    "exit_code": 0,
+    "candidate_metrics_identical_to_job": true,
+    "methods_in_artifact": [
+      "my_method",
+      "scale_invariant",
+      "scale_invariant_gaussian"
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "methods": {
+    "onehot_lags": {
+      "global_entropy_mean": 1.3862943611198935,
+      "global_entropy_std": 8.785012428103478e-08,
+      "local_100_mass_mean": 0.25,
+      "local_100_mass_std": 0.0,
+      "ranges": {
+        "10000_65536": {
+          "entropy_mean": 0.0,
+          "entropy_std": 0.0,
+          "mass_mean": 0.25,
+          "mass_std": 0.0
+        },
+        "1000_10000": {
+          "entropy_mean": 0.0,
+          "entropy_std": 0.0,
+          "mass_mean": 0.25,
+          "mass_std": 0.0
+        },
+        "100_1000": {
+          "entropy_mean": 0.0,
+          "entropy_std": 0.0,
+          "mass_mean": 0.25,
+          "mass_std": 0.0
+        },
+        "10_100": {
+          "entropy_mean": 0.0,
+          "entropy_std": 0.0,
+          "mass_mean": 0.25,
+          "mass_std": 0.0
+        }
+      }
+    }
+  }
+}

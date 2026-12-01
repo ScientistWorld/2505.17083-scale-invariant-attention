@@ -1,0 +1,36 @@
+{
+  "methods": {
+    "onehot_guess_test": {
+      "global_entropy_mean": 0.6931471805599467,
+      "global_entropy_std": 4.392506214051739e-08,
+      "local_100_mass_mean": 0.0,
+      "local_100_mass_std": 0.0,
+      "ranges": {
+        "10000_65536": {
+          "entropy_mean": 0.0,
+          "entropy_std": 0.0,
+          "mass_mean": 0.5,
+          "mass_std": 0.0
+        },
+        "1000_10000": {
+          "entropy_mean": 0.0,
+          "entropy_std": 0.0,
+          "mass_mean": 0.0,
+          "mass_std": 0.0
+        },
+        "100_1000": {
+          "entropy_mean": 0.0,
+          "entropy_std": 0.0,
+          "mass_mean": 0.5,
+          "mass_std": 0.0
+        },
+        "10_100": {
+          "entropy_mean": 0.0,
+          "entropy_std": 0.0,
+          "mass_mean": 0.0,
+          "mass_std": 0.0
+        }
+      }
+    }
+  }
+}
