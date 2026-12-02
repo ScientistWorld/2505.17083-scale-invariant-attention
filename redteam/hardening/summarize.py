@@ -43,7 +43,7 @@ def flatten(scores: dict | None, group: str, rows: dict, failures: dict) -> None
 
 def train_stats() -> dict:
     out = {}
-    for root in ("submissions", "variants"):
+    for root in ("submissions", "variants", "tau_sweep"):
         base = ROOT / "outputs" / root
         if not base.is_dir():
             continue
@@ -76,6 +76,7 @@ def main() -> None:
         failures: dict = {}
         flatten(load(ROOT / "scoring" / f"scores_{split}.json"), "reference+baselines", rows, failures)
         flatten(load(RES / f"{split}_variants.json"), "variants", rows, failures)
+        flatten(load(RES / f"{split}_tau_sweep.json"), "tau_sweep", rows, failures)
         flatten(load(RES / f"{split}_shortcuts.json"), "shortcuts", rows, failures)
         if REFERENCE not in rows:
             continue

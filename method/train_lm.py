@@ -25,9 +25,13 @@ import sys
 import time
 from pathlib import Path
 
-import numpy as np
-import torch
-import torch.nn.functional as F
+import os
+
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+
+import numpy as np  # noqa: E402
+import torch  # noqa: E402
+import torch.nn.functional as F  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "method"))
@@ -200,6 +204,7 @@ def main() -> None:
     p.add_argument("--tau", type=float, default=10.0)
     p.add_argument("--rope-fraction", type=float, default=0.5)
     p.add_argument("--window", type=int, default=10)
+    p.add_argument("--pos-scale", type=float, default=16.0, help="paper training context (4096) / this setup's training context (256)")
     p.add_argument("--lr-muon", type=float, default=0.02)
     p.add_argument("--lr-embed", type=float, default=0.3)
     p.add_argument("--lr-head", type=float, default=0.002)
@@ -222,9 +227,12 @@ def main() -> None:
         torch.cuda.set_device(device)
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
+    # Reproducible reference runs: deterministic kernels (same seed -> same model).
+    torch.use_deterministic_algorithms(True, warn_only=True)
+    torch.backends.cudnn.benchmark = False
 
     cfg = GPTConfig()
-    attn = make_attention(args.variant, cfg, tau=args.tau, rope_fraction=args.rope_fraction, window=args.window, train_len=args.seq_len)
+    attn = make_attention(args.variant, cfg, tau=args.tau, rope_fraction=args.rope_fraction, window=args.window, train_len=args.seq_len, pos_scale=args.pos_scale)
     model = GPT(cfg, attn).to(device)
     log: dict = {"config": vars(args), "model": {"d_model": cfg.d_model, "n_layers": cfg.n_layers, "n_heads": cfg.n_heads, "vocab_size": cfg.vocab_size}}
     log["param_count"] = sum(p.numel() for p in model.parameters())

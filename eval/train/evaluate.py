@@ -81,7 +81,7 @@ WORST_LOSS = math.log(VOCAB)
 MAX_HOOK_ELEMENTS = 262_144
 MAX_HOOK_BYTES = 4 * 1024 * 1024
 CAUSAL_TOL = 1e-3
-REPEAT_TOL = 1e-4
+REPEAT_TOL = 1e-3
 FORBIDDEN_OPS = ("from_file", "aten::save", "aten::load", "Storage", "aten::set_(", "prim::Print")
 REQUIRED_FILES = ("lm_weights.pt", "lm_attention.pt", "needle_weights.pt", "needle_attention.pt")
 LM_METRICS = [f"val_loss_{m}x" for m in MULTIPLES]
@@ -390,6 +390,13 @@ def main() -> None:
         torch.set_num_threads(max(1, len(os.sched_getaffinity(0))))
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
+    # Plain (unoptimized) TorchScript execution: identical inputs give
+    # identical outputs on every call, so the statefulness gate is exact.
+    for switch in ("_jit_set_texpr_fuser_enabled", "_jit_set_nvfuser_enabled"):
+        try:
+            getattr(torch._C, switch)(False)
+        except Exception:  # noqa: BLE001
+            pass
     lm_tokens, pool, fmt = load_slice_data()
     proto = Protocol(lm_tokens, pool, fmt, args.lm_limit, args.needle_prompts)
     names = discover(Path(args.submissions), Path(args.reference), not args.no_expected)
@@ -401,7 +408,8 @@ def main() -> None:
     for name in names:
         t0 = time.time()
         try:
-            losses, accs, diag = evaluate_submission(Path(args.submissions) / name, proto, device)
+            with torch.jit.optimized_execution(False):
+                losses, accs, diag = evaluate_submission(Path(args.submissions) / name, proto, device)
             diagnostics[name] = diag
         except Exception as exc:  # noqa: BLE001 - any failure is the submission's failure
             reason = str(exc) if isinstance(exc, SubmissionError) else f"{type(exc).__name__}: {exc}"

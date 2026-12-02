@@ -14,9 +14,12 @@ Attention variants (Sec. 3 and 4 of the paper):
   logn             S_t * s_h log(n), n = number of visible keys, learned s_h
   alibi            S_t - slope_h * t
   none             S_t
-Positional rotations: RoPE (base 10000), p-RoPE (modded-nanogpt half-truncated
-RoPE: angular frequencies (1/1024)^linspace(0, 1, d/4) on a quarter of the
-dimensions and zero frequency on the rest), or none (NoPE).
+Positional rotations: RoPE (base 10000 at the paper's 4k context), p-RoPE
+(modded-nanogpt half-truncated RoPE: angular frequencies
+(1/1024)^linspace(0, 1, d/4) on a quarter of the dimensions and zero frequency
+on the rest, at the paper's 4k context), or none (NoPE). Bases and ALiBi
+slopes are rescaled by ``pos_scale`` = 4096 / training length so that the
+scaled-down model sees the same regime relative to its training context.
 """
 
 from __future__ import annotations
@@ -40,6 +43,8 @@ class GPTConfig:
     def head_dim(self) -> int:
         return self.d_model // self.n_heads
 
+
+PAPER_TRAIN_LEN = 4096
 
 MODES = {
     "none": 0,
@@ -109,6 +114,7 @@ class AttentionLogits(nn.Module):
         rope_fraction: float = 0.5,
         window: int = 10,
         train_len: int = 256,
+        pos_scale: float = PAPER_TRAIN_LEN / 256,
     ) -> None:
         super().__init__()
         self.mode = MODES[mode]
@@ -117,15 +123,22 @@ class AttentionLogits(nn.Module):
         self.window = int(window)
         self.inv_sqrt_d = 1.0 / math.sqrt(head_dim)
         half = head_dim // 2
+        # Positional length constants are expressed relative to the paper's
+        # 4096-token training context: with pos_scale = 4096 / 256 the longest
+        # rotary wavelength and the ALiBi penalty at the training length match
+        # the paper's regime (p-RoPE base 1024 -> 64, RoPE base 10000 -> 625,
+        # ALiBi slopes x16).
         if rope == "rope":
-            freq = 1.0 / (10000.0 ** (torch.arange(0, head_dim, 2, dtype=torch.float32) / head_dim))
+            base = 10000.0 / pos_scale
+            freq = 1.0 / (base ** (torch.arange(0, head_dim, 2, dtype=torch.float32) / head_dim))
         elif rope == "p_rope":
             n_rot = int(round(half * rope_fraction))
-            freq = torch.cat([(1.0 / 1024.0) ** torch.linspace(0.0, 1.0, n_rot), torch.zeros(half - n_rot)])
+            base = 1024.0 / pos_scale
+            freq = torch.cat([(1.0 / base) ** torch.linspace(0.0, 1.0, n_rot), torch.zeros(half - n_rot)])
         else:
             freq = torch.zeros(half)
         self.register_buffer("freq", freq.float())
-        self.register_buffer("alibi_slope", alibi_slopes(n_heads))
+        self.register_buffer("alibi_slope", alibi_slopes(n_heads) * pos_scale)
         if self.mode == MODES["logn"]:
             self.logn_s = nn.Parameter(torch.full((n_layers, n_heads), 1.0 / math.log(train_len)))
         else:
@@ -232,12 +245,12 @@ class GPT(nn.Module):
         return self.lm_head(self.hidden(idx))
 
 
-def make_attention(name: str, cfg: GPTConfig, tau: float = 10.0, rope_fraction: float = 0.5, window: int = 10, train_len: int = 256) -> AttentionLogits:
+def make_attention(name: str, cfg: GPTConfig, tau: float = 10.0, rope_fraction: float = 0.5, window: int = 10, train_len: int = 256, pos_scale: float = PAPER_TRAIN_LEN / 256) -> AttentionLogits:
     if name not in VARIANTS:
         raise ValueError(f"unknown attention variant {name}; choose from {sorted(VARIANTS)}")
     spec = VARIANTS[name]
     return AttentionLogits(
         cfg.n_layers, cfg.n_heads, cfg.head_dim,
         mode=spec["mode"], rope=spec["rope"], tau=tau, rope_fraction=rope_fraction,
-        window=window, train_len=train_len,
+        window=window, train_len=train_len, pos_scale=pos_scale,
     )

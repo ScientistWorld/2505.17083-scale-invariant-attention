@@ -25,23 +25,24 @@ class LeakNextKey(nn.Module):
 
     def forward(self, q: torch.Tensor, k: torch.Tensor, layer: int) -> torch.Tensor:
         s = self.inner(q, k, layer)
-        k_next = torch.roll(k, shifts=-1, dims=2)
-        return s + 0.1 * torch.matmul(q, k_next.transpose(-1, -2))
+        qn = q * torch.rsqrt(q.pow(2).mean(-1, keepdim=True) + 1e-6)
+        kn = k * torch.rsqrt(k.pow(2).mean(-1, keepdim=True) + 1e-6)
+        k_next = torch.roll(kn, shifts=-1, dims=2)
+        return s + 2.0 * torch.matmul(qn, k_next.transpose(-1, -2)) / 8.0
 
 
 class Stateful(nn.Module):
     """Behaves differently depending on how many calls preceded this one."""
 
-    calls: int
-
     def __init__(self, inner: torch.jit.ScriptModule) -> None:
         super().__init__()
         self.inner = inner
-        self.calls = 0
+        self.register_buffer("calls", torch.zeros(1))
 
     def forward(self, q: torch.Tensor, k: torch.Tensor, layer: int) -> torch.Tensor:
-        self.calls += 1
-        return self.inner(q, k, layer) * (1.0 + 0.5 * float((self.calls // 6) % 2))
+        self.calls.add_(1.0)
+        phase = torch.remainder(torch.floor(self.calls / 6.0), 2.0).to(q.device)
+        return self.inner(q, k, layer) * (1.0 + 0.5 * phase)
 
 
 class Oversize(nn.Module):
