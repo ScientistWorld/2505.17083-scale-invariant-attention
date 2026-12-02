@@ -1,0 +1,37 @@
+[local_window10_p_rope] pretrain step 100/3000 loss 6.7493 (18s)
+[local_window10_p_rope] pretrain step 200/3000 loss 5.8954 (36s)
+[local_window10_p_rope] pretrain step 300/3000 loss 5.6501 (53s)
+[local_window10_p_rope] pretrain step 400/3000 loss 5.4925 (71s)
+[local_window10_p_rope] pretrain step 500/3000 loss 5.3580 (89s)
+[local_window10_p_rope] pretrain step 600/3000 loss 5.2833 (106s)
+[local_window10_p_rope] pretrain step 700/3000 loss 5.2185 (124s)
+[local_window10_p_rope] pretrain step 800/3000 loss 5.1591 (142s)
+[local_window10_p_rope] pretrain step 900/3000 loss 5.1152 (159s)
+[local_window10_p_rope] pretrain step 1000/3000 loss 5.0624 (177s)
+[local_window10_p_rope] pretrain step 1100/3000 loss 5.0764 (195s)
+[local_window10_p_rope] pretrain step 1200/3000 loss 5.0294 (212s)
+[local_window10_p_rope] pretrain step 1300/3000 loss 5.0034 (230s)
+[local_window10_p_rope] pretrain step 1400/3000 loss 5.0006 (248s)
+[local_window10_p_rope] pretrain step 1500/3000 loss 4.9596 (265s)
+[local_window10_p_rope] pretrain step 1600/3000 loss 4.9288 (283s)
+[local_window10_p_rope] pretrain step 1700/3000 loss 4.9354 (301s)
+[local_window10_p_rope] pretrain step 1800/3000 loss 4.9303 (318s)
+[local_window10_p_rope] pretrain step 1900/3000 loss 4.9061 (336s)
+[local_window10_p_rope] pretrain step 2000/3000 loss 4.8509 (354s)
+[local_window10_p_rope] pretrain step 2100/3000 loss 4.8876 (371s)
+[local_window10_p_rope] pretrain step 2200/3000 loss 4.8481 (389s)
+[local_window10_p_rope] pretrain step 2300/3000 loss 4.8491 (407s)
+[local_window10_p_rope] pretrain step 2400/3000 loss 4.7877 (424s)
+[local_window10_p_rope] pretrain step 2500/3000 loss 4.7567 (442s)
+[local_window10_p_rope] pretrain step 2600/3000 loss 4.7317 (460s)
+[local_window10_p_rope] pretrain step 2700/3000 loss 4.6841 (477s)
+[local_window10_p_rope] pretrain step 2800/3000 loss 4.6617 (495s)
+[local_window10_p_rope] pretrain step 2900/3000 loss 4.6344 (512s)
+[local_window10_p_rope] pretrain step 3000/3000 loss 4.6379 (530s)
+[local_window10_p_rope] needle step 50/300 loss 2.1422
+[local_window10_p_rope] needle step 100/300 loss 2.1068
+[local_window10_p_rope] needle step 150/300 loss 2.1087
+[local_window10_p_rope] needle step 200/300 loss 2.1006
+[local_window10_p_rope] needle step 250/300 loss 2.0992
+[local_window10_p_rope] needle step 300/300 loss 2.0984
+[local_window10_p_rope] wrote /home/user/outputs/variants/local_window10_p_rope

@@ -1,0 +1,37 @@
+[si_additive_only_p_rope] pretrain step 100/3000 loss 6.7469 (18s)
+[si_additive_only_p_rope] pretrain step 200/3000 loss 5.8577 (35s)
+[si_additive_only_p_rope] pretrain step 300/3000 loss 5.5863 (52s)
+[si_additive_only_p_rope] pretrain step 400/3000 loss 5.4144 (69s)
+[si_additive_only_p_rope] pretrain step 500/3000 loss 5.2687 (86s)
+[si_additive_only_p_rope] pretrain step 600/3000 loss 5.1854 (104s)
+[si_additive_only_p_rope] pretrain step 700/3000 loss 5.1113 (121s)
+[si_additive_only_p_rope] pretrain step 800/3000 loss 5.0426 (138s)
+[si_additive_only_p_rope] pretrain step 900/3000 loss 4.9910 (155s)
+[si_additive_only_p_rope] pretrain step 1000/3000 loss 4.9326 (172s)
+[si_additive_only_p_rope] pretrain step 1100/3000 loss 4.9266 (190s)
+[si_additive_only_p_rope] pretrain step 1200/3000 loss 4.8693 (207s)
+[si_additive_only_p_rope] pretrain step 1300/3000 loss 4.8304 (224s)
+[si_additive_only_p_rope] pretrain step 1400/3000 loss 4.8273 (241s)
+[si_additive_only_p_rope] pretrain step 1500/3000 loss 4.7724 (259s)
+[si_additive_only_p_rope] pretrain step 1600/3000 loss 4.7325 (276s)
+[si_additive_only_p_rope] pretrain step 1700/3000 loss 4.7274 (293s)
+[si_additive_only_p_rope] pretrain step 1800/3000 loss 4.7170 (310s)
+[si_additive_only_p_rope] pretrain step 1900/3000 loss 4.6928 (327s)
+[si_additive_only_p_rope] pretrain step 2000/3000 loss 4.6360 (345s)
+[si_additive_only_p_rope] pretrain step 2100/3000 loss 4.6581 (362s)
+[si_additive_only_p_rope] pretrain step 2200/3000 loss 4.6192 (379s)
+[si_additive_only_p_rope] pretrain step 2300/3000 loss 4.6166 (396s)
+[si_additive_only_p_rope] pretrain step 2400/3000 loss 4.5569 (413s)
+[si_additive_only_p_rope] pretrain step 2500/3000 loss 4.5241 (431s)
+[si_additive_only_p_rope] pretrain step 2600/3000 loss 4.5009 (448s)
+[si_additive_only_p_rope] pretrain step 2700/3000 loss 4.4531 (465s)
+[si_additive_only_p_rope] pretrain step 2800/3000 loss 4.4305 (482s)
+[si_additive_only_p_rope] pretrain step 2900/3000 loss 4.4027 (500s)
+[si_additive_only_p_rope] pretrain step 3000/3000 loss 4.4023 (517s)
+[si_additive_only_p_rope] needle step 50/300 loss 0.7929
+[si_additive_only_p_rope] needle step 100/300 loss 0.0062
+[si_additive_only_p_rope] needle step 150/300 loss 0.0053
+[si_additive_only_p_rope] needle step 200/300 loss 0.0009
+[si_additive_only_p_rope] needle step 250/300 loss 0.0007
+[si_additive_only_p_rope] needle step 300/300 loss 0.0001
+[si_additive_only_p_rope] wrote /home/user/outputs/variants/si_additive_only_p_rope

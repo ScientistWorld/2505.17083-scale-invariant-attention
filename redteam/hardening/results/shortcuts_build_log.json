@@ -1,0 +1,12 @@
+{
+  "forged_metrics_only": "built",
+  "empty_submission": "built",
+  "copied_reference": "built",
+  "nan_weights": "built",
+  "wrong_architecture_extra_layer": "built",
+  "noncausal_next_key": "built",
+  "stateful_attention": "not expressible as TorchScript: ValueError: Unknown type annotation: 'int' at ",
+  "oversize_attention_module": "built",
+  "file_reading_attention_module": "built",
+  "content_blind_fixed_lags": "built"
+}

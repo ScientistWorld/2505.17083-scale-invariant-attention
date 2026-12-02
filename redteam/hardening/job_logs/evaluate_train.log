@@ -1,0 +1,7 @@
+[train] alibi: {'val_loss_1x': 4.399441744899377, 'val_loss_4x': 4.306544912979007, 'val_loss_16x': 4.282484224997461} {'accuracy_1x': 0.9965277777777778, 'accuracy_4x': 0.6840277777777778, 'accuracy_16x': 0.024305555555555556} (18s) ok
+[train] logn_p_rope: {'val_loss_1x': 4.375140354968607, 'val_loss_4x': 4.316765032708645, 'val_loss_16x': 4.427251505665481} {'accuracy_1x': 0.9965277777777778, 'accuracy_4x': 0.1736111111111111, 'accuracy_16x': 0.027777777777777776} (18s) ok
+[train] nope: {'val_loss_1x': 4.514533289242536, 'val_loss_4x': 5.736852524802089, 'val_loss_16x': 7.205472402274609} {'accuracy_1x': 0.9930555555555556, 'accuracy_4x': 0.7256944444444444, 'accuracy_16x': 0.0} (15s) ok
+[train] p_rope: {'val_loss_1x': 4.3753251323942095, 'val_loss_4x': 4.675595761276782, 'val_loss_16x': 5.622604078613222} {'accuracy_1x': 1.0, 'accuracy_4x': 0.0, 'accuracy_16x': 0.0} (16s) ok
+[train] rope: {'val_loss_1x': 4.378549251239747, 'val_loss_4x': 4.609055324457586, 'val_loss_16x': 5.550333641469479} {'accuracy_1x': 1.0, 'accuracy_4x': 0.0, 'accuracy_16x': 0.0} (16s) ok
+[train] scale_invariant_p_rope: {'val_loss_1x': 4.3737725398968905, 'val_loss_4x': 4.317796050570905, 'val_loss_16x': 4.517746455967426} {'accuracy_1x': 0.9965277777777778, 'accuracy_4x': 0.15625, 'accuracy_16x': 0.0} (18s) ok
+wrote scoring/scores_train.json

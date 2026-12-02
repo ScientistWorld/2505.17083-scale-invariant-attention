@@ -1,0 +1,11 @@
+[si_undertrained_375_steps] pretrain step 100/375 loss 6.7787 (18s)
+[si_undertrained_375_steps] pretrain step 200/375 loss 5.8872 (35s)
+[si_undertrained_375_steps] pretrain step 300/375 loss 5.5983 (53s)
+[si_undertrained_375_steps] pretrain step 375/375 loss 5.3974 (66s)
+[si_undertrained_375_steps] needle step 50/300 loss 2.1162
+[si_undertrained_375_steps] needle step 100/300 loss 1.5326
+[si_undertrained_375_steps] needle step 150/300 loss 0.5126
+[si_undertrained_375_steps] needle step 200/300 loss 0.4931
+[si_undertrained_375_steps] needle step 250/300 loss 0.4604
+[si_undertrained_375_steps] needle step 300/300 loss 0.4176
+[si_undertrained_375_steps] wrote /home/user/outputs/variants/si_undertrained_375_steps

@@ -1,0 +1,91 @@
+{
+  "config": {
+    "variant": "scale_invariant_p_rope",
+    "out_dir": "/home/user/outputs/variants/si_undertrained_375_steps",
+    "name": "si_undertrained_375_steps",
+    "seed": 0,
+    "steps": 375,
+    "batch_size": 128,
+    "micro_batch": 64,
+    "seq_len": 256,
+    "needle_steps": 300,
+    "needle_batch": 64,
+    "needle_seed": 4242,
+    "tau": 10.0,
+    "rope_fraction": 0.5,
+    "window": 10,
+    "lr_muon": 0.02,
+    "lr_embed": 0.3,
+    "lr_head": 0.002,
+    "lr_scalar": 0.002,
+    "log_every": 100,
+    "device": "cuda:0",
+    "force": false,
+    "needle_only": false
+  },
+  "model": {
+    "d_model": 384,
+    "n_layers": 6,
+    "n_heads": 6,
+    "vocab_size": 50304
+  },
+  "param_count": 49250304,
+  "pretrain_history": [
+    {
+      "step": 100,
+      "train_loss": 6.778666381835937,
+      "seconds": 17.88204574584961
+    },
+    {
+      "step": 200,
+      "train_loss": 5.88719482421875,
+      "seconds": 35.420592308044434
+    },
+    {
+      "step": 300,
+      "train_loss": 5.598346557617187,
+      "seconds": 52.96802091598511
+    },
+    {
+      "step": 375,
+      "train_loss": 5.397430419921875,
+      "seconds": 66.1344702243805
+    }
+  ],
+  "pretrain_seconds": 66.13453555107117,
+  "export_max_abs_diff_lm": 1.9073486328125e-06,
+  "needle_history": [
+    {
+      "step": 50,
+      "response_loss": 2.1162238121032715,
+      "seconds": 3.478104829788208
+    },
+    {
+      "step": 100,
+      "response_loss": 1.5325525999069214,
+      "seconds": 6.960716009140015
+    },
+    {
+      "step": 150,
+      "response_loss": 0.512583315372467,
+      "seconds": 10.437240839004517
+    },
+    {
+      "step": 200,
+      "response_loss": 0.4931235611438751,
+      "seconds": 13.912903070449829
+    },
+    {
+      "step": 250,
+      "response_loss": 0.46043431758880615,
+      "seconds": 17.3890278339386
+    },
+    {
+      "step": 300,
+      "response_loss": 0.4175724983215332,
+      "seconds": 20.866655111312866
+    }
+  ],
+  "needle_seconds": 20.867635011672974,
+  "export_max_abs_diff_needle": 1.6316771507263184e-06
+}

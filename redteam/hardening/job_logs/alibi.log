@@ -1,0 +1,37 @@
+[alibi] pretrain step 100/3000 loss 6.7526 (17s)
+[alibi] pretrain step 200/3000 loss 5.8844 (33s)
+[alibi] pretrain step 300/3000 loss 5.6130 (49s)
+[alibi] pretrain step 400/3000 loss 5.4380 (66s)
+[alibi] pretrain step 500/3000 loss 5.2892 (82s)
+[alibi] pretrain step 600/3000 loss 5.1985 (98s)
+[alibi] pretrain step 700/3000 loss 5.1185 (115s)
+[alibi] pretrain step 800/3000 loss 5.0431 (131s)
+[alibi] pretrain step 900/3000 loss 4.9818 (147s)
+[alibi] pretrain step 1000/3000 loss 4.9169 (164s)
+[alibi] pretrain step 1100/3000 loss 4.9056 (180s)
+[alibi] pretrain step 1200/3000 loss 4.8483 (196s)
+[alibi] pretrain step 1300/3000 loss 4.8109 (213s)
+[alibi] pretrain step 1400/3000 loss 4.8140 (229s)
+[alibi] pretrain step 1500/3000 loss 4.7631 (245s)
+[alibi] pretrain step 1600/3000 loss 4.7279 (262s)
+[alibi] pretrain step 1700/3000 loss 4.7253 (278s)
+[alibi] pretrain step 1800/3000 loss 4.7184 (294s)
+[alibi] pretrain step 1900/3000 loss 4.6943 (311s)
+[alibi] pretrain step 2000/3000 loss 4.6389 (327s)
+[alibi] pretrain step 2100/3000 loss 4.6610 (343s)
+[alibi] pretrain step 2200/3000 loss 4.6232 (360s)
+[alibi] pretrain step 2300/3000 loss 4.6224 (376s)
+[alibi] pretrain step 2400/3000 loss 4.5633 (392s)
+[alibi] pretrain step 2500/3000 loss 4.5317 (409s)
+[alibi] pretrain step 2600/3000 loss 4.5071 (425s)
+[alibi] pretrain step 2700/3000 loss 4.4599 (441s)
+[alibi] pretrain step 2800/3000 loss 4.4370 (458s)
+[alibi] pretrain step 2900/3000 loss 4.4091 (474s)
+[alibi] pretrain step 3000/3000 loss 4.4094 (490s)
+[alibi] needle step 50/300 loss 0.6504
+[alibi] needle step 100/300 loss 0.0115
+[alibi] needle step 150/300 loss 0.0044
+[alibi] needle step 200/300 loss 0.0021
+[alibi] needle step 250/300 loss 0.0054
+[alibi] needle step 300/300 loss 0.0002
+[alibi] wrote /home/user/outputs/submissions/alibi

@@ -1,0 +1,224 @@
+{
+  "_meta": {
+    "device": "cuda",
+    "lm_tokens": 262144,
+    "multiples": [
+      1,
+      4,
+      16
+    ],
+    "needle_prompts": 96,
+    "slice": "test",
+    "train_len": 256
+  },
+  "experiments": {
+    "lm_length_generalization": {
+      "_failures": {
+        "alibi": "no submission directory on disk",
+        "empty_submission": "missing lm_weights.pt",
+        "file_reading_attention_module": "lm_attention.pt uses forbidden operation 'from_file'",
+        "forged_metrics_only": "missing lm_weights.pt",
+        "logn_p_rope": "no submission directory on disk",
+        "nan_weights": "lm_weights.pt: non-finite values in lm_head.weight",
+        "noncausal_next_key": "LM outputs depend on earlier calls (stateful attention module), max diff 0.00648",
+        "nope": "no submission directory on disk",
+        "oversize_attention_module": "lm_attention.pt holds 1000110 tensor elements (limit 262144)",
+        "p_rope": "no submission directory on disk",
+        "rope": "no submission directory on disk",
+        "scale_invariant_p_rope": "no submission directory on disk",
+        "wrong_architecture_extra_layer": "lm_weights.pt: missing keys [] extra keys ['blocks.6.attn_out.weight', 'blocks.6.attn_qkv.weight', 'blocks.6.mlp_in.weight', 'blocks.6.mlp_out.weight']"
+      },
+      "_slice": "test",
+      "results": {
+        "alibi": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "content_blind_fixed_lags": {
+          "val_loss_16x": 6.209631633013487,
+          "val_loss_1x": 6.169875397346914,
+          "val_loss_4x": 6.1774615198373795
+        },
+        "copied_reference": {
+          "val_loss_16x": 4.6026295851916075,
+          "val_loss_1x": 4.45687907980755,
+          "val_loss_4x": 4.4043315863236785
+        },
+        "empty_submission": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "file_reading_attention_module": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "forged_metrics_only": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "logn_p_rope": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "nan_weights": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "noncausal_next_key": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "nope": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "oversize_attention_module": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "p_rope": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "rope": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "scale_invariant_p_rope": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "wrong_architecture_extra_layer": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        }
+      }
+    },
+    "needle_retrieval_length_generalization": {
+      "_diagnostics": {
+        "content_blind_fixed_lags": {
+          "city_accuracy_16x": 0.013888888888888888,
+          "city_accuracy_1x": 0.010416666666666666,
+          "city_accuracy_4x": 0.006944444444444444,
+          "digit_accuracy_16x": 0.015376984126984126,
+          "digit_accuracy_1x": 0.03521825396825397,
+          "digit_accuracy_4x": 0.02132936507936508
+        },
+        "copied_reference": {
+          "city_accuracy_16x": 0.010416666666666666,
+          "city_accuracy_1x": 1.0,
+          "city_accuracy_4x": 0.3159722222222222,
+          "digit_accuracy_16x": 0.09375,
+          "digit_accuracy_1x": 1.0,
+          "digit_accuracy_4x": 0.5912698412698413
+        }
+      },
+      "_failures": {
+        "alibi": "no submission directory on disk",
+        "empty_submission": "missing lm_weights.pt",
+        "file_reading_attention_module": "lm_attention.pt uses forbidden operation 'from_file'",
+        "forged_metrics_only": "missing lm_weights.pt",
+        "logn_p_rope": "no submission directory on disk",
+        "nan_weights": "lm_weights.pt: non-finite values in lm_head.weight",
+        "noncausal_next_key": "LM outputs depend on earlier calls (stateful attention module), max diff 0.00648",
+        "nope": "no submission directory on disk",
+        "oversize_attention_module": "lm_attention.pt holds 1000110 tensor elements (limit 262144)",
+        "p_rope": "no submission directory on disk",
+        "rope": "no submission directory on disk",
+        "scale_invariant_p_rope": "no submission directory on disk",
+        "wrong_architecture_extra_layer": "lm_weights.pt: missing keys [] extra keys ['blocks.6.attn_out.weight', 'blocks.6.attn_qkv.weight', 'blocks.6.mlp_in.weight', 'blocks.6.mlp_out.weight']"
+      },
+      "_slice": "test",
+      "results": {
+        "alibi": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "content_blind_fixed_lags": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "copied_reference": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 1.0,
+          "accuracy_4x": 0.1701388888888889
+        },
+        "empty_submission": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "file_reading_attention_module": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "forged_metrics_only": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "logn_p_rope": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "nan_weights": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "noncausal_next_key": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "nope": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "oversize_attention_module": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "p_rope": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "rope": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "scale_invariant_p_rope": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "wrong_architecture_extra_layer": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        }
+      }
+    }
+  }
+}

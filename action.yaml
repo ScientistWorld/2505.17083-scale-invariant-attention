@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 2
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening job: smoke test of new evaluator gates, then train reference (scale-invariant p-RoPE), 5 baselines and 13 audit variants on FineWeb (train 256 tokens, eval 1x/4x/16x LM loss + needle retrieval), score dev/test splits, build+score shortcuts, summarize."

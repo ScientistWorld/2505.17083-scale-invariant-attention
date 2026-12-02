@@ -1,0 +1,7 @@
+[test] alibi: {'val_loss_1x': 4.481581853469834, 'val_loss_4x': 4.393284968100488, 'val_loss_16x': 4.371129917912185} {'accuracy_1x': 1.0, 'accuracy_4x': 0.6666666666666666, 'accuracy_16x': 0.041666666666666664} (18s) ok
+[test] logn_p_rope: {'val_loss_1x': 4.46111740777269, 'val_loss_4x': 4.410211702808738, 'val_loss_16x': 4.524801064282656} {'accuracy_1x': 1.0, 'accuracy_4x': 0.19444444444444445, 'accuracy_16x': 0.017361111111111112} (18s) ok
+[test] nope: {'val_loss_1x': 4.594343468081206, 'val_loss_4x': 5.781966909766197, 'val_loss_16x': 7.2244268618524075} {'accuracy_1x': 0.9965277777777778, 'accuracy_4x': 0.7777777777777778, 'accuracy_16x': 0.003472222222222222} (15s) ok
+[test] p_rope: {'val_loss_1x': 4.460413858760148, 'val_loss_4x': 4.765829721465707, 'val_loss_16x': 5.675487387925386} {'accuracy_1x': 1.0, 'accuracy_4x': 0.0, 'accuracy_16x': 0.0} (16s) ok
+[test] rope: {'val_loss_1x': 4.465368926292285, 'val_loss_4x': 4.697026640176773, 'val_loss_16x': 5.59115572180599} {'accuracy_1x': 1.0, 'accuracy_4x': 0.0, 'accuracy_16x': 0.0} (16s) ok
+[test] scale_invariant_p_rope: {'val_loss_1x': 4.45687907980755, 'val_loss_4x': 4.4043315863236785, 'val_loss_16x': 4.6026295851916075} {'accuracy_1x': 1.0, 'accuracy_4x': 0.1701388888888889, 'accuracy_16x': 0.0} (18s) ok
+wrote scoring/scores_test.json

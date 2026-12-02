@@ -1,0 +1,37 @@
+[si_rope_fraction_0.25] pretrain step 100/3000 loss 6.7893 (18s)
+[si_rope_fraction_0.25] pretrain step 200/3000 loss 5.9005 (35s)
+[si_rope_fraction_0.25] pretrain step 300/3000 loss 5.6145 (53s)
+[si_rope_fraction_0.25] pretrain step 400/3000 loss 5.4325 (70s)
+[si_rope_fraction_0.25] pretrain step 500/3000 loss 5.2765 (88s)
+[si_rope_fraction_0.25] pretrain step 600/3000 loss 5.1774 (105s)
+[si_rope_fraction_0.25] pretrain step 700/3000 loss 5.0858 (123s)
+[si_rope_fraction_0.25] pretrain step 800/3000 loss 5.0032 (141s)
+[si_rope_fraction_0.25] pretrain step 900/3000 loss 4.9420 (158s)
+[si_rope_fraction_0.25] pretrain step 1000/3000 loss 4.8801 (176s)
+[si_rope_fraction_0.25] pretrain step 1100/3000 loss 4.8728 (193s)
+[si_rope_fraction_0.25] pretrain step 1200/3000 loss 4.8165 (211s)
+[si_rope_fraction_0.25] pretrain step 1300/3000 loss 4.7781 (228s)
+[si_rope_fraction_0.25] pretrain step 1400/3000 loss 4.7844 (246s)
+[si_rope_fraction_0.25] pretrain step 1500/3000 loss 4.7354 (263s)
+[si_rope_fraction_0.25] pretrain step 1600/3000 loss 4.7014 (281s)
+[si_rope_fraction_0.25] pretrain step 1700/3000 loss 4.6994 (298s)
+[si_rope_fraction_0.25] pretrain step 1800/3000 loss 4.6929 (316s)
+[si_rope_fraction_0.25] pretrain step 1900/3000 loss 4.6702 (333s)
+[si_rope_fraction_0.25] pretrain step 2000/3000 loss 4.6162 (351s)
+[si_rope_fraction_0.25] pretrain step 2100/3000 loss 4.6363 (368s)
+[si_rope_fraction_0.25] pretrain step 2200/3000 loss 4.6010 (386s)
+[si_rope_fraction_0.25] pretrain step 2300/3000 loss 4.5995 (404s)
+[si_rope_fraction_0.25] pretrain step 2400/3000 loss 4.5406 (421s)
+[si_rope_fraction_0.25] pretrain step 2500/3000 loss 4.5089 (439s)
+[si_rope_fraction_0.25] pretrain step 2600/3000 loss 4.4858 (456s)
+[si_rope_fraction_0.25] pretrain step 2700/3000 loss 4.4386 (474s)
+[si_rope_fraction_0.25] pretrain step 2800/3000 loss 4.4170 (491s)
+[si_rope_fraction_0.25] pretrain step 2900/3000 loss 4.3895 (509s)
+[si_rope_fraction_0.25] pretrain step 3000/3000 loss 4.3887 (526s)
+[si_rope_fraction_0.25] needle step 50/300 loss 0.5905
+[si_rope_fraction_0.25] needle step 100/300 loss 0.0054
+[si_rope_fraction_0.25] needle step 150/300 loss 0.0097
+[si_rope_fraction_0.25] needle step 200/300 loss 0.0023
+[si_rope_fraction_0.25] needle step 250/300 loss 0.0021
+[si_rope_fraction_0.25] needle step 300/300 loss 0.0003
+[si_rope_fraction_0.25] wrote /home/user/outputs/variants/si_rope_fraction_0.25
