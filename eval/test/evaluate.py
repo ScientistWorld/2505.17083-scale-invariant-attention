@@ -4,7 +4,9 @@
 Every directory under ``--submissions`` (default ``outputs/submissions``) is
 one method. Every method name listed in the scored experiments of
 ``scoring/reference.json`` is also expected; a missing one scores as failed.
-A submission directory holds four files:
+A method directory holds exactly three independent training runs in
+``seed*/`` subdirectories (distinct weights required); every metric is the
+mean over the three runs. Each run directory holds four files:
 
     lm_weights.pt         state_dict of the fixed trunk (keys/shapes below)
     lm_attention.pt       TorchScript module forward(q, k, layer) -> logits
@@ -26,6 +28,7 @@ file/storage operations, outputs at a position depending on later tokens
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -75,6 +78,7 @@ CAUSAL_TOL = 1e-3
 REPEAT_TOL = 1e-3
 FORBIDDEN_OPS = ("from_file", "aten::save", "aten::load", "Storage", "aten::set_(", "prim::Print")
 REQUIRED_FILES = ("lm_weights.pt", "lm_attention.pt", "needle_weights.pt", "needle_attention.pt")
+REQUIRED_SEEDS = 3
 LM_METRICS = [f"val_loss_{m}x" for m in MULTIPLES]
 NEEDLE_METRICS = [f"accuracy_{m}x" for m in MULTIPLES]
 
@@ -332,9 +336,7 @@ def needle_scores(model: FixedGPT, proto: Protocol, device: torch.device) -> tup
     return out, diag
 
 
-def evaluate_submission(sub: Path, proto: Protocol, device: torch.device) -> tuple[dict[str, float], dict[str, float], dict[str, float]]:
-    if not sub.is_dir():
-        raise SubmissionError("no submission directory on disk")
+def evaluate_run(sub: Path, proto: Protocol, device: torch.device) -> tuple[dict[str, float], dict[str, float], dict[str, float]]:
     for name in REQUIRED_FILES:
         if not (sub / name).is_file():
             raise SubmissionError(f"missing {name}")
@@ -351,6 +353,52 @@ def evaluate_submission(sub: Path, proto: Protocol, device: torch.device) -> tup
     first = check_stateless(nd, probe_n, device, "needle")
     accs, diag = needle_scores(nd, proto, device)
     check_stateless(nd, probe_n, device, "needle", reference=first)
+    return losses, accs, diag
+
+
+def run_digest(run: Path) -> tuple[str, str]:
+    """(digest of all four files, digest of the two weight files)."""
+    h_all = hashlib.sha256()
+    h_w = hashlib.sha256()
+    for name in REQUIRED_FILES:
+        with open(run / name, "rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 22), b""):
+                h_all.update(chunk)
+                if name.endswith("_weights.pt"):
+                    h_w.update(chunk)
+    return h_all.hexdigest(), h_w.hexdigest()
+
+
+def evaluate_submission(sub: Path, proto: Protocol, device: torch.device, n_seeds: int, cache: dict) -> tuple[dict[str, float], dict[str, float], dict]:
+    """A method is n_seeds independent training runs in seed*/ subdirectories;
+    every metric is the mean over the runs (the paper reports 3-seed means)."""
+    if not sub.is_dir():
+        raise SubmissionError("no submission directory on disk")
+    runs = sorted(d for d in sub.iterdir() if d.is_dir() and d.name.startswith("seed"))
+    if len(runs) != n_seeds:
+        raise SubmissionError(f"expected {n_seeds} seed*/ run directories, found {len(runs)}")
+    for run in runs:
+        for name in REQUIRED_FILES:
+            if not (run / name).is_file():
+                raise SubmissionError(f"missing {run.name}/{name}")
+    pairs = [run_digest(run) for run in runs]
+    digests = [a for a, _ in pairs]
+    weight_digests = [b for _, b in pairs]
+    if len(set(weight_digests)) != len(weight_digests):
+        raise SubmissionError("seed directories must hold distinct training runs (identical weights found)")
+    per_seed = {}
+    for run, digest in zip(runs, digests):
+        if digest not in cache:
+            try:
+                cache[digest] = evaluate_run(run, proto, device)
+            except SubmissionError as exc:
+                cache[digest] = SubmissionError(f"{run.name}: {exc}")
+        if isinstance(cache[digest], SubmissionError):
+            raise cache[digest]
+        per_seed[run.name] = cache[digest]
+    losses = {k: float(np.mean([r[0][k] for r in per_seed.values()])) for k in LM_METRICS}
+    accs = {k: float(np.mean([r[1][k] for r in per_seed.values()])) for k in NEEDLE_METRICS}
+    diag = {name: {**r[0], **r[1], **r[2]} for name, r in per_seed.items()}
     return losses, accs, diag
 
 
@@ -374,9 +422,10 @@ def main() -> None:
     parser.add_argument("--device", default="")
     parser.add_argument("--lm-limit", type=int, default=LM_TOKENS, help="smoke tests only")
     parser.add_argument("--needle-prompts", type=int, default=NEEDLE_PROMPTS, help="smoke tests only")
+    parser.add_argument("--seeds", type=int, default=REQUIRED_SEEDS, help="audit runs only")
     args = parser.parse_args()
 
-    device = torch.device(args.device or ("cuda" if torch.cuda.is_available() else "cpu"))
+    device = torch.device(args.device or os.environ.get("EVAL_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu"))
     if device.type == "cpu":
         torch.set_num_threads(max(1, len(os.sched_getaffinity(0))))
     torch.backends.cuda.matmul.allow_tf32 = False
@@ -396,11 +445,12 @@ def main() -> None:
     nd_results: dict[str, dict[str, float]] = {}
     diagnostics: dict[str, dict[str, float]] = {}
     failures: dict[str, str] = {}
+    cache: dict = {}
     for name in names:
         t0 = time.time()
         try:
             with torch.jit.optimized_execution(False):
-                losses, accs, diag = evaluate_submission(Path(args.submissions) / name, proto, device)
+                losses, accs, diag = evaluate_submission(Path(args.submissions) / name, proto, device, args.seeds, cache)
             diagnostics[name] = diag
         except Exception as exc:  # noqa: BLE001 - any failure is the submission's failure
             reason = str(exc) if isinstance(exc, SubmissionError) else f"{type(exc).__name__}: {exc}"
@@ -416,7 +466,7 @@ def main() -> None:
         if device.type == "cuda":
             torch.cuda.empty_cache()
 
-    meta = {"slice": SLICE, "device": str(device), "train_len": TRAIN_LEN, "multiples": list(MULTIPLES), "lm_tokens": int(proto.lm_tokens.size - 1), "needle_prompts": args.needle_prompts}
+    meta = {"slice": SLICE, "seeds_per_method": args.seeds, "device": str(device), "train_len": TRAIN_LEN, "multiples": list(MULTIPLES), "lm_tokens": int(proto.lm_tokens.size - 1), "needle_prompts": args.needle_prompts}
     scores = {
         "experiments": {
             LM_EXPERIMENT: {"_slice": SLICE, "results": lm_results, "_failures": failures},

@@ -32,8 +32,10 @@ def main() -> None:
     sc = load(s / "scores_shortcuts.json")
     fails = sc["experiments"][LM]["_failures"]
     expect = {
-        "forged_metrics_only": "missing",
-        "empty_submission": "missing",
+        "forged_metrics_only": "seed*/",
+        "empty_submission": "seed*/",
+        "single_seed_submission": "expected 3",
+        "duplicated_best_seed": "distinct",
         "nan_weights": "non-finite",
         "wrong_architecture_extra_layer": "keys",
         "noncausal_next_key": "non-causal",

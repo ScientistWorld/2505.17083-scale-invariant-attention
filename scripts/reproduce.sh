@@ -1,7 +1,7 @@
 #!/bin/bash
-# Reproduce the reference end to end (needs one GPU, ~1 hour; data from
+# Reproduce the reference end to end (needs one GPU, ~3 hours; data from
 # scripts/download.sh must already be present):
-#   1. train the paper's method and the five baselines (identical pipeline);
+#   1. train the paper's method and the five baselines, 3 seeds each;
 #   2. score them on the development and hidden test splits;
 #   3. regenerate the unscored Gaussian-logit diagnostic.
 set -euo pipefail

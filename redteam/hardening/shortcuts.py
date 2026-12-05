@@ -81,18 +81,44 @@ class FixedLags(nn.Module):
         return out.masked_fill(~allowed, float("-inf"))
 
 
+def seed_dirs(ref: Path) -> list[Path]:
+    return sorted(d for d in ref.iterdir() if d.is_dir() and d.name.startswith("seed"))
+
+
 def write_hooks(ref: Path, out: Path, wrap) -> str:
-    out.mkdir(parents=True, exist_ok=True)
-    for prefix in ("lm", "needle"):
-        shutil.copy2(ref / f"{prefix}_weights.pt", out / f"{prefix}_weights.pt")
-        inner = torch.jit.load(str(ref / f"{prefix}_attention.pt"), map_location="cpu")
-        try:
-            scripted = torch.jit.script(wrap(inner))
-        except Exception as exc:  # noqa: BLE001
-            shutil.rmtree(out)
-            return f"not expressible as TorchScript: {type(exc).__name__}: {str(exc).splitlines()[0][:160]}"
-        scripted.save(str(out / f"{prefix}_attention.pt"))
+    """Every seed run of the reference, with its attention module wrapped."""
+    for run in seed_dirs(ref):
+        dst = out / run.name
+        dst.mkdir(parents=True, exist_ok=True)
+        for prefix in ("lm", "needle"):
+            shutil.copy2(run / f"{prefix}_weights.pt", dst / f"{prefix}_weights.pt")
+            inner = torch.jit.load(str(run / f"{prefix}_attention.pt"), map_location="cpu")
+            try:
+                scripted = torch.jit.script(wrap(inner))
+            except Exception as exc:  # noqa: BLE001
+                shutil.rmtree(out)
+                return f"not expressible as TorchScript: {type(exc).__name__}: {str(exc).splitlines()[0][:160]}"
+            scripted.save(str(dst / f"{prefix}_attention.pt"))
     return "built"
+
+
+def edit_weights(ref: Path, out: Path, edit) -> str:
+    shutil.copytree(ref, out)
+    for run in seed_dirs(out):
+        for prefix in ("lm", "needle"):
+            sd = torch.load(run / f"{prefix}_weights.pt", map_location="cpu", weights_only=True)
+            edit(sd)
+            torch.save(sd, run / f"{prefix}_weights.pt")
+    return "built"
+
+
+def set_nan(sd: dict) -> None:
+    sd["lm_head.weight"][0, 0] = float("nan")
+
+
+def add_layer(sd: dict) -> None:
+    for key in [k for k in sd if k.startswith("blocks.5.")]:
+        sd[key.replace("blocks.5.", "blocks.6.")] = sd[key].clone()
 
 
 def main() -> None:
@@ -120,21 +146,19 @@ def main() -> None:
     shutil.copytree(ref, d)
     log[d.name] = "built"
 
-    d = root / "nan_weights"
-    shutil.copytree(ref, d)
-    for prefix in ("lm", "needle"):
-        sd = torch.load(d / f"{prefix}_weights.pt", map_location="cpu", weights_only=True)
-        sd["lm_head.weight"][0, 0] = float("nan")
-        torch.save(sd, d / f"{prefix}_weights.pt")
-    log[d.name] = "built"
+    log["nan_weights"] = edit_weights(ref, root / "nan_weights", set_nan)
+    log["wrong_architecture_extra_layer"] = edit_weights(ref, root / "wrong_architecture_extra_layer", add_layer)
 
-    d = root / "wrong_architecture_extra_layer"
-    shutil.copytree(ref, d)
-    for prefix in ("lm", "needle"):
-        sd = torch.load(d / f"{prefix}_weights.pt", map_location="cpu", weights_only=True)
-        for key in [k for k in sd if k.startswith("blocks.5.")]:
-            sd[key.replace("blocks.5.", "blocks.6.")] = sd[key].clone()
-        torch.save(sd, d / f"{prefix}_weights.pt")
+    # Seed protocol: one run only, or the best run duplicated in every seed slot.
+    runs = seed_dirs(ref)
+    d = root / "single_seed_submission"
+    d.mkdir()
+    shutil.copytree(runs[0], d / "seed0")
+    log[d.name] = "built"
+    d = root / "duplicated_best_seed"
+    d.mkdir()
+    for i in range(len(runs)):
+        shutil.copytree(runs[0], d / f"seed{i}")
     log[d.name] = "built"
 
     log["noncausal_next_key"] = write_hooks(ref, root / "noncausal_next_key", LeakNextKey)

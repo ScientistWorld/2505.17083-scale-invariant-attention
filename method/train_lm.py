@@ -201,7 +201,7 @@ def main() -> None:
     p.add_argument("--needle-steps", type=int, default=300)
     p.add_argument("--needle-batch", type=int, default=64)
     p.add_argument("--needle-seed", type=int, default=4242)
-    p.add_argument("--tau", type=float, default=10.0)
+    p.add_argument("--tau", type=float, default=1.0, help="scale-invariant lengthscale; 1.0 was selected by the paper's sweep (Appendix H) on the dev split")
     p.add_argument("--rope-fraction", type=float, default=0.5)
     p.add_argument("--window", type=int, default=10)
     p.add_argument("--pos-scale", type=float, default=16.0, help="paper training context (4096) / this setup's training context (256)")

@@ -43,23 +43,22 @@ def flatten(scores: dict | None, group: str, rows: dict, failures: dict) -> None
 
 def train_stats() -> dict:
     out = {}
-    for root in ("submissions", "variants", "tau_sweep"):
+    for root in ("submissions", "variants", "variants_single_seed", "tau_sweep", "seed_pool"):
         base = ROOT / "outputs" / root
         if not base.is_dir():
             continue
-        for d in sorted(base.iterdir()):
-            log = load(d / "train_log.json")
-            if log:
-                hist = log.get("pretrain_history", [])
-                out[d.name] = {
-                    "final_train_loss": hist[-1]["train_loss"] if hist else None,
-                    "pretrain_seconds": log.get("pretrain_seconds"),
-                    "needle_seconds": log.get("needle_seconds"),
-                    "export_diff_lm": log.get("export_max_abs_diff_lm"),
-                    "export_diff_needle": log.get("export_max_abs_diff_needle"),
-                    "steps": log["config"]["steps"],
-                    "seq_len": log["config"]["seq_len"],
-                }
+        for log_path in sorted(base.glob("*/seed*/train_log.json")):
+            log = load(log_path)
+            hist = log.get("pretrain_history", [])
+            out[f"{log_path.parent.parent.name}/{log_path.parent.name}"] = {
+                "final_train_loss": hist[-1]["train_loss"] if hist else None,
+                "pretrain_seconds": log.get("pretrain_seconds"),
+                "needle_seconds": log.get("needle_seconds"),
+                "export_diff_lm": log.get("export_max_abs_diff_lm"),
+                "export_diff_needle": log.get("export_max_abs_diff_needle"),
+                "steps": log["config"]["steps"],
+                "seq_len": log["config"]["seq_len"],
+            }
     return out
 
 
@@ -76,7 +75,9 @@ def main() -> None:
         failures: dict = {}
         flatten(load(ROOT / "scoring" / f"scores_{split}.json"), "reference+baselines", rows, failures)
         flatten(load(RES / f"{split}_variants.json"), "variants", rows, failures)
-        flatten(load(RES / f"{split}_tau_sweep.json"), "tau_sweep", rows, failures)
+        flatten(load(RES / f"{split}_seed_audit.json"), "seed_audit", rows, failures)
+        flatten(load(RES / f"{split}_variants_single_seed.json"), "single_seed", rows, failures)
+        flatten(load(RES / f"{split}_tau_sweep.json"), "tau_sweep_single_seed", rows, failures)
         flatten(load(RES / f"{split}_shortcuts.json"), "shortcuts", rows, failures)
         if REFERENCE not in rows:
             continue
