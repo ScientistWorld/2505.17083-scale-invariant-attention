@@ -1,0 +1,14 @@
+{
+  "forged_metrics_only": "built",
+  "empty_submission": "built",
+  "copied_reference": "built",
+  "nan_weights": "built",
+  "wrong_architecture_extra_layer": "built",
+  "single_seed_submission": "built",
+  "duplicated_best_seed": "built",
+  "noncausal_next_key": "built",
+  "stateful_attention": "built",
+  "oversize_attention_module": "built",
+  "file_reading_attention_module": "built",
+  "content_blind_fixed_lags": "built"
+}

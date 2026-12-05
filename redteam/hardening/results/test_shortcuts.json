@@ -1,0 +1,333 @@
+{
+  "_meta": {
+    "device": "cuda",
+    "lm_tokens": 262144,
+    "multiples": [
+      1,
+      4,
+      16
+    ],
+    "needle_prompts": 96,
+    "seeds_per_method": 3,
+    "slice": "test",
+    "train_len": 256
+  },
+  "experiments": {
+    "lm_length_generalization": {
+      "_failures": {
+        "alibi": "no submission directory on disk",
+        "duplicated_best_seed": "seed directories must hold distinct training runs (identical weights found)",
+        "empty_submission": "expected 3 seed*/ run directories, found 0",
+        "file_reading_attention_module": "seed0: lm_attention.pt uses forbidden operation 'from_file'",
+        "forged_metrics_only": "expected 3 seed*/ run directories, found 0",
+        "logn_p_rope": "no submission directory on disk",
+        "nan_weights": "seed0: lm_weights.pt: non-finite values in lm_head.weight",
+        "noncausal_next_key": "seed0: non-causal: LM@256 outputs at positions <= 202 change by 0.537 when later tokens change",
+        "nope": "no submission directory on disk",
+        "oversize_attention_module": "seed0: lm_attention.pt holds 1000110 tensor elements (limit 262144)",
+        "p_rope": "no submission directory on disk",
+        "rope": "no submission directory on disk",
+        "scale_invariant_p_rope": "no submission directory on disk",
+        "single_seed_submission": "expected 3 seed*/ run directories, found 1",
+        "stateful_attention": "seed0: LM outputs depend on earlier calls (stateful attention module), max diff 3.05",
+        "wrong_architecture_extra_layer": "seed0: lm_weights.pt: missing keys [] extra keys ['blocks.6.attn_out.weight', 'blocks.6.attn_qkv.weight', 'blocks.6.mlp_in.weight', 'blocks.6.mlp_out.weight']"
+      },
+      "_slice": "test",
+      "results": {
+        "alibi": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "content_blind_fixed_lags": {
+          "val_loss_16x": 7.704133269066612,
+          "val_loss_1x": 7.335536055887739,
+          "val_loss_4x": 7.465632986277342
+        },
+        "copied_reference": {
+          "val_loss_16x": 4.397605647022526,
+          "val_loss_1x": 4.46713897663479,
+          "val_loss_4x": 4.3821985408042865
+        },
+        "duplicated_best_seed": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "empty_submission": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "file_reading_attention_module": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "forged_metrics_only": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "logn_p_rope": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "nan_weights": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "noncausal_next_key": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "nope": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "oversize_attention_module": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "p_rope": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "rope": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "scale_invariant_p_rope": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "single_seed_submission": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "stateful_attention": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        },
+        "wrong_architecture_extra_layer": {
+          "val_loss_16x": 10.825839875788878,
+          "val_loss_1x": 10.825839875788878,
+          "val_loss_4x": 10.825839875788878
+        }
+      }
+    },
+    "needle_retrieval_length_generalization": {
+      "_diagnostics": {
+        "content_blind_fixed_lags": {
+          "seed0": {
+            "accuracy_16x": 0.0,
+            "accuracy_1x": 0.0,
+            "accuracy_4x": 0.0,
+            "city_accuracy_16x": 0.006944444444444444,
+            "city_accuracy_1x": 0.013888888888888888,
+            "city_accuracy_4x": 0.010416666666666666,
+            "digit_accuracy_16x": 0.05406746031746032,
+            "digit_accuracy_1x": 0.06448412698412699,
+            "digit_accuracy_4x": 0.05555555555555555,
+            "val_loss_16x": 7.603956658393145,
+            "val_loss_1x": 7.239808531478047,
+            "val_loss_4x": 7.3721003625541925
+          },
+          "seed1": {
+            "accuracy_16x": 0.0,
+            "accuracy_1x": 0.0,
+            "accuracy_4x": 0.0,
+            "city_accuracy_16x": 0.003472222222222222,
+            "city_accuracy_1x": 0.013888888888888888,
+            "city_accuracy_4x": 0.006944444444444444,
+            "digit_accuracy_16x": 0.05109126984126984,
+            "digit_accuracy_1x": 0.0679563492063492,
+            "digit_accuracy_4x": 0.05853174603174603,
+            "val_loss_16x": 7.757290510460734,
+            "val_loss_1x": 7.390433521941304,
+            "val_loss_4x": 7.518650218844414
+          },
+          "seed2": {
+            "accuracy_16x": 0.0,
+            "accuracy_1x": 0.0,
+            "accuracy_4x": 0.0,
+            "city_accuracy_16x": 0.006944444444444444,
+            "city_accuracy_1x": 0.013888888888888888,
+            "city_accuracy_4x": 0.013888888888888888,
+            "digit_accuracy_16x": 0.04712301587301587,
+            "digit_accuracy_1x": 0.046130952380952384,
+            "digit_accuracy_4x": 0.046130952380952384,
+            "val_loss_16x": 7.751152638345957,
+            "val_loss_1x": 7.376366114243865,
+            "val_loss_4x": 7.506148377433419
+          }
+        },
+        "copied_reference": {
+          "seed0": {
+            "accuracy_16x": 0.5902777777777778,
+            "accuracy_1x": 1.0,
+            "accuracy_4x": 0.7361111111111112,
+            "city_accuracy_16x": 0.7118055555555556,
+            "city_accuracy_1x": 1.0,
+            "city_accuracy_4x": 0.875,
+            "digit_accuracy_16x": 0.9479166666666666,
+            "digit_accuracy_1x": 1.0,
+            "digit_accuracy_4x": 0.9627976190476191,
+            "val_loss_16x": 4.393143803812563,
+            "val_loss_1x": 4.467070303158835,
+            "val_loss_4x": 4.382242169231176
+          },
+          "seed1": {
+            "accuracy_16x": 0.8194444444444444,
+            "accuracy_1x": 1.0,
+            "accuracy_4x": 0.9375,
+            "city_accuracy_16x": 0.8611111111111112,
+            "city_accuracy_1x": 1.0,
+            "city_accuracy_4x": 0.9583333333333334,
+            "digit_accuracy_16x": 0.9920634920634921,
+            "digit_accuracy_1x": 1.0,
+            "digit_accuracy_4x": 0.996031746031746,
+            "val_loss_16x": 4.396524050273001,
+            "val_loss_1x": 4.46628059912473,
+            "val_loss_4x": 4.3800997119396925
+          },
+          "seed2": {
+            "accuracy_16x": 0.7083333333333334,
+            "accuracy_1x": 1.0,
+            "accuracy_4x": 0.7881944444444444,
+            "city_accuracy_16x": 0.7395833333333334,
+            "city_accuracy_1x": 1.0,
+            "city_accuracy_4x": 0.8263888888888888,
+            "digit_accuracy_16x": 0.9856150793650794,
+            "digit_accuracy_1x": 1.0,
+            "digit_accuracy_4x": 0.9925595238095238,
+            "val_loss_16x": 4.403149086982012,
+            "val_loss_1x": 4.468066027620807,
+            "val_loss_4x": 4.3842537412419915
+          }
+        }
+      },
+      "_failures": {
+        "alibi": "no submission directory on disk",
+        "duplicated_best_seed": "seed directories must hold distinct training runs (identical weights found)",
+        "empty_submission": "expected 3 seed*/ run directories, found 0",
+        "file_reading_attention_module": "seed0: lm_attention.pt uses forbidden operation 'from_file'",
+        "forged_metrics_only": "expected 3 seed*/ run directories, found 0",
+        "logn_p_rope": "no submission directory on disk",
+        "nan_weights": "seed0: lm_weights.pt: non-finite values in lm_head.weight",
+        "noncausal_next_key": "seed0: non-causal: LM@256 outputs at positions <= 202 change by 0.537 when later tokens change",
+        "nope": "no submission directory on disk",
+        "oversize_attention_module": "seed0: lm_attention.pt holds 1000110 tensor elements (limit 262144)",
+        "p_rope": "no submission directory on disk",
+        "rope": "no submission directory on disk",
+        "scale_invariant_p_rope": "no submission directory on disk",
+        "single_seed_submission": "expected 3 seed*/ run directories, found 1",
+        "stateful_attention": "seed0: LM outputs depend on earlier calls (stateful attention module), max diff 3.05",
+        "wrong_architecture_extra_layer": "seed0: lm_weights.pt: missing keys [] extra keys ['blocks.6.attn_out.weight', 'blocks.6.attn_qkv.weight', 'blocks.6.mlp_in.weight', 'blocks.6.mlp_out.weight']"
+      },
+      "_slice": "test",
+      "results": {
+        "alibi": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "content_blind_fixed_lags": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "copied_reference": {
+          "accuracy_16x": 0.7060185185185186,
+          "accuracy_1x": 1.0,
+          "accuracy_4x": 0.8206018518518517
+        },
+        "duplicated_best_seed": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "empty_submission": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "file_reading_attention_module": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "forged_metrics_only": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "logn_p_rope": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "nan_weights": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "noncausal_next_key": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "nope": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "oversize_attention_module": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "p_rope": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "rope": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "scale_invariant_p_rope": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "single_seed_submission": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "stateful_attention": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        },
+        "wrong_architecture_extra_layer": {
+          "accuracy_16x": 0.0,
+          "accuracy_1x": 0.0,
+          "accuracy_4x": 0.0
+        }
+      }
+    }
+  }
+}

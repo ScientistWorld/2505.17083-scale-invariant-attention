@@ -1,0 +1,5 @@
+[W1205 10:02:38.594074765 init.cpp:774] Warning: nvfuser is no longer supported in torch script, use _jit_set_nvfuser_enabled is deprecated and a no-op (function operator())
+[train] si_2x_training_tokens: {'val_loss_1x': 4.209578599470357, 'val_loss_4x': 4.113807348844905, 'val_loss_16x': 4.1321348594501615} {'accuracy_1x': 1.0, 'accuracy_4x': 0.923611111111111, 'accuracy_16x': 0.8761574074074074} (32s) ok
+[train] si_learned_tau_p_rope: {'val_loss_1x': 4.3817905623000115, 'val_loss_4x': 4.294176959743102, 'val_loss_16x': 4.3112392375866575} {'accuracy_1x': 1.0, 'accuracy_4x': 0.9120370370370371, 'accuracy_16x': 0.8182870370370371} (35s) ok
+[train] si_tau0.1_p_rope: {'val_loss_1x': 4.388581703106563, 'val_loss_4x': 4.297850561017792, 'val_loss_16x': 4.30550541728735} {'accuracy_1x': 1.0, 'accuracy_4x': 0.7060185185185186, 'accuracy_16x': 0.6284722222222222} (31s) ok
+wrote redteam/hardening/results/train_variants.json

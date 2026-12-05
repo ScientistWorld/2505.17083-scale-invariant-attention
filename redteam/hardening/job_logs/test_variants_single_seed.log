@@ -1,0 +1,9 @@
+[W1205 10:05:25.152650112 init.cpp:774] Warning: nvfuser is no longer supported in torch script, use _jit_set_nvfuser_enabled is deprecated and a no-op (function operator())
+[test] local_window10_p_rope: {'val_loss_1x': 4.715333928121254, 'val_loss_4x': 4.696221022866666, 'val_loss_16x': 4.691147914156318} {'accuracy_1x': 0.0, 'accuracy_4x': 0.0, 'accuracy_16x': 0.0} (10s) ok
+[test] p_rope_trained_at_1024: {'val_loss_1x': 4.476577076595277, 'val_loss_4x': 4.353508731350303, 'val_loss_16x': 4.892406634986401} {'accuracy_1x': 0.9895833333333334, 'accuracy_4x': 1.0, 'accuracy_16x': 0.2916666666666667} (9s) ok
+[test] scale_invariant_rope: {'val_loss_1x': 4.476520272670314, 'val_loss_4x': 4.406390476971865, 'val_loss_16x': 4.393179557286203} {'accuracy_1x': 0.9930555555555556, 'accuracy_4x': 0.1076388888888889, 'accuracy_16x': 0.0} (10s) ok
+[test] si_additive_only_p_rope: {'val_loss_1x': 4.548878135159612, 'val_loss_4x': 4.5017890045419335, 'val_loss_16x': 4.489685374312103} {'accuracy_1x': 1.0, 'accuracy_4x': 0.06944444444444445, 'accuracy_16x': 0.006944444444444444} (10s) ok
+[test] si_multiplicative_only_p_rope: {'val_loss_1x': 4.478080076398328, 'val_loss_4x': 5.68986807577312, 'val_loss_16x': 6.339268244802952} {'accuracy_1x': 1.0, 'accuracy_4x': 0.0, 'accuracy_16x': 0.0} (10s) ok
+[test] si_rope_fraction_0.25: {'val_loss_1x': 4.459993119118735, 'val_loss_4x': 4.405402501113713, 'val_loss_16x': 4.534971045330167} {'accuracy_1x': 1.0, 'accuracy_4x': 0.6423611111111112, 'accuracy_16x': 0.19444444444444445} (11s) ok
+[test] si_undertrained_375_steps: {'val_loss_1x': 5.426127517595887, 'val_loss_4x': 5.415293570607901, 'val_loss_16x': 5.437374172732234} {'accuracy_1x': 0.5763888888888888, 'accuracy_4x': 0.10069444444444445, 'accuracy_16x': 0.10069444444444445} (10s) ok
+wrote redteam/hardening/results/test_variants_single_seed.json

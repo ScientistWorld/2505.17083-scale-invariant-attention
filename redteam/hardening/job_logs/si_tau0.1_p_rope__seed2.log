@@ -1,0 +1,37 @@
+[si_tau0.1_p_rope/seed2] pretrain step 100/3000 loss 6.7717 (9s)
+[si_tau0.1_p_rope/seed2] pretrain step 200/3000 loss 5.9191 (18s)
+[si_tau0.1_p_rope/seed2] pretrain step 300/3000 loss 5.6553 (26s)
+[si_tau0.1_p_rope/seed2] pretrain step 400/3000 loss 5.4767 (35s)
+[si_tau0.1_p_rope/seed2] pretrain step 500/3000 loss 5.3201 (44s)
+[si_tau0.1_p_rope/seed2] pretrain step 600/3000 loss 5.2207 (53s)
+[si_tau0.1_p_rope/seed2] pretrain step 700/3000 loss 5.1288 (61s)
+[si_tau0.1_p_rope/seed2] pretrain step 800/3000 loss 5.0428 (70s)
+[si_tau0.1_p_rope/seed2] pretrain step 900/3000 loss 4.9773 (79s)
+[si_tau0.1_p_rope/seed2] pretrain step 1000/3000 loss 4.9109 (87s)
+[si_tau0.1_p_rope/seed2] pretrain step 1100/3000 loss 4.8983 (96s)
+[si_tau0.1_p_rope/seed2] pretrain step 1200/3000 loss 4.8401 (105s)
+[si_tau0.1_p_rope/seed2] pretrain step 1300/3000 loss 4.7976 (114s)
+[si_tau0.1_p_rope/seed2] pretrain step 1400/3000 loss 4.8019 (122s)
+[si_tau0.1_p_rope/seed2] pretrain step 1500/3000 loss 4.7529 (131s)
+[si_tau0.1_p_rope/seed2] pretrain step 1600/3000 loss 4.7176 (140s)
+[si_tau0.1_p_rope/seed2] pretrain step 1700/3000 loss 4.7129 (148s)
+[si_tau0.1_p_rope/seed2] pretrain step 1800/3000 loss 4.7053 (157s)
+[si_tau0.1_p_rope/seed2] pretrain step 1900/3000 loss 4.6830 (166s)
+[si_tau0.1_p_rope/seed2] pretrain step 2000/3000 loss 4.6269 (174s)
+[si_tau0.1_p_rope/seed2] pretrain step 2100/3000 loss 4.6475 (183s)
+[si_tau0.1_p_rope/seed2] pretrain step 2200/3000 loss 4.6105 (192s)
+[si_tau0.1_p_rope/seed2] pretrain step 2300/3000 loss 4.6092 (201s)
+[si_tau0.1_p_rope/seed2] pretrain step 2400/3000 loss 4.5510 (209s)
+[si_tau0.1_p_rope/seed2] pretrain step 2500/3000 loss 4.5198 (218s)
+[si_tau0.1_p_rope/seed2] pretrain step 2600/3000 loss 4.4985 (227s)
+[si_tau0.1_p_rope/seed2] pretrain step 2700/3000 loss 4.4506 (235s)
+[si_tau0.1_p_rope/seed2] pretrain step 2800/3000 loss 4.4302 (244s)
+[si_tau0.1_p_rope/seed2] pretrain step 2900/3000 loss 4.4025 (253s)
+[si_tau0.1_p_rope/seed2] pretrain step 3000/3000 loss 4.4030 (261s)
+[si_tau0.1_p_rope/seed2] needle step 50/300 loss 0.6132
+[si_tau0.1_p_rope/seed2] needle step 100/300 loss 0.0075
+[si_tau0.1_p_rope/seed2] needle step 150/300 loss 0.0267
+[si_tau0.1_p_rope/seed2] needle step 200/300 loss 0.0051
+[si_tau0.1_p_rope/seed2] needle step 250/300 loss 0.0007
+[si_tau0.1_p_rope/seed2] needle step 300/300 loss 0.0022
+[si_tau0.1_p_rope/seed2] wrote /home/user/outputs/variants/si_tau0.1_p_rope/seed2

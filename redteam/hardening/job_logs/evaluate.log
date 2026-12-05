@@ -1,0 +1,8 @@
+[W1205 10:08:58.630231683 init.cpp:774] Warning: nvfuser is no longer supported in torch script, use _jit_set_nvfuser_enabled is deprecated and a no-op (function operator())
+[train] alibi: {'val_loss_1x': 4.477477671190475, 'val_loss_4x': 4.455192442672948, 'val_loss_16x': 4.44989101216197} {'accuracy_1x': 0.8252314814814815, 'accuracy_4x': 0.0787037037037037, 'accuracy_16x': 0.020833333333333332} (27s) ok
+[train] logn_p_rope: {'val_loss_1x': 4.374839687719941, 'val_loss_4x': 4.330844099943836, 'val_loss_16x': 4.505127626781662} {'accuracy_1x': 1.0, 'accuracy_4x': 0.5868055555555556, 'accuracy_16x': 0.3703703703703704} (29s) ok
+[train] nope: {'val_loss_1x': 4.517612409700329, 'val_loss_4x': 5.69506211951375, 'val_loss_16x': 7.1241051244239015} {'accuracy_1x': 0.9953703703703703, 'accuracy_4x': 0.44328703703703703, 'accuracy_16x': 0.0011574074074074073} (23s) ok
+[train] p_rope: {'val_loss_1x': 4.377160121376316, 'val_loss_4x': 4.609032180160284, 'val_loss_16x': 5.520295792880158} {'accuracy_1x': 0.9965277777777777, 'accuracy_4x': 0.003472222222222222, 'accuracy_16x': 0.0} (26s) ok
+[train] rope: {'val_loss_1x': 4.385826769129683, 'val_loss_4x': 4.649287864565849, 'val_loss_16x': 5.606550386796395} {'accuracy_1x': 0.9988425925925926, 'accuracy_4x': 0.0, 'accuracy_16x': 0.0} (26s) ok
+[train] scale_invariant_p_rope: {'val_loss_1x': 4.380568374413997, 'val_loss_4x': 4.290109466761351, 'val_loss_16x': 4.304979805834591} {'accuracy_1x': 1.0, 'accuracy_4x': 0.8645833333333334, 'accuracy_16x': 0.701388888888889} (31s) ok
+wrote scoring/scores.json
