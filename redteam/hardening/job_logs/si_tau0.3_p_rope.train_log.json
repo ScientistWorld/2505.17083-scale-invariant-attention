@@ -1,0 +1,222 @@
+{
+  "config": {
+    "variant": "scale_invariant_p_rope",
+    "out_dir": "/home/user/outputs/tau_sweep/si_tau0.3_p_rope",
+    "name": "si_tau0.3_p_rope",
+    "seed": 0,
+    "steps": 3000,
+    "batch_size": 128,
+    "micro_batch": 64,
+    "seq_len": 256,
+    "needle_steps": 300,
+    "needle_batch": 64,
+    "needle_seed": 4242,
+    "tau": 0.3,
+    "rope_fraction": 0.5,
+    "window": 10,
+    "pos_scale": 16.0,
+    "lr_muon": 0.02,
+    "lr_embed": 0.3,
+    "lr_head": 0.002,
+    "lr_scalar": 0.002,
+    "log_every": 100,
+    "device": "cuda:1",
+    "force": false,
+    "needle_only": false
+  },
+  "model": {
+    "d_model": 384,
+    "n_layers": 6,
+    "n_heads": 6,
+    "vocab_size": 50304
+  },
+  "param_count": 49250304,
+  "pretrain_history": [
+    {
+      "step": 100,
+      "train_loss": 6.75661376953125,
+      "seconds": 16.439244270324707
+    },
+    {
+      "step": 200,
+      "train_loss": 5.900985107421875,
+      "seconds": 30.49708652496338
+    },
+    {
+      "step": 300,
+      "train_loss": 5.636087036132812,
+      "seconds": 45.407437801361084
+    },
+    {
+      "step": 400,
+      "train_loss": 5.460092163085937,
+      "seconds": 60.404927015304565
+    },
+    {
+      "step": 500,
+      "train_loss": 5.304853515625,
+      "seconds": 74.12552261352539
+    },
+    {
+      "step": 600,
+      "train_loss": 5.2052459716796875,
+      "seconds": 89.03161859512329
+    },
+    {
+      "step": 700,
+      "train_loss": 5.115132751464844,
+      "seconds": 107.04264211654663
+    },
+    {
+      "step": 800,
+      "train_loss": 5.032075500488281,
+      "seconds": 121.68298482894897
+    },
+    {
+      "step": 900,
+      "train_loss": 4.9665310668945315,
+      "seconds": 135.3136203289032
+    },
+    {
+      "step": 1000,
+      "train_loss": 4.902796325683593,
+      "seconds": 152.7875726222992
+    },
+    {
+      "step": 1100,
+      "train_loss": 4.890558166503906,
+      "seconds": 169.9565191268921
+    },
+    {
+      "step": 1200,
+      "train_loss": 4.833378601074219,
+      "seconds": 187.65413188934326
+    },
+    {
+      "step": 1300,
+      "train_loss": 4.791843566894531,
+      "seconds": 204.27735996246338
+    },
+    {
+      "step": 1400,
+      "train_loss": 4.7968994140625,
+      "seconds": 220.40871000289917
+    },
+    {
+      "step": 1500,
+      "train_loss": 4.746436462402344,
+      "seconds": 234.36592030525208
+    },
+    {
+      "step": 1600,
+      "train_loss": 4.711748046875,
+      "seconds": 248.52862334251404
+    },
+    {
+      "step": 1700,
+      "train_loss": 4.706953735351562,
+      "seconds": 267.53120613098145
+    },
+    {
+      "step": 1800,
+      "train_loss": 4.701019897460937,
+      "seconds": 286.49137449264526
+    },
+    {
+      "step": 1900,
+      "train_loss": 4.677130432128906,
+      "seconds": 305.11661529541016
+    },
+    {
+      "step": 2000,
+      "train_loss": 4.621985778808594,
+      "seconds": 323.27091574668884
+    },
+    {
+      "step": 2100,
+      "train_loss": 4.643165893554688,
+      "seconds": 341.4136881828308
+    },
+    {
+      "step": 2200,
+      "train_loss": 4.606351928710938,
+      "seconds": 360.4348692893982
+    },
+    {
+      "step": 2300,
+      "train_loss": 4.605061645507813,
+      "seconds": 377.7012176513672
+    },
+    {
+      "step": 2400,
+      "train_loss": 4.545534362792969,
+      "seconds": 392.9528305530548
+    },
+    {
+      "step": 2500,
+      "train_loss": 4.514423217773437,
+      "seconds": 410.9870364665985
+    },
+    {
+      "step": 2600,
+      "train_loss": 4.492482604980469,
+      "seconds": 430.0533974170685
+    },
+    {
+      "step": 2700,
+      "train_loss": 4.445487670898437,
+      "seconds": 449.03687167167664
+    },
+    {
+      "step": 2800,
+      "train_loss": 4.4246737670898435,
+      "seconds": 467.46097588539124
+    },
+    {
+      "step": 2900,
+      "train_loss": 4.397710876464844,
+      "seconds": 482.7310047149658
+    },
+    {
+      "step": 3000,
+      "train_loss": 4.397142944335937,
+      "seconds": 501.6742010116577
+    }
+  ],
+  "pretrain_seconds": 501.6742663383484,
+  "export_max_abs_diff_lm": 1.1771917343139648e-05,
+  "needle_history": [
+    {
+      "step": 50,
+      "response_loss": 0.5730102062225342,
+      "seconds": 4.210486888885498
+    },
+    {
+      "step": 100,
+      "response_loss": 0.00923690851777792,
+      "seconds": 8.425330638885498
+    },
+    {
+      "step": 150,
+      "response_loss": 0.002777507295832038,
+      "seconds": 12.632870435714722
+    },
+    {
+      "step": 200,
+      "response_loss": 0.0009015996474772692,
+      "seconds": 16.839077472686768
+    },
+    {
+      "step": 250,
+      "response_loss": 0.00025968361296691,
+      "seconds": 21.04615068435669
+    },
+    {
+      "step": 300,
+      "response_loss": 0.000172320767887868,
+      "seconds": 25.262821674346924
+    }
+  ],
+  "needle_seconds": 25.262895584106445,
+  "export_max_abs_diff_needle": 5.602836608886719e-06
+}

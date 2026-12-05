@@ -1,0 +1,222 @@
+{
+  "config": {
+    "variant": "nope",
+    "out_dir": "/home/user/outputs/submissions/nope",
+    "name": "nope",
+    "seed": 0,
+    "steps": 3000,
+    "batch_size": 128,
+    "micro_batch": 64,
+    "seq_len": 256,
+    "needle_steps": 300,
+    "needle_batch": 64,
+    "needle_seed": 4242,
+    "tau": 10.0,
+    "rope_fraction": 0.5,
+    "window": 10,
+    "pos_scale": 16.0,
+    "lr_muon": 0.02,
+    "lr_embed": 0.3,
+    "lr_head": 0.002,
+    "lr_scalar": 0.002,
+    "log_every": 100,
+    "device": "cuda:3",
+    "force": false,
+    "needle_only": false
+  },
+  "model": {
+    "d_model": 384,
+    "n_layers": 6,
+    "n_heads": 6,
+    "vocab_size": 50304
+  },
+  "param_count": 49250304,
+  "pretrain_history": [
+    {
+      "step": 100,
+      "train_loss": 6.857335205078125,
+      "seconds": 8.340084314346313
+    },
+    {
+      "step": 200,
+      "train_loss": 6.162993774414063,
+      "seconds": 16.30345606803894
+    },
+    {
+      "step": 300,
+      "train_loss": 5.936566162109375,
+      "seconds": 24.265880346298218
+    },
+    {
+      "step": 400,
+      "train_loss": 5.753748779296875,
+      "seconds": 32.22928428649902
+    },
+    {
+      "step": 500,
+      "train_loss": 5.56841552734375,
+      "seconds": 40.192126750946045
+    },
+    {
+      "step": 600,
+      "train_loss": 5.442064819335937,
+      "seconds": 48.156975507736206
+    },
+    {
+      "step": 700,
+      "train_loss": 5.33846435546875,
+      "seconds": 56.12212014198303
+    },
+    {
+      "step": 800,
+      "train_loss": 5.25214599609375,
+      "seconds": 64.08814978599548
+    },
+    {
+      "step": 900,
+      "train_loss": 5.184956665039063,
+      "seconds": 72.05367279052734
+    },
+    {
+      "step": 1000,
+      "train_loss": 5.117061157226562,
+      "seconds": 80.02030420303345
+    },
+    {
+      "step": 1100,
+      "train_loss": 5.10489501953125,
+      "seconds": 87.98562121391296
+    },
+    {
+      "step": 1200,
+      "train_loss": 5.045319519042969,
+      "seconds": 95.9516167640686
+    },
+    {
+      "step": 1300,
+      "train_loss": 4.999645080566406,
+      "seconds": 103.9170355796814
+    },
+    {
+      "step": 1400,
+      "train_loss": 4.989514770507813,
+      "seconds": 111.88415837287903
+    },
+    {
+      "step": 1500,
+      "train_loss": 4.928721008300781,
+      "seconds": 119.84999394416809
+    },
+    {
+      "step": 1600,
+      "train_loss": 4.882571411132813,
+      "seconds": 127.8169777393341
+    },
+    {
+      "step": 1700,
+      "train_loss": 4.873292846679687,
+      "seconds": 135.78322052955627
+    },
+    {
+      "step": 1800,
+      "train_loss": 4.861705932617188,
+      "seconds": 143.7508192062378
+    },
+    {
+      "step": 1900,
+      "train_loss": 4.830609741210938,
+      "seconds": 151.71734929084778
+    },
+    {
+      "step": 2000,
+      "train_loss": 4.770725708007813,
+      "seconds": 159.6846342086792
+    },
+    {
+      "step": 2100,
+      "train_loss": 4.78864990234375,
+      "seconds": 167.65073609352112
+    },
+    {
+      "step": 2200,
+      "train_loss": 4.74885009765625,
+      "seconds": 175.61765909194946
+    },
+    {
+      "step": 2300,
+      "train_loss": 4.7439501953125,
+      "seconds": 183.58365726470947
+    },
+    {
+      "step": 2400,
+      "train_loss": 4.682604370117187,
+      "seconds": 191.5523326396942
+    },
+    {
+      "step": 2500,
+      "train_loss": 4.6502377319335935,
+      "seconds": 199.51855897903442
+    },
+    {
+      "step": 2600,
+      "train_loss": 4.623973693847656,
+      "seconds": 207.48563766479492
+    },
+    {
+      "step": 2700,
+      "train_loss": 4.576892395019531,
+      "seconds": 215.45135831832886
+    },
+    {
+      "step": 2800,
+      "train_loss": 4.552061462402344,
+      "seconds": 223.4176914691925
+    },
+    {
+      "step": 2900,
+      "train_loss": 4.5239801025390625,
+      "seconds": 231.38356852531433
+    },
+    {
+      "step": 3000,
+      "train_loss": 4.524205932617187,
+      "seconds": 239.34997820854187
+    }
+  ],
+  "pretrain_seconds": 239.35002851486206,
+  "export_max_abs_diff_lm": 0.0,
+  "needle_history": [
+    {
+      "step": 50,
+      "response_loss": 0.7772362232208252,
+      "seconds": 2.316558361053467
+    },
+    {
+      "step": 100,
+      "response_loss": 0.03134622797369957,
+      "seconds": 4.635189533233643
+    },
+    {
+      "step": 150,
+      "response_loss": 0.04094793647527695,
+      "seconds": 6.9540674686431885
+    },
+    {
+      "step": 200,
+      "response_loss": 0.01250691618770361,
+      "seconds": 9.344287872314453
+    },
+    {
+      "step": 250,
+      "response_loss": 0.016581734642386436,
+      "seconds": 11.661121606826782
+    },
+    {
+      "step": 300,
+      "response_loss": 0.0031657731160521507,
+      "seconds": 13.977646112442017
+    }
+  ],
+  "needle_seconds": 13.977705955505371,
+  "export_max_abs_diff_needle": 0.0
+}

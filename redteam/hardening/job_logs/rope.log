@@ -1,0 +1,37 @@
+[rope] pretrain step 100/3000 loss 6.7844 (9s)
+[rope] pretrain step 200/3000 loss 5.8855 (17s)
+[rope] pretrain step 300/3000 loss 5.6010 (26s)
+[rope] pretrain step 400/3000 loss 5.4232 (34s)
+[rope] pretrain step 500/3000 loss 5.2754 (43s)
+[rope] pretrain step 600/3000 loss 5.1841 (51s)
+[rope] pretrain step 700/3000 loss 5.1043 (60s)
+[rope] pretrain step 800/3000 loss 5.0305 (68s)
+[rope] pretrain step 900/3000 loss 4.9723 (77s)
+[rope] pretrain step 1000/3000 loss 4.9073 (85s)
+[rope] pretrain step 1100/3000 loss 4.8953 (94s)
+[rope] pretrain step 1200/3000 loss 4.8352 (102s)
+[rope] pretrain step 1300/3000 loss 4.7964 (111s)
+[rope] pretrain step 1400/3000 loss 4.7979 (119s)
+[rope] pretrain step 1500/3000 loss 4.7456 (128s)
+[rope] pretrain step 1600/3000 loss 4.7109 (136s)
+[rope] pretrain step 1700/3000 loss 4.7082 (145s)
+[rope] pretrain step 1800/3000 loss 4.6999 (153s)
+[rope] pretrain step 1900/3000 loss 4.6768 (162s)
+[rope] pretrain step 2000/3000 loss 4.6222 (170s)
+[rope] pretrain step 2100/3000 loss 4.6425 (178s)
+[rope] pretrain step 2200/3000 loss 4.6052 (187s)
+[rope] pretrain step 2300/3000 loss 4.6049 (195s)
+[rope] pretrain step 2400/3000 loss 4.5454 (204s)
+[rope] pretrain step 2500/3000 loss 4.5143 (212s)
+[rope] pretrain step 2600/3000 loss 4.4902 (221s)
+[rope] pretrain step 2700/3000 loss 4.4439 (229s)
+[rope] pretrain step 2800/3000 loss 4.4209 (238s)
+[rope] pretrain step 2900/3000 loss 4.3945 (246s)
+[rope] pretrain step 3000/3000 loss 4.3946 (255s)
+[rope] needle step 50/300 loss 0.6988
+[rope] needle step 100/300 loss 0.0091
+[rope] needle step 150/300 loss 0.0047
+[rope] needle step 200/300 loss 0.0018
+[rope] needle step 250/300 loss 0.0002
+[rope] needle step 300/300 loss 0.0003
+[rope] wrote /home/user/outputs/submissions/rope

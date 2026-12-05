@@ -1,0 +1,37 @@
+[scale_invariant_p_rope_seed2] pretrain step 100/3000 loss 6.7518 (19s)
+[scale_invariant_p_rope_seed2] pretrain step 200/3000 loss 5.8865 (38s)
+[scale_invariant_p_rope_seed2] pretrain step 300/3000 loss 5.6202 (57s)
+[scale_invariant_p_rope_seed2] pretrain step 400/3000 loss 5.4464 (75s)
+[scale_invariant_p_rope_seed2] pretrain step 500/3000 loss 5.2913 (94s)
+[scale_invariant_p_rope_seed2] pretrain step 600/3000 loss 5.1923 (113s)
+[scale_invariant_p_rope_seed2] pretrain step 700/3000 loss 5.1032 (130s)
+[scale_invariant_p_rope_seed2] pretrain step 800/3000 loss 5.0232 (144s)
+[scale_invariant_p_rope_seed2] pretrain step 900/3000 loss 4.9614 (159s)
+[scale_invariant_p_rope_seed2] pretrain step 1000/3000 loss 4.9003 (174s)
+[scale_invariant_p_rope_seed2] pretrain step 1100/3000 loss 4.8941 (189s)
+[scale_invariant_p_rope_seed2] pretrain step 1200/3000 loss 4.8346 (204s)
+[scale_invariant_p_rope_seed2] pretrain step 1300/3000 loss 4.7953 (219s)
+[scale_invariant_p_rope_seed2] pretrain step 1400/3000 loss 4.7996 (234s)
+[scale_invariant_p_rope_seed2] pretrain step 1500/3000 loss 4.7493 (252s)
+[scale_invariant_p_rope_seed2] pretrain step 1600/3000 loss 4.7142 (270s)
+[scale_invariant_p_rope_seed2] pretrain step 1700/3000 loss 4.7101 (289s)
+[scale_invariant_p_rope_seed2] pretrain step 1800/3000 loss 4.7021 (308s)
+[scale_invariant_p_rope_seed2] pretrain step 1900/3000 loss 4.6782 (327s)
+[scale_invariant_p_rope_seed2] pretrain step 2000/3000 loss 4.6225 (340s)
+[scale_invariant_p_rope_seed2] pretrain step 2100/3000 loss 4.6435 (355s)
+[scale_invariant_p_rope_seed2] pretrain step 2200/3000 loss 4.6064 (374s)
+[scale_invariant_p_rope_seed2] pretrain step 2300/3000 loss 4.6042 (393s)
+[scale_invariant_p_rope_seed2] pretrain step 2400/3000 loss 4.5457 (410s)
+[scale_invariant_p_rope_seed2] pretrain step 2500/3000 loss 4.5142 (424s)
+[scale_invariant_p_rope_seed2] pretrain step 2600/3000 loss 4.4915 (439s)
+[scale_invariant_p_rope_seed2] pretrain step 2700/3000 loss 4.4444 (457s)
+[scale_invariant_p_rope_seed2] pretrain step 2800/3000 loss 4.4230 (474s)
+[scale_invariant_p_rope_seed2] pretrain step 2900/3000 loss 4.3958 (493s)
+[scale_invariant_p_rope_seed2] pretrain step 3000/3000 loss 4.3961 (512s)
+[scale_invariant_p_rope_seed2] needle step 50/300 loss 0.7020
+[scale_invariant_p_rope_seed2] needle step 100/300 loss 0.0145
+[scale_invariant_p_rope_seed2] needle step 150/300 loss 0.0130
+[scale_invariant_p_rope_seed2] needle step 200/300 loss 0.0044
+[scale_invariant_p_rope_seed2] needle step 250/300 loss 0.0088
+[scale_invariant_p_rope_seed2] needle step 300/300 loss 0.0003
+[scale_invariant_p_rope_seed2] wrote /home/user/outputs/variants/scale_invariant_p_rope_seed2

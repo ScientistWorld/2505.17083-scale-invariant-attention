@@ -1,0 +1,92 @@
+{
+  "config": {
+    "variant": "scale_invariant_p_rope",
+    "out_dir": "/home/user/outputs/variants/si_undertrained_375_steps",
+    "name": "si_undertrained_375_steps",
+    "seed": 0,
+    "steps": 375,
+    "batch_size": 128,
+    "micro_batch": 64,
+    "seq_len": 256,
+    "needle_steps": 300,
+    "needle_batch": 64,
+    "needle_seed": 4242,
+    "tau": 1.0,
+    "rope_fraction": 0.5,
+    "window": 10,
+    "pos_scale": 16.0,
+    "lr_muon": 0.02,
+    "lr_embed": 0.3,
+    "lr_head": 0.002,
+    "lr_scalar": 0.002,
+    "log_every": 100,
+    "device": "cuda:2",
+    "force": false,
+    "needle_only": false
+  },
+  "model": {
+    "d_model": 384,
+    "n_layers": 6,
+    "n_heads": 6,
+    "vocab_size": 50304
+  },
+  "param_count": 49250304,
+  "pretrain_history": [
+    {
+      "step": 100,
+      "train_loss": 6.74815185546875,
+      "seconds": 9.106491804122925
+    },
+    {
+      "step": 200,
+      "train_loss": 5.884608154296875,
+      "seconds": 17.81884217262268
+    },
+    {
+      "step": 300,
+      "train_loss": 5.6174072265625,
+      "seconds": 26.528958797454834
+    },
+    {
+      "step": 375,
+      "train_loss": 5.419333902994792,
+      "seconds": 33.06416296958923
+    }
+  ],
+  "pretrain_seconds": 33.06422472000122,
+  "export_max_abs_diff_lm": 2.384185791015625e-06,
+  "needle_history": [
+    {
+      "step": 50,
+      "response_loss": 2.1148130893707275,
+      "seconds": 2.5301778316497803
+    },
+    {
+      "step": 100,
+      "response_loss": 1.8696348667144775,
+      "seconds": 5.054672479629517
+    },
+    {
+      "step": 150,
+      "response_loss": 0.4898637533187866,
+      "seconds": 7.582368612289429
+    },
+    {
+      "step": 200,
+      "response_loss": 0.4443207383155823,
+      "seconds": 10.106429100036621
+    },
+    {
+      "step": 250,
+      "response_loss": 0.33801254630088806,
+      "seconds": 12.632730484008789
+    },
+    {
+      "step": 300,
+      "response_loss": 0.2753589451313019,
+      "seconds": 15.164374828338623
+    }
+  ],
+  "needle_seconds": 15.164430379867554,
+  "export_max_abs_diff_needle": 2.5033950805664062e-06
+}

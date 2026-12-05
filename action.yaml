@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Hardening job: smoke test of new evaluator gates, then train reference (scale-invariant p-RoPE), 5 baselines and 13 audit variants on FineWeb (train 256 tokens, eval 1x/4x/16x LM loss + needle retrieval), score dev/test splits, build+score shortcuts, summarize."
+notes: "Hardening run 2: positional length constants scaled to the paper's 4k regime (p-RoPE base 64, RoPE base 625, ALiBi slopes x16 at 256-token training), tau chosen by the paper's sweep on the dev split, deterministic training; retrain reference + 5 baselines + audit variants, score dev/test, shortcuts, summary."
