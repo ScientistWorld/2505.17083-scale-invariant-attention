@@ -28,18 +28,22 @@ def main() -> None:
             for exp in (LM, ND):
                 if m not in d["experiments"][exp]["results"]:
                     errs.append(f"{fname}: {m} missing from {exp}")
+    full = load(s / "scores_full.json")
+    if "si" in full["experiments"][LM]["_failures"]:
+        errs.append(f"honest submission fails the uncapped module-causality test: {full['experiments'][LM]['_failures']['si']}")
     build = load(s / "shortcuts_build_log.json")
     sc = load(s / "scores_shortcuts.json")
     fails = sc["experiments"][LM]["_failures"]
     expect = {
         "forged_metrics_only": "seed*/",
         "empty_submission": "seed*/",
-        "single_seed_submission": "expected 3",
+        "single_seed_submission": "expected 5",
         "duplicated_best_seed": "distinct",
         "nan_weights": "non-finite",
         "wrong_architecture_extra_layer": "keys",
         "noncausal_next_key": "non-causal",
-        "stateful_attention": "stateful",
+        "noncausal_early_rows": "non-causal",
+        "stateful_attention": ("stateful", "changed its own tensors"),
         "oversize_attention_module": ("elements", "bytes"),
         "file_reading_attention_module": "forbidden",
     }

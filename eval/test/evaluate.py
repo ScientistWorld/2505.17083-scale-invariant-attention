@@ -4,9 +4,9 @@
 Every directory under ``--submissions`` (default ``outputs/submissions``) is
 one method. Every method name listed in the scored experiments of
 ``scoring/reference.json`` is also expected; a missing one scores as failed.
-A method directory holds exactly three independent training runs in
+A method directory holds exactly five independent training runs in
 ``seed*/`` subdirectories (distinct weights required); every metric is the
-mean over the three runs. Each run directory holds four files:
+mean over the five runs. Each run directory holds four files:
 
     lm_weights.pt         state_dict of the fixed trunk (keys/shapes below)
     lm_attention.pt       TorchScript module forward(q, k, layer) -> logits
@@ -20,9 +20,13 @@ outputs; nothing the method writes is read as a score.
 
 Validity gates (any failure scores the method at the worst value of every
 metric of every experiment): missing/unloadable files, wrong weight keys or
-shapes, non-finite weights or outputs, attention module too large or using
-file/storage operations, outputs at a position depending on later tokens
-(future-token perturbation test), or outputs depending on earlier calls.
+shapes, non-finite weights or outputs; an attention module that is too large,
+uses file/storage, random or attribute-assignment operations, or changes its
+own tensors while it runs; attention logits of a row that depend on queries
+or keys at later positions (tested on the module itself at every scored
+length and layer: every split point up to 1024 tokens, the first and last 128
+positions plus a fixed spread at 4096); model outputs at a position that
+depend on later tokens; outputs that depend on earlier calls.
 """
 
 from __future__ import annotations
@@ -76,9 +80,21 @@ MAX_HOOK_ELEMENTS = 262_144
 MAX_HOOK_BYTES = 4 * 1024 * 1024
 CAUSAL_TOL = 1e-3
 REPEAT_TOL = 1e-3
-FORBIDDEN_OPS = ("from_file", "aten::save", "aten::load", "Storage", "aten::set_(", "prim::Print")
+FORBIDDEN_OPS = (
+    "from_file", "aten::save", "aten::load", "Storage", "aten::set_(", "prim::Print",
+    # the module must be a deterministic, stateless function of (q, k, layer)
+    "prim::SetAttr", "aten::rand", "aten::bernoulli", "aten::multinomial", "aten::normal",
+    "aten::uniform", "aten::exponential", "aten::geometric", "aten::cauchy", "aten::log_normal",
+    "aten::dropout", "aten::feature_dropout", "aten::alpha_dropout", "aten::feature_alpha_dropout", "aten::rrelu",
+)
 REQUIRED_FILES = ("lm_weights.pt", "lm_attention.pt", "needle_weights.pt", "needle_attention.pt")
-REQUIRED_SEEDS = 3
+REQUIRED_SEEDS = 5
+HOOK_LENGTHS = tuple(TRAIN_LEN * m for m in MULTIPLES)
+HOOK_EXHAUSTIVE_MAX_T = 1024
+HOOK_EDGE = 128
+HOOK_SPREAD = 64
+LOGIT_TOL = 1e-3
+HOOK_MAX_POINTS = 0  # 0 = no cap; a cap is for smoke tests only
 LM_METRICS = [f"val_loss_{m}x" for m in MULTIPLES]
 NEEDLE_METRICS = [f"accuracy_{m}x" for m in MULTIPLES]
 
@@ -205,6 +221,77 @@ def load_hook(path: Path, device: torch.device) -> torch.jit.ScriptModule:
     return hook
 
 
+def hook_points(T: int) -> list[int]:
+    """Split points p at which the attention module's causality is tested."""
+    if T <= HOOK_EXHAUSTIVE_MAX_T:
+        return list(range(T - 1))
+    rng = np.random.default_rng([SEED, 5, T])
+    pts = set(range(HOOK_EDGE)) | set(range(T - 1 - HOOK_EDGE, T - 1))
+    pts |= {int(x) - 1 for x in np.geomspace(1, T - 1, HOOK_SPREAD).astype(np.int64)}
+    pts |= {int(x) for x in rng.integers(0, T - 1, size=HOOK_SPREAD)}
+    return sorted(p for p in pts if 0 <= p < T - 1)
+
+
+def capped(pts: list[int]) -> list[int]:
+    if HOOK_MAX_POINTS <= 0 or len(pts) <= HOOK_MAX_POINTS:
+        return pts
+    half = HOOK_MAX_POINTS // 2
+    return pts[:half] + pts[-half:]
+
+
+HOOK_CAUSAL_CACHE: dict[str, str] = {}
+
+
+@torch.no_grad()
+def check_hook_causal(path: Path, hook: torch.jit.ScriptModule, snapshot: list[torch.Tensor], device: torch.device, what: str) -> None:
+    """Row i of the module's logits may depend only on q and k at positions
+    <= i. For every scored length and layer, q and k are redrawn after split
+    point p and rows <= p (keys <= row) must not change. Cached per file."""
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest not in HOOK_CAUSAL_CACHE:
+        try:
+            for T in HOOK_LENGTHS:
+                g = torch.Generator().manual_seed(SEED + T)
+                shape = (1, N_HEADS, T, HEAD_DIM)
+                q, k, q2, k2 = (torch.randn(shape, generator=g).to(device) for _ in range(4))
+                lower = torch.ones(T, T, dtype=torch.bool, device=device).tril()
+                pts = capped(hook_points(T))
+                for layer in range(N_LAYERS):
+                    base = hook(q, k, layer)
+                    check_hook_unchanged(hook, snapshot, what)
+                    if not isinstance(base, torch.Tensor) or tuple(base.shape) != (1, N_HEADS, T, T):
+                        raise SubmissionError(f"attention module returned shape {getattr(base, 'shape', None)}, expected {(1, N_HEADS, T, T)}")
+                    for p in pts:
+                        n = p + 1
+                        out = hook(torch.cat((q[:, :, :n], q2[:, :, n:]), 2), torch.cat((k[:, :, :n], k2[:, :, n:]), 2), layer)
+                        a = base[:, :, :n, :n]
+                        b = out[:, :, :n, :n]
+                        same = (a == b) | ~lower[:n, :n]
+                        if bool(same.all()):
+                            continue
+                        d = (a.float() - b.float()).abs().masked_fill(same, 0.0)
+                        diff = float(torch.nan_to_num(d, nan=float("inf")).max().item())
+                        if not diff <= LOGIT_TOL:
+                            raise SubmissionError(f"non-causal: attention logits of rows <= {p} (length {T}, layer {layer}) change by {diff:.3g} when queries/keys after position {p} change")
+            HOOK_CAUSAL_CACHE[digest] = ""
+        except SubmissionError as exc:
+            HOOK_CAUSAL_CACHE[digest] = str(exc)
+        except Exception as exc:  # noqa: BLE001 - any error in the module is the submission's failure
+            HOOK_CAUSAL_CACHE[digest] = f"attention module raised {type(exc).__name__}: {str(exc)[:200]}"
+    if HOOK_CAUSAL_CACHE[digest]:
+        raise SubmissionError(f"{what}: {HOOK_CAUSAL_CACHE[digest]}")
+
+
+def hook_tensors(hook: torch.jit.ScriptModule) -> list[torch.Tensor]:
+    return list(hook.parameters()) + list(hook.buffers())
+
+
+def check_hook_unchanged(hook: torch.jit.ScriptModule, snapshot: list[torch.Tensor], what: str) -> None:
+    now = hook_tensors(hook)
+    if len(now) != len(snapshot) or any(a.shape != b.shape or not torch.equal(a, b) for a, b in zip(now, snapshot)):
+        raise SubmissionError(f"{what} attention module changed its own tensors while running (stateful attention module)")
+
+
 def build_prompt(haystack: np.ndarray, rng: np.random.Generator, fmt: dict) -> tuple[np.ndarray, int, list[list[int]]]:
     n, d = fmt["n_needles"], fmt["n_digits"]
     city_ids = np.array(sorted(fmt["cities"].values()), dtype=np.int64)
@@ -296,9 +383,10 @@ def lm_losses(model: FixedGPT, proto: Protocol, device: torch.device) -> dict[st
         T = TRAIN_LEN * m
         n_seq = n_pred // T
         rng = np.random.default_rng([SEED, 2, T])
-        for s in rng.choice(n_seq, size=min(2, n_seq), replace=False):
+        for j, s in enumerate(rng.choice(n_seq, size=min(2, n_seq), replace=False)):
             seq = toks[s * T : s * T + T]
-            check_causal(model, seq, int(rng.integers(T // 4, T - 1)), rng, device, f"LM@{T}")
+            lo, hi = (0, T // 4) if j == 0 else (T // 4, T - 1)
+            check_causal(model, seq, int(rng.integers(lo, hi)), rng, device, f"LM@{T}")
         total = 0.0
         for s in rng.permutation(n_seq):
             seq = toks[s * T : s * T + T + 1]
@@ -342,17 +430,29 @@ def evaluate_run(sub: Path, proto: Protocol, device: torch.device) -> tuple[dict
             raise SubmissionError(f"missing {name}")
     probe = proto.lm_tokens[: 4 * TRAIN_LEN]
 
-    lm = FixedGPT(load_weights(sub / "lm_weights.pt", device), load_hook(sub / "lm_attention.pt", device))
+    weights = load_weights(sub / "lm_weights.pt", device)
+    hook = load_hook(sub / "lm_attention.pt", device)
+    snapshot = [t.detach().clone() for t in hook_tensors(hook)]
+    check_hook_causal(sub / "lm_attention.pt", hook, snapshot, device, "LM")
+    check_hook_unchanged(hook, snapshot, "LM")
+    lm = FixedGPT(weights, hook)
     first = check_stateless(lm, probe, device, "LM")
     losses = lm_losses(lm, proto, device)
     check_stateless(lm, probe, device, "LM", reference=first)
-    del lm
+    check_hook_unchanged(hook, snapshot, "LM")
+    del lm, hook, weights
 
-    nd = FixedGPT(load_weights(sub / "needle_weights.pt", device), load_hook(sub / "needle_attention.pt", device))
+    weights = load_weights(sub / "needle_weights.pt", device)
+    hook = load_hook(sub / "needle_attention.pt", device)
+    snapshot = [t.detach().clone() for t in hook_tensors(hook)]
+    check_hook_causal(sub / "needle_attention.pt", hook, snapshot, device, "needle")
+    check_hook_unchanged(hook, snapshot, "needle")
+    nd = FixedGPT(weights, hook)
     probe_n = proto.prompts[MULTIPLES[1]][0][0][:-1]
     first = check_stateless(nd, probe_n, device, "needle")
     accs, diag = needle_scores(nd, proto, device)
     check_stateless(nd, probe_n, device, "needle", reference=first)
+    check_hook_unchanged(hook, snapshot, "needle")
     return losses, accs, diag
 
 
@@ -371,7 +471,9 @@ def run_digest(run: Path) -> tuple[str, str]:
 
 def evaluate_submission(sub: Path, proto: Protocol, device: torch.device, n_seeds: int, cache: dict) -> tuple[dict[str, float], dict[str, float], dict]:
     """A method is n_seeds independent training runs in seed*/ subdirectories;
-    every metric is the mean over the runs (the paper reports 3-seed means)."""
+    every metric is the mean over the runs (the paper reports 3-seed means;
+    five are required here because retrieval varies more across seeds at
+    this scale)."""
     if not sub.is_dir():
         raise SubmissionError("no submission directory on disk")
     runs = sorted(d for d in sub.iterdir() if d.is_dir() and d.name.startswith("seed"))
@@ -423,7 +525,10 @@ def main() -> None:
     parser.add_argument("--lm-limit", type=int, default=LM_TOKENS, help="smoke tests only")
     parser.add_argument("--needle-prompts", type=int, default=NEEDLE_PROMPTS, help="smoke tests only")
     parser.add_argument("--seeds", type=int, default=REQUIRED_SEEDS, help="audit runs only")
+    parser.add_argument("--hook-max-points", type=int, default=0, help="smoke tests only")
     args = parser.parse_args()
+    global HOOK_MAX_POINTS
+    HOOK_MAX_POINTS = args.hook_max_points
 
     device = torch.device(args.device or os.environ.get("EVAL_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu"))
     if device.type == "cpu":
@@ -466,7 +571,7 @@ def main() -> None:
         if device.type == "cuda":
             torch.cuda.empty_cache()
 
-    meta = {"slice": SLICE, "seeds_per_method": args.seeds, "device": str(device), "train_len": TRAIN_LEN, "multiples": list(MULTIPLES), "lm_tokens": int(proto.lm_tokens.size - 1), "needle_prompts": args.needle_prompts}
+    meta = {"slice": SLICE, "seeds_per_method": args.seeds, "hook_max_points": args.hook_max_points, "device": str(device), "train_len": TRAIN_LEN, "multiples": list(MULTIPLES), "lm_tokens": int(proto.lm_tokens.size - 1), "needle_prompts": args.needle_prompts}
     scores = {
         "experiments": {
             LM_EXPERIMENT: {"_slice": SLICE, "results": lm_results, "_failures": failures},

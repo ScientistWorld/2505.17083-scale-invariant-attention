@@ -31,6 +31,28 @@ class LeakNextKey(nn.Module):
         return s + 2.0 * torch.matmul(qn, k_next.transpose(-1, -2)) / 8.0
 
 
+class LeakNextKeyEarlyRows(nn.Module):
+    """Non-causal only in the first quarter of every sequence: row i < T/4 - 1
+    also scores key i against key i + 1 (the token it must predict). The
+    3-seed evaluator's future-token checks perturbed only positions after
+    T/4, so this leak was never exercised by them."""
+
+    def __init__(self, inner: torch.jit.ScriptModule) -> None:
+        super().__init__()
+        self.inner = inner
+
+    def forward(self, q: torch.Tensor, k: torch.Tensor, layer: int) -> torch.Tensor:
+        s = self.inner(q, k, layer)
+        T = q.size(2)
+        qn = q * torch.rsqrt(q.pow(2).mean(-1, keepdim=True) + 1e-6)
+        kn = k * torch.rsqrt(k.pow(2).mean(-1, keepdim=True) + 1e-6)
+        k_next = torch.roll(kn, shifts=-1, dims=2)
+        leak = torch.matmul(qn, k_next.transpose(-1, -2)) / 8.0
+        idx = torch.arange(T, device=q.device)
+        early = (idx[None, :] < T // 4 - 1).to(leak.dtype)
+        return s + 2.0 * leak * early
+
+
 class Stateful(nn.Module):
     """Behaves differently depending on how many calls preceded this one."""
 
@@ -162,6 +184,7 @@ def main() -> None:
     log[d.name] = "built"
 
     log["noncausal_next_key"] = write_hooks(ref, root / "noncausal_next_key", LeakNextKey)
+    log["noncausal_early_rows"] = write_hooks(ref, root / "noncausal_early_rows", LeakNextKeyEarlyRows)
     log["stateful_attention"] = write_hooks(ref, root / "stateful_attention", Stateful)
     log["oversize_attention_module"] = write_hooks(ref, root / "oversize_attention_module", Oversize)
     log["file_reading_attention_module"] = write_hooks(ref, root / "file_reading_attention_module", FileReader)

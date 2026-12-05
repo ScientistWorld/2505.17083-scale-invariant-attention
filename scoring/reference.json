@@ -1,7 +1,7 @@
 {
   "experiments": {
     "lm_length_generalization": {
-      "description": "Scaled analogue of paper Table 1: a fixed GPT trunk (6 layers, width 384, 6 heads, GPT-2 vocabulary 50304) is pretrained from scratch on FineWeb at a 256-token context with a fixed data ordering, then validated on held-out FineWeb text at the training length (1x), 4x (1024) and 16x (4096). The paper's 4k->16k->64k (4x/16x) zero-shot extrapolation ratios are kept; model size, context lengths and token budget are scaled down (paper: 162M parameters, 4k context, 2.4B tokens). Results are this gym's reference runs; the paper's own numbers are under _paper_reported.",
+      "description": "Scaled analogue of paper Table 1: a fixed GPT trunk (6 layers, width 384, 6 heads, GPT-2 vocabulary 50304) is pretrained from scratch on FineWeb at a 256-token context with a fixed data ordering (3000 steps x 128 x 256 tokens), then validated on held-out FineWeb text at the training length (1x), 4x (1024) and 16x (4096). Every metric is the mean over five independently trained seeds. The paper's 4k->16k->64k (4x/16x) zero-shot extrapolation ratios are kept; model size, context lengths and token budget are scaled down (paper: 162M parameters, 4k context, 2.4B tokens, 3 seeds). Results are this gym's reference runs on the hidden test; the paper's own numbers are under _paper_reported.",
       "weight": 0.6,
       "primary_metric": "val_loss_16x",
       "metrics": {
@@ -61,7 +61,7 @@
       }
     },
     "needle_retrieval_length_generalization": {
-      "description": "Scaled analogue of paper Table 2: the pretrained model is fine-tuned for 300 steps on a 3-needle 'special magic <city> number' retrieval task at the 256-token training context, then evaluated with haystacks of held-out FineWeb text at 1x, 4x and 16x the training length. A needle counts only if its city and all seven digits are predicted exactly. Results are this gym's reference runs; the paper's own numbers are under _paper_reported.",
+      "description": "Scaled analogue of paper Table 2: each pretrained model is fine-tuned for 300 steps (batch 64) on a 3-needle 'special magic <city> number' retrieval task at the 256-token training context, then evaluated on 96 prompts (288 needles) per length with haystacks of held-out FineWeb text at 1x, 4x and 16x the training length. A needle counts only if its city and all seven digits are predicted exactly. Every metric is the mean over five independently trained seeds. Results are this gym's reference runs on the hidden test; the paper's own numbers are under _paper_reported.",
       "weight": 0.4,
       "primary_metric": "accuracy_16x",
       "metrics": {

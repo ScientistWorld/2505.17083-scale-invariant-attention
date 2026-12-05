@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 2
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening run 4: 5-seed protocol (baselines/variants to 5 seeds, reference seeds 5-9 for seed-noise and lottery audit), module-level causality + statelessness gates; smoke test, hidden test of reference alone, rescoring of variants/shortcuts on both splits and on the old 3-seed gate."
