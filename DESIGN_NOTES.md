@@ -1,3 +1,5 @@
+> **Superseded.** These notes describe the earlier Gaussian-band split, which is no longer scored. The current design is documented in `HARDENING.md` and `briefing/evaluation.md`.
+
 # Train/Test Evaluation Design Notes
 
 ## Checks Performed

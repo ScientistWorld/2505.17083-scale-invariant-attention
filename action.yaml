@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening run 4: 5-seed protocol (baselines/variants to 5 seeds, reference seeds 5-9 for seed-noise and lottery audit), module-level causality + statelessness gates; smoke test, hidden test of reference alone, rescoring of variants/shortcuts on both splits and on the old 3-seed gate."
+notes: "Hardened: hidden test is the paper's LM length-generalization + needle retrieval (5 seeds, evaluator-owned trunk/inputs, module-level causality/state gates); reference beats all baselines; learned-tau variant +0.246 (paired t=3.0); shortcuts fail or are documented in HARDENING.md."

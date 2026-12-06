@@ -28,5 +28,10 @@
 - Regenerated train/test split scores so the hidden split also reports the official primary metric.
 - Accepted `core_claim_plus` because the supplemental scaled language-model job is an additional successful setting beyond the official Gaussian diagnostic; full paper-scale language modeling and retrieval remain future work.
 
+### [2026-12-06 04:00] - core_claim_plus
+- Hardening (iteration 11) replaced the Gaussian-summary hidden test with the paper's own problem at a scaled size: FineWeb GPT pretraining at 256 tokens, zero-shot validation loss at 1x/4x/16x, and 3-needle retrieval after 300 fine-tuning steps, scored from submitted weights + attention module, mean of 5 seeds.
+- Scale-invariant p-RoPE (tau = 1 from the paper's sweep procedure on the dev split) has the best 16x loss (4.398) and 4x/16x retrieval (0.776/0.633) of all methods; LogN + p-RoPE 4.593 / 0.546 / 0.354, ALiBi 4.516, p-RoPE 5.587, RoPE 5.630, NoPE 7.125 (hidden test). Full paper scale (162M, 4k/64k) is not reproduced.
+- See HARDENING.md for gates, shortcuts and headroom.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

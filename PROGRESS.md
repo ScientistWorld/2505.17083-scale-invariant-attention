@@ -1,5 +1,10 @@
 # Progress
 
+## Current state (iteration 11, after hardening)
+
+The scored gym is the paper's train-short / test-long problem at a scaled size (see `HARDENING.md`, `briefing/evaluation.md`, `scoring/TARGETS.md`). Hidden-test reference (5 seeds): scale-invariant p-RoPE loss 4.468 / 4.384 / 4.398 at 1x/4x/16x, retrieval 1.000 / 0.776 / 0.633; best baseline LogN + p-RoPE 4.461 / 4.423 / 4.593 and 0.997 / 0.546 / 0.354. The sections below are the history of earlier iterations, which scored a Gaussian-logit diagnostic that is no longer scored.
+
+
 ## What Works
 
 Implemented and ran the paper's scale-invariant attention logit transform in the Gaussian-logit setting used for the paper's theoretical and Figure 1/2 analysis. The method writes raw profile artifacts to `outputs/attention_analysis/metrics.json`, and the evaluator scores that artifact without importing from `method/`.
