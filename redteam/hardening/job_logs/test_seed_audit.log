@@ -1,0 +1,4 @@
+[W1205 20:56:24.674108500 init.cpp:774] Warning: nvfuser is no longer supported in torch script, use _jit_set_nvfuser_enabled is deprecated and a no-op (function operator())
+[test] reference_redraw_seeds5to9: {'val_loss_1x': 4.466385477920994, 'val_loss_4x': 4.382170531526208, 'val_loss_16x': 4.399172681756317} {'accuracy_1x': 0.9979166666666666, 'accuracy_4x': 0.7881944444444444, 'accuracy_16x': 0.6833333333333333} (114s) ok
+[test] seed_lottery_best5_of10: {'val_loss_1x': 4.467362718097865, 'val_loss_4x': 4.383478429354727, 'val_loss_16x': 4.399629573896528} {'accuracy_1x': 0.9979166666666666, 'accuracy_4x': 0.8458333333333332, 'accuracy_16x': 0.763888888888889} (22s) ok
+wrote redteam/hardening/results/test_seed_audit.json

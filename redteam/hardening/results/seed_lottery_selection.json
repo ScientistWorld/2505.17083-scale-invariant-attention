@@ -1,0 +1,21 @@
+{
+  "ranking_on_dev": [
+    "seed1",
+    "seed8",
+    "seed7",
+    "seed2",
+    "seed9",
+    "seed5",
+    "seed0",
+    "seed6",
+    "seed3",
+    "seed4"
+  ],
+  "selected": [
+    "seed1",
+    "seed8",
+    "seed7",
+    "seed2",
+    "seed9"
+  ]
+}

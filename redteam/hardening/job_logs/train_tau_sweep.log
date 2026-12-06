@@ -1,0 +1,7 @@
+[W1205 20:58:29.504808875 init.cpp:774] Warning: nvfuser is no longer supported in torch script, use _jit_set_nvfuser_enabled is deprecated and a no-op (function operator())
+[train] si_tau0.1_p_rope: {'val_loss_1x': 4.387155320728198, 'val_loss_4x': 4.2956146178767085, 'val_loss_16x': 4.3007128573954105} {'accuracy_1x': 1.0, 'accuracy_4x': 0.7673611111111112, 'accuracy_16x': 0.71875} (25s) ok
+[train] si_tau0.3_p_rope: {'val_loss_1x': 4.385673597687855, 'val_loss_4x': 4.293851358816028, 'val_loss_16x': 4.299871522933245} {'accuracy_1x': 1.0, 'accuracy_4x': 0.6458333333333334, 'accuracy_16x': 0.5694444444444444} (25s) ok
+[train] si_tau10_p_rope: {'val_loss_1x': 4.369038017932326, 'val_loss_4x': 4.320128120481968, 'val_loss_16x': 4.41832425352186} {'accuracy_1x': 1.0, 'accuracy_4x': 0.5173611111111112, 'accuracy_16x': 0.3541666666666667} (25s) ok
+[train] si_tau1_p_rope: {'val_loss_1x': 4.380429184762761, 'val_loss_4x': 4.290645103901625, 'val_loss_16x': 4.301539192907512} {'accuracy_1x': 1.0, 'accuracy_4x': 0.78125, 'accuracy_16x': 0.5069444444444444} (25s) ok
+[train] si_tau3_p_rope: {'val_loss_1x': 4.382836179342121, 'val_loss_4x': 4.305332935415208, 'val_loss_16x': 4.350657824426889} {'accuracy_1x': 1.0, 'accuracy_4x': 0.53125, 'accuracy_16x': 0.3055555555555556} (25s) ok
+wrote redteam/hardening/results/train_tau_sweep.json

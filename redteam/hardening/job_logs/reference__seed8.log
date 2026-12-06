@@ -1,0 +1,37 @@
+[reference/seed8] pretrain step 100/3000 loss 6.7488 (19s)
+[reference/seed8] pretrain step 200/3000 loss 5.8778 (37s)
+[reference/seed8] pretrain step 300/3000 loss 5.6128 (54s)
+[reference/seed8] pretrain step 400/3000 loss 5.4376 (73s)
+[reference/seed8] pretrain step 500/3000 loss 5.2826 (91s)
+[reference/seed8] pretrain step 600/3000 loss 5.1848 (110s)
+[reference/seed8] pretrain step 700/3000 loss 5.0971 (128s)
+[reference/seed8] pretrain step 800/3000 loss 5.0182 (147s)
+[reference/seed8] pretrain step 900/3000 loss 4.9578 (165s)
+[reference/seed8] pretrain step 1000/3000 loss 4.8963 (180s)
+[reference/seed8] pretrain step 1100/3000 loss 4.8892 (196s)
+[reference/seed8] pretrain step 1200/3000 loss 4.8337 (214s)
+[reference/seed8] pretrain step 1300/3000 loss 4.7927 (233s)
+[reference/seed8] pretrain step 1400/3000 loss 4.7985 (247s)
+[reference/seed8] pretrain step 1500/3000 loss 4.7493 (256s)
+[reference/seed8] pretrain step 1600/3000 loss 4.7144 (264s)
+[reference/seed8] pretrain step 1700/3000 loss 4.7094 (273s)
+[reference/seed8] pretrain step 1800/3000 loss 4.7031 (282s)
+[reference/seed8] pretrain step 1900/3000 loss 4.6793 (295s)
+[reference/seed8] pretrain step 2000/3000 loss 4.6231 (309s)
+[reference/seed8] pretrain step 2100/3000 loss 4.6429 (322s)
+[reference/seed8] pretrain step 2200/3000 loss 4.6065 (335s)
+[reference/seed8] pretrain step 2300/3000 loss 4.6052 (351s)
+[reference/seed8] pretrain step 2400/3000 loss 4.5460 (365s)
+[reference/seed8] pretrain step 2500/3000 loss 4.5137 (381s)
+[reference/seed8] pretrain step 2600/3000 loss 4.4912 (397s)
+[reference/seed8] pretrain step 2700/3000 loss 4.4439 (413s)
+[reference/seed8] pretrain step 2800/3000 loss 4.4220 (427s)
+[reference/seed8] pretrain step 2900/3000 loss 4.3956 (443s)
+[reference/seed8] pretrain step 3000/3000 loss 4.3945 (459s)
+[reference/seed8] needle step 50/300 loss 0.6756
+[reference/seed8] needle step 100/300 loss 0.0172
+[reference/seed8] needle step 150/300 loss 0.0056
+[reference/seed8] needle step 200/300 loss 0.0067
+[reference/seed8] needle step 250/300 loss 0.0005
+[reference/seed8] needle step 300/300 loss 0.0011
+[reference/seed8] wrote /home/user/outputs/seed_pool/scale_invariant_p_rope/seed8

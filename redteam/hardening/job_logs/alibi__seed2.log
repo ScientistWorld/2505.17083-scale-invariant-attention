@@ -1,0 +1,37 @@
+[alibi/seed2] pretrain step 100/3000 loss 6.7442 (8s)
+[alibi/seed2] pretrain step 200/3000 loss 5.8850 (16s)
+[alibi/seed2] pretrain step 300/3000 loss 5.6196 (24s)
+[alibi/seed2] pretrain step 400/3000 loss 5.4481 (32s)
+[alibi/seed2] pretrain step 500/3000 loss 5.3012 (40s)
+[alibi/seed2] pretrain step 600/3000 loss 5.2156 (48s)
+[alibi/seed2] pretrain step 700/3000 loss 5.1421 (56s)
+[alibi/seed2] pretrain step 800/3000 loss 5.0757 (64s)
+[alibi/seed2] pretrain step 900/3000 loss 5.0239 (72s)
+[alibi/seed2] pretrain step 1000/3000 loss 4.9680 (80s)
+[alibi/seed2] pretrain step 1100/3000 loss 4.9684 (88s)
+[alibi/seed2] pretrain step 1200/3000 loss 4.9142 (96s)
+[alibi/seed2] pretrain step 1300/3000 loss 4.8778 (104s)
+[alibi/seed2] pretrain step 1400/3000 loss 4.8784 (112s)
+[alibi/seed2] pretrain step 1500/3000 loss 4.8287 (120s)
+[alibi/seed2] pretrain step 1600/3000 loss 4.7919 (128s)
+[alibi/seed2] pretrain step 1700/3000 loss 4.7899 (136s)
+[alibi/seed2] pretrain step 1800/3000 loss 4.7813 (144s)
+[alibi/seed2] pretrain step 1900/3000 loss 4.7554 (152s)
+[alibi/seed2] pretrain step 2000/3000 loss 4.6992 (160s)
+[alibi/seed2] pretrain step 2100/3000 loss 4.7216 (168s)
+[alibi/seed2] pretrain step 2200/3000 loss 4.6820 (176s)
+[alibi/seed2] pretrain step 2300/3000 loss 4.6794 (184s)
+[alibi/seed2] pretrain step 2400/3000 loss 4.6196 (192s)
+[alibi/seed2] pretrain step 2500/3000 loss 4.5877 (200s)
+[alibi/seed2] pretrain step 2600/3000 loss 4.5644 (208s)
+[alibi/seed2] pretrain step 2700/3000 loss 4.5147 (216s)
+[alibi/seed2] pretrain step 2800/3000 loss 4.4912 (224s)
+[alibi/seed2] pretrain step 2900/3000 loss 4.4651 (232s)
+[alibi/seed2] pretrain step 3000/3000 loss 4.4668 (240s)
+[alibi/seed2] needle step 50/300 loss 2.1603
+[alibi/seed2] needle step 100/300 loss 0.8603
+[alibi/seed2] needle step 150/300 loss 0.1388
+[alibi/seed2] needle step 200/300 loss 0.0182
+[alibi/seed2] needle step 250/300 loss 0.0362
+[alibi/seed2] needle step 300/300 loss 0.0401
+[alibi/seed2] wrote /home/user/outputs/submissions/alibi/seed2

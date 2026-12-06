@@ -1,0 +1,37 @@
+[nope/seed4] pretrain step 100/3000 loss 6.8595 (8s)
+[nope/seed4] pretrain step 200/3000 loss 6.1644 (16s)
+[nope/seed4] pretrain step 300/3000 loss 5.9345 (24s)
+[nope/seed4] pretrain step 400/3000 loss 5.7480 (32s)
+[nope/seed4] pretrain step 500/3000 loss 5.5623 (40s)
+[nope/seed4] pretrain step 600/3000 loss 5.4402 (48s)
+[nope/seed4] pretrain step 700/3000 loss 5.3378 (56s)
+[nope/seed4] pretrain step 800/3000 loss 5.2509 (64s)
+[nope/seed4] pretrain step 900/3000 loss 5.1876 (72s)
+[nope/seed4] pretrain step 1000/3000 loss 5.1194 (80s)
+[nope/seed4] pretrain step 1100/3000 loss 5.1112 (88s)
+[nope/seed4] pretrain step 1200/3000 loss 5.0533 (95s)
+[nope/seed4] pretrain step 1300/3000 loss 5.0115 (103s)
+[nope/seed4] pretrain step 1400/3000 loss 5.0064 (111s)
+[nope/seed4] pretrain step 1500/3000 loss 4.9487 (119s)
+[nope/seed4] pretrain step 1600/3000 loss 4.9045 (127s)
+[nope/seed4] pretrain step 1700/3000 loss 4.8921 (135s)
+[nope/seed4] pretrain step 1800/3000 loss 4.8797 (143s)
+[nope/seed4] pretrain step 1900/3000 loss 4.8440 (151s)
+[nope/seed4] pretrain step 2000/3000 loss 4.7830 (159s)
+[nope/seed4] pretrain step 2100/3000 loss 4.8004 (167s)
+[nope/seed4] pretrain step 2200/3000 loss 4.7573 (175s)
+[nope/seed4] pretrain step 2300/3000 loss 4.7502 (183s)
+[nope/seed4] pretrain step 2400/3000 loss 4.6906 (191s)
+[nope/seed4] pretrain step 2500/3000 loss 4.6574 (198s)
+[nope/seed4] pretrain step 2600/3000 loss 4.6282 (206s)
+[nope/seed4] pretrain step 2700/3000 loss 4.5807 (214s)
+[nope/seed4] pretrain step 2800/3000 loss 4.5563 (222s)
+[nope/seed4] pretrain step 2900/3000 loss 4.5289 (230s)
+[nope/seed4] pretrain step 3000/3000 loss 4.5287 (238s)
+[nope/seed4] needle step 50/300 loss 0.7965
+[nope/seed4] needle step 100/300 loss 0.0200
+[nope/seed4] needle step 150/300 loss 0.0300
+[nope/seed4] needle step 200/300 loss 0.0244
+[nope/seed4] needle step 250/300 loss 0.0509
+[nope/seed4] needle step 300/300 loss 0.0007
+[nope/seed4] wrote /home/user/outputs/submissions/nope/seed4
